@@ -38,8 +38,9 @@
       var a = new Audio(src); a.volume = 1;
       a.playbackRate = rate || 1; a.preservesPitch = true; a.mozPreservesPitch = true; a.webkitPreservesPitch = true;
       var out = audioOut();
-      if (out) { try { AC.createMediaElementSource(a).connect(out); } catch (e) {} }
-      var done = false, fin = function () { if (!done) { done = true; res(); } };
+      var node = null;
+      if (out) { try { node = AC.createMediaElementSource(a); node.connect(out); } catch (e) {} }
+      var done = false, fin = function () { if (!done) { done = true; try { node && node.disconnect(); } catch (e) {} res(); } };
       a.onended = fin; a.onerror = function () { setTimeout(fin, 300); };
       cur.audio = a;
       a.play().catch(function () { setTimeout(fin, 300); });
@@ -221,7 +222,7 @@
       lastSec = sec;
       if (left <= 0) { var cb = timer.onEnd; stopTimer(); chime(); cb && cb(); }
     }
-    timer.iv = setInterval(upd, 100); upd();
+    timer.iv = setInterval(upd, 250); upd();
   }
   function stopTimer() { if (timer) { clearInterval(timer.iv); timer.el.classList.remove("on", "hot"); $("#tense").classList.remove("hot"); timer = null; } }
   function addTime(s) { if (timer) { timer.end += s * 1000; push({ left: Math.round((timer.end - Date.now()) / 1000), timerTense: timer.tense }); } }

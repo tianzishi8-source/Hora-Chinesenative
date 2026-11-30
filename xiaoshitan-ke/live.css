@@ -10,7 +10,7 @@ button{font-family:inherit;cursor:pointer}
 /* 背景：场景图＋纸色 */
 #bg,#bg2{position:fixed;inset:0;background-size:cover;background-position:center;transition:opacity 1.2s}
 #veil{position:fixed;inset:0;background:linear-gradient(180deg,rgba(244,239,226,.58),rgba(244,239,226,.38) 45%,rgba(244,239,226,.72));pointer-events:none}
-#veil::after{content:"";position:absolute;inset:0;background:url(../xiaoshitan/img/paper.webp);opacity:.28;mix-blend-mode:multiply}
+#veil::after{content:none}
 body.dark #veil{background:rgba(8,14,12,.92)}
 body.dark #veil::after{opacity:0}
 
@@ -86,12 +86,12 @@ body.dark .quote{color:#f2ead8;text-shadow:none}
 #mood.wide .hd{display:none}
 
 /* 人物 */
-.who{position:fixed;bottom:-22vh;height:96vh;z-index:7;transition:opacity .4s,transform .4s;pointer-events:none}
-.who img{height:100%;object-fit:contain;filter:drop-shadow(0 0 1vh rgba(0,0,0,.15))}
+.who{position:fixed;bottom:-22vh;height:96vh;z-index:7;transition:opacity .4s;pointer-events:none}
+.who img{height:100%;object-fit:contain}
 #c-hy{left:-3vw}
 #c-qx{right:-2vw}
 #c-cg{right:-2vw}
-.who.idle{opacity:.8;transform:translateY(3vh)}
+.who.idle{opacity:.8}
 .who.talk{opacity:1}
 .who.gone{opacity:0}
 
@@ -114,7 +114,7 @@ body.dark .quote{color:#f2ead8;text-shadow:none}
 #tense.on{display:flex}
 #tense b{font-size:6vw;font-variant-numeric:tabular-nums;line-height:1}
 #tense span{font-size:1.2vw;opacity:.8;margin-top:.6vh}
-#tense.hot{background:var(--red);animation:throb .5s infinite}
+#tense.hot{background:var(--red)}
 @keyframes throb{50%{transform:scale(1.07)}}
 #tense svg{position:absolute;inset:-.6vw;width:calc(100% + 1.2vw);height:calc(100% + 1.2vw);transform:rotate(-90deg)}
 #tense circle{fill:none;stroke:#f2c76e;stroke-width:5;stroke-linecap:round;transition:stroke-dashoffset 1s linear}
@@ -137,7 +137,7 @@ body.dark .quote{color:#f2ead8;text-shadow:none}
 #ctrl button{font-size:1vw;padding:.7vh .8vw;border-radius:.6vh;border:1px solid #999;background:#fff;color:#333}
 #ctrl button#bNext{background:var(--jade);color:#fff;border-color:var(--jade);font-size:1.2vw;padding:.7vh 1.4vw}
 #ctrl.need{opacity:1}
-#ctrl.need button#bNext{animation:throb 1s infinite}
+#ctrl.need button#bNext{box-shadow:0 0 0 .3vw #f2c76e}
 #join{position:fixed;left:1vw;bottom:1vh;font-size:1vw;color:#fff;background:rgba(0,0,0,.35);padding:.4vh .8vw;border-radius:.6vh;z-index:40}
 #join.bad{background:rgba(178,58,42,.8)}
 
