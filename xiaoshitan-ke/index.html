@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>小石潭记 · 课堂版（投屏）</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css">
-<link rel="stylesheet" href="live.css?v=1">
+<link rel="stylesheet" href="live.css?v=3">
 </head>
 <body>
 <div id="bg"></div><div id="bg2" style="opacity:0"></div><div id="veil"></div>
@@ -18,7 +18,7 @@
 <div class="who gone" id="c-qx"><img alt=""></div>
 <div class="who gone" id="c-cg"><img alt=""></div>
 
-<div id="invite">请 <b id="inviteName"></b> 同学<button id="reroll" title="这位同学不在或不方便，换一位">换一位</button></div>
+<div id="invite">请 <b id="inviteName"></b> 同学<span id="inviteInfo"></span><button id="reroll" title="这位同学不在，才换一位">不在？换一位</button></div>
 <div id="tense"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="47"/></svg><b>0</b><span>秒</span></div>
 <div id="ntimer"></div>
 <div id="tip"></div>
@@ -34,9 +34,21 @@
   <button id="bPause">暂停</button>
   <button id="bAdd">＋30秒</button>
   <button id="bJump">跳到环节</button>
+  <button id="bSet">声音</button>
   <button id="bNext">继续 ▶</button>
 </div>
 <div id="join">连接中…</div>
+
+<div class="dlg" id="jumpDlg"><h3>跳到哪个环节？</h3><div class="bt" id="jumpBt"></div></div>
+<div class="dlg" id="setDlg"><h3>声音设置（这台电脑会记住）</h3>
+  <div class="setrow">人声音量 <input type="range" id="sVol" min="100" max="300" step="10"> <span id="lVol"></span></div>
+  <div class="setrow">配音语速 <input type="range" id="sRate" min="80" max="130" step="5"> <span id="lRate"></span></div>
+  <div class="setrow">背景音 <input type="range" id="sAmb" min="0" max="40" step="1"> <span id="lAmb"></span></div>
+  <div class="setrow"><label><input type="checkbox" id="sPv"> 预览审课时也放配音</label></div>
+  <div class="bt"><button id="sTry" class="alt">试听一句</button><button id="sClose">好了</button></div></div>
+
+<div id="pv"><div class="pvh">预览审课　← → 或空格翻页，点目录跳转<button id="pvHide">收起／展开</button></div>
+  <div id="pvStu"></div><div id="pvList"></div></div>
 
 <div id="start">
   <h1>小石潭记</h1>
@@ -44,16 +56,16 @@
   <p>请学生用自己的设备打开：<b id="stuUrl"></b>，选自己的名字进入。</p>
   <div class="names" id="startNames"></div>
   <p id="startCount"></p>
-  <button id="startBtn">开始上课</button>
-  <small>上课中：空格键或“继续”＝下一步；鼠标移到右下角显示控制条。</small>
+  <div class="sbtns"><button id="startBtn">开始上课</button><button id="resumeBtn" style="display:none"></button><button id="pvBtn" class="pvb">预览审课（不计时）</button><button id="startSet" class="pvb">声音设置</button></div>
+  <small>上课中：空格键或“继续”＝下一步；鼠标移到右下角显示控制条。想全屏请自己按 F11（Mac：Ctrl+Cmd+F），按 Esc 退出。</small>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../ketang/roster.js"></script>
-<script src="lesson.js?v=1"></script>
+<script src="lesson.js?v=2"></script>
 <script src="voice/index.js?v=1"></script>
 <script src="sync.js?v=1"></script>
-<script src="live.js?v=1"></script>
+<script src="live.js?v=3"></script>
 <script>document.getElementById("stuUrl").textContent = location.href.replace(/index\.html.*$/, "").replace(/[?#].*$/, "") + "xue.html";</script>
 </body>
 </html>

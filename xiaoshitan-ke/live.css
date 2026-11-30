@@ -27,7 +27,7 @@ body.dark #veil::after{opacity:0}
 #seccd.over b{color:#ffb4a6}
 
 /* 主区 */
-#stage{position:fixed;left:15vw;right:15vw;top:9vh;height:62vh;display:flex;align-items:center;justify-content:center;z-index:5}
+#stage{position:fixed;left:21vw;right:21vw;top:9vh;height:62vh;display:flex;align-items:center;justify-content:center;z-index:5}
 .pane{width:100%;max-height:100%;text-align:center;animation:fadeup .6s ease}
 @keyframes fadeup{from{opacity:0;transform:translateY(1.5vh)}to{opacity:1;transform:none}}
 .title{font-size:6.2vw;letter-spacing:.4em;color:var(--ink);text-shadow:0 .3vh 1.2vh rgba(255,255,255,.8)}
@@ -77,7 +77,7 @@ body.dark .quote{color:#f2ead8;text-shadow:none}
 .end{font-size:5vw;letter-spacing:.3em}
 
 /* 心情条 */
-#mood{position:fixed;left:1.4vw;top:12vh;display:flex;flex-direction:column;gap:1.2vh;z-index:6}
+#mood{position:fixed;left:1.4vw;top:9vh;z-index:9;display:flex;flex-direction:column;gap:1.2vh;z-index:6}
 #mood div{background:rgba(255,252,243,.92);border-radius:.8vh;padding:1vh 1vw;font-size:1.6vw;writing-mode:horizontal-tb;border-left:.5vw solid var(--gold);animation:pop .5s}
 #mood div.cold{border-left-color:#5c7c96}
 #mood .hd{font-size:1.1vw;background:none;border:none;color:var(--ink2);padding:0}
@@ -86,17 +86,17 @@ body.dark .quote{color:#f2ead8;text-shadow:none}
 #mood.wide .hd{display:none}
 
 /* 人物 */
-.who{position:fixed;bottom:0;height:46vh;z-index:7;transition:opacity .4s,transform .4s;pointer-events:none}
+.who{position:fixed;bottom:-22vh;height:96vh;z-index:7;transition:opacity .4s,transform .4s;pointer-events:none}
 .who img{height:100%;object-fit:contain;filter:drop-shadow(0 0 1vh rgba(0,0,0,.15))}
-#c-hy{left:0}
-#c-qx{right:6vw}
-#c-cg{right:0}
-.who.idle{opacity:.55;transform:translateY(2vh)}
+#c-hy{left:-3vw}
+#c-qx{right:-2vw}
+#c-cg{right:-2vw}
+.who.idle{opacity:.8;transform:translateY(3vh)}
 .who.talk{opacity:1}
 .who.gone{opacity:0}
 
 /* 字幕 */
-#sub{position:fixed;left:17vw;right:17vw;bottom:2.4vh;min-height:14vh;background:rgba(255,252,243,.95);border-radius:1.4vh;border:.25vh solid rgba(63,122,106,.5);padding:1.6vh 2vw 1.8vh;z-index:8;box-shadow:0 1vh 3vh rgba(0,0,0,.18)}
+#sub{position:fixed;left:21vw;right:21vw;bottom:2.4vh;min-height:14vh;background:rgba(255,252,243,.95);border-radius:1.4vh;border:.25vh solid rgba(63,122,106,.5);padding:1.6vh 2vw 1.8vh;z-index:8;box-shadow:0 1vh 3vh rgba(0,0,0,.18)}
 #sub .nm{font-size:1.4vw;color:var(--jade);font-weight:700;margin-bottom:.6vh}
 #sub .ln{font-size:2.3vw;line-height:1.5;color:var(--ink)}
 #sub.empty{opacity:0}
@@ -150,3 +150,26 @@ body.dark .quote{color:#f2ead8;text-shadow:none}
 #start .names span.in{background:var(--jade);color:#fff}
 #start button{font-size:2vw;padding:1.8vh 4vw;border-radius:1.2vh;border:none;background:#f2c76e;color:#2b3a35;font-weight:700}
 #start small{font-size:1vw;opacity:.6}
+
+#inviteInfo{font-size:1.5vw;margin-left:1vw;color:#d9eadf}
+#start .sbtns{display:flex;gap:1.2vw;align-items:center}
+#start .pvb{font-size:1.3vw;padding:1.2vh 1.6vw;background:rgba(255,255,255,.12);color:#f2ead8;border:1px solid rgba(255,255,255,.35);font-weight:400}
+.setrow{font-size:1.4vw;margin:1.2vh 0;display:flex;align-items:center;gap:1vw;justify-content:center}
+.setrow input[type=range]{width:22vw}
+#setDlg{bottom:auto;top:20vh;z-index:60}
+#pv{position:fixed;right:0;top:6.4vh;bottom:0;width:24vw;background:rgba(255,252,243,.97);z-index:45;display:none;flex-direction:column;box-shadow:-.5vh 0 2vh rgba(0,0,0,.2);font-size:1vw}
+#pv.on{display:flex}
+#pv.min{height:6vh;overflow:hidden}
+#pv .pvh{padding:1vh .8vw;background:var(--jade2);color:#fff;font-size:.95vw}
+#pv .pvh button{float:right;font-size:.85vw;background:none;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:.4vh}
+#pvStu{padding:1vh .8vw;background:#eef3ee;border-bottom:1px solid #ccd;line-height:1.5}
+#pvList{flex:1;overflow:auto}
+#pvList div{padding:.7vh .8vw;border-bottom:1px solid #e3ddcd;cursor:pointer;line-height:1.45}
+#pvList div em{font-style:normal;color:var(--jade);margin-right:.4vw}
+#pvList div.on{background:#f2c76e55;font-weight:700}
+body.preview #ctrl{opacity:1;right:25vw}
+
+body.textv #stage{left:11vw;right:11vw;top:8vh;height:68vh;z-index:9}
+body.textv .text{line-height:1.65;padding:2vh 2.2vw}
+#resumeBtn{font-size:1.6vw!important;padding:1.4vh 2vw!important;background:#8fd1b5!important;color:#1d2a26!important}
+#jumpDlg{bottom:auto;top:25vh;z-index:60}

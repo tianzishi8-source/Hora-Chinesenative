@@ -13,13 +13,32 @@
   }
   function hash(s) { var h = 0x811c9dc5; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return ("0000000" + h.toString(16)).slice(-8); }
   function key(who, text) { return hash(who + "|" + vtext(text)); }
-  function dur(who, text) { var d = V[key(who, text)]; return d || Math.max(1.5, vtext(text).length / 4.2); }
+  function dur(who, text) { var d = V[key(who, text)]; return (d || Math.max(1.5, vtext(text).length / 4.2)) / ((typeof SET !== "undefined" && SET.rate) || 1); }
 
   /* ---------- 声音 ---------- */
-  var AC = null, ambEl = null, ambVol = 0.15, voiceOn = false, ambName = null, ambMuted = false;
-  function playClip(src) {
+  var SET = { vol: 1.8, rate: 1.0, amb: 0.15, pvVoice: false };
+  try { Object.assign(SET, JSON.parse(localStorage.getItem("hora-live-set") || "{}")); } catch (e) {}
+  function saveSet() { try { localStorage.setItem("hora-live-set", JSON.stringify(SET)); } catch (e) {} }
+  var AC = null, master = null, ambEl = null, voiceOn = false, ambName = null, ambMuted = false, PREVIEW = false;
+  function audioOut() {
+    try {
+      AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+      if (AC.state === "suspended") AC.resume();
+      if (!master) {
+        master = AC.createGain(); var comp = AC.createDynamicsCompressor();
+        comp.threshold.value = -14; comp.knee.value = 8; comp.ratio.value = 6; comp.attack.value = 0.004; comp.release.value = 0.2;
+        master.connect(comp); comp.connect(AC.destination);
+      }
+      master.gain.value = SET.vol;
+      return master;
+    } catch (e) { return null; }
+  }
+  function playClip(src, rate) {
     return new Promise(function (res) {
       var a = new Audio(src); a.volume = 1;
+      a.playbackRate = rate || 1; a.preservesPitch = true; a.mozPreservesPitch = true; a.webkitPreservesPitch = true;
+      var out = audioOut();
+      if (out) { try { AC.createMediaElementSource(a).connect(out); } catch (e) {} }
       var done = false, fin = function () { if (!done) { done = true; res(); } };
       a.onended = fin; a.onerror = function () { setTimeout(fin, 300); };
       cur.audio = a;
@@ -29,7 +48,7 @@
   function speak(who, text) {
     var k = key(who, text);
     voiceOn = true; ambLevel();
-    var p = V[k] ? playClip("voice/" + k + ".mp3") : new Promise(function (r) { setTimeout(r, dur(who, text) * 1000); });
+    var p = V[k] ? playClip("voice/" + k + ".mp3", SET.rate) : new Promise(function (r) { setTimeout(r, dur(who, text) * 1000 / SET.rate); });
     return p.then(function () { voiceOn = false; ambLevel(); });
   }
   function setAmb(name) {
@@ -40,7 +59,7 @@
     ambEl = new Audio(L.amb[name]); ambEl.loop = name !== "water"; ambEl.volume = 0; ambEl.play().catch(function () {});
     ambLevel();
   }
-  function ambLevel() { if (ambEl) fade(ambEl, ambMuted ? 0 : (voiceOn ? ambVol * 0.4 : ambVol), 400); }
+  function ambLevel() { if (ambEl) fade(ambEl, ambMuted ? 0 : (voiceOn ? SET.amb * 0.4 : SET.amb), 400); }
   function fade(a, to, ms, cb) {
     var from = a.volume, t0 = Date.now();
     clearInterval(a._f);
@@ -67,6 +86,7 @@
   }
 
   /* ---------- 课堂状态 ---------- */
+  var PKEY = "hora-live-progress-" + L.id;
   var sid = null, answers = [], joined = {}, invited = {}, skipped = {}, decided = {}, mood = [];
   var t0 = null, idx = -1, cur = { token: 0 }, paused = false;
   var lastDiff = {};
@@ -129,6 +149,9 @@
     else if (v.type === "path") h = '<div class="pane path">' + v.items.map(function (x, i) { return (i ? "<i>→</i>" : "") + "<div>" + esc(x) + "</div>"; }).join("") + "</div>";
     else if (v.type === "end") h = '<div class="pane end">下 课</div>';
     $("#stage").innerHTML = h;
+    document.body.classList.toggle("textv", v.type === "text");
+    var pane = $("#stage .text");
+    if (pane) { var fs = 1.62; pane.style.fontSize = fs + "vw"; while (pane.scrollHeight > $("#stage").clientHeight && fs > 1.1) { fs -= 0.06; pane.style.fontSize = fs + "vw"; } }
   }
   function stepOf(qid) { for (var i = 0; i < steps.length; i++) if (steps[i].stu && steps[i].stu.qid === qid) return steps[i]; return null; }
   function drawMood() {
@@ -248,11 +271,13 @@
 
   async function run(i) {
     if (i < 0 || i >= steps.length) return;
+    if (PREVIEW) return pv(i);
     var tk = ++cur.token; idx = i;
     if (cur.audio) { try { cur.audio.pause(); } catch (e) {} }
     stopTimer(); $("#invite").classList.remove("on"); $("#judge").classList.remove("on"); $("#tight").classList.remove("on");
     $("#ctrl").classList.remove("need"); $("#tip").classList.remove("on"); cur.release = null;
     var st = steps[i];
+    try { localStorage.setItem(PKEY, JSON.stringify({ idx: i, t0: t0, at: Date.now(), inv: Object.keys(invited) })); } catch (e) {}
     // 可跳过的步骤：按实际用时判断
     if (st.opt) {
       if (skipped[st.opt.key]) { return next(); }
@@ -278,7 +303,7 @@
       var name = pick(st.invite);
       showInvite(name, st);
       cast("hy"); sub("hy", L.sys.invitePre + name + L.sys.inviteSuf + st.say);
-      push({ turn: name, turnPrompt: st.say, stu: curStu });
+      push({ turn: name, turnPrompt: st.say + (st.timer ? "（限时 " + st.timer.s + " 秒）" : ""), stu: curStu });
       await speak("hy", L.sys.invitePre + name + L.sys.inviteSuf); if (!alive(tk)) return;
       await speak("hy", st.say); if (!alive(tk)) return;
       ambMuted = true; ambLevel();
@@ -290,7 +315,7 @@
       for (var r = 0; r < st.read.length; r++) {
         var p = st.read[r]; drawVis({ type: "text", hl: null, now: p });
         sub(null); cast(null);
-        await playClip(L.narr + p + ".mp3"); if (!alive(tk)) return;
+        await playClip(L.narr + p + ".mp3", 1); if (!alive(tk)) return;
       }
       drawVis({ type: "text", hl: null });
     }
@@ -310,8 +335,13 @@
     await wait(450); if (!alive(tk)) return;
     next();
   }
+  function inviteInfo(st) {
+    var act = /朗读|读一读/.test(st.say) ? "朗读" : "发言";
+    var n = st.invite.of > 1 ? "（第 " + st.invite.k + "／" + st.invite.of + " 位）" : "";
+    return act + n + (st.timer ? "　限时 " + st.timer.s + " 秒" : "");
+  }
   function showInvite(name, st) {
-    $("#inviteName").textContent = name; $("#invite").classList.add("on");
+    $("#inviteName").textContent = name; $("#inviteInfo").textContent = inviteInfo(st); $("#invite").classList.add("on");
     $("#reroll").onclick = function () { delete invited[name]; var n2 = pick(st.invite); run2invite(n2, st); };
   }
   async function run2invite(name, st) {   // 换一位：只重念名字
@@ -324,10 +354,10 @@
     if (timer) { timer.end = Date.now() + st.timer.s * 1000; push({ turn: name, turnPrompt: st.say, left: st.timer.s, timerTense: timer.tense }); }
   }
   function next() { if (idx < steps.length - 1) run(idx + 1); }
-  function prev() { if (idx > 0) { var j = idx - 1; while (j > 0 && !steps[j].say && !steps[j].read) j--; run(j); } }
+  function prev() { if (PREVIEW) { if (idx > 0) pv(idx - 1); return; } if (idx > 0) { var j = idx - 1; while (j > 0 && !steps[j].say && !steps[j].read) j--; run(j); } }
 
   /* ---------- 助教控制 ---------- */
-  function release() { if (cur.release) { var r = cur.release; cur.release = null; stopTimer(); r(); } else next(); }
+  function release() { if (PREVIEW) { if (idx < steps.length - 1) pv(idx + 1); return; } if (cur.release) { var r = cur.release; cur.release = null; stopTimer(); r(); } else next(); }
   function bindCtrl() {
     $("#bNext").onclick = release;
     $("#bPrev").onclick = prev;
@@ -337,8 +367,14 @@
       if (cur.audio.paused) { cur.audio.play(); $("#bPause").textContent = "暂停"; } else { cur.audio.pause(); $("#bPause").textContent = "接着说"; }
     };
     $("#bJump").onclick = function () {
-      var s = prompt("跳到第几个环节？（1 进入 2 读 3 讲明 4 思辨 5 写 6 收束）"); var n = parseInt(s, 10) - 1;
-      if (n >= 0 && n < L.secs.length) { for (var i = 0; i < steps.length; i++) if (steps[i].sec === n) { run(i); break; } }
+      $("#jumpBt").innerHTML = L.secs.map(function (x, n) { return '<button data-n="' + n + '">' + (n + 1) + " " + x.name + "</button>"; }).join("") + '<button class="alt" data-n="-1">取消</button>';
+      $("#jumpDlg").classList.add("on");
+      Array.prototype.forEach.call($("#jumpBt").querySelectorAll("button"), function (b) {
+        b.onclick = function () {
+          $("#jumpDlg").classList.remove("on"); var n = +b.dataset.n; if (n < 0) return;
+          for (var i = 0; i < steps.length; i++) if (steps[i].sec === n) { if (PREVIEW) pv(i); else run(i); break; }
+        };
+      });
     };
     document.addEventListener("keydown", function (e) {
       if (e.target.tagName === "INPUT") return;
@@ -347,8 +383,98 @@
     });
   }
 
+  /* ---------- 设置：音量、语速、背景音 ---------- */
+  function bindSet() {
+    var d = $("#setDlg");
+    function show() {
+      $("#sVol").value = Math.round(SET.vol * 100); $("#sRate").value = Math.round(SET.rate * 100); $("#sAmb").value = Math.round(SET.amb * 100); $("#sPv").checked = !!SET.pvVoice;
+      lab(); d.classList.add("on");
+    }
+    function lab() { $("#lVol").textContent = $("#sVol").value + "%"; $("#lRate").textContent = ($("#sRate").value / 100).toFixed(2) + " 倍"; $("#lAmb").textContent = $("#sAmb").value + "%"; }
+    ["sVol", "sRate", "sAmb"].forEach(function (id) { $("#" + id).oninput = function () {
+      SET.vol = $("#sVol").value / 100; SET.rate = $("#sRate").value / 100; SET.amb = $("#sAmb").value / 100;
+      if (master) master.gain.value = SET.vol; if (cur.audio) cur.audio.playbackRate = SET.rate; ambLevel(); lab(); saveSet();
+    }; });
+    $("#sPv").onchange = function () { SET.pvVoice = $("#sPv").checked; saveSet(); };
+    $("#sTry").onclick = function () { speak("hy", steps[0].say); };
+    $("#sClose").onclick = function () { d.classList.remove("on"); };
+    $("#bSet").onclick = show; $("#startSet").onclick = show;
+  }
+
+  /* ---------- 预览审课：不计时，逐步快速看每个画面 ---------- */
+  var pvTimes = [];
+  function pvSamples() {
+    var smp = L.samples || {}, rows = [], id = 1;
+    Object.keys(smp).forEach(function (q) {
+      smp[q].forEach(function (x, j) {
+        var nm = ROSTER[j % ROSTER.length] || ("同学" + j);
+        rows.push(Array.isArray(x) ? { id: id++, qid: q, student: nm, choice: x[0], txt: x[1] } : { id: id++, qid: q, student: nm, choice: x, txt: x });
+      });
+    });
+    return rows;
+  }
+  function pvLast(i, f) { for (var j = i; j >= 0; j--) { var v = f(steps[j]); if (v !== undefined && v !== null) return v; } return null; }
+  function pv(i) {
+    idx = i; var st = steps[i]; cur.token++;
+    if (cur.audio) { try { cur.audio.pause(); } catch (e) {} }
+    stopTimer(); ["#invite", "#judge", "#tight"].forEach(function (s) { $(s).classList.remove("on"); }); $("#tip").classList.remove("on");
+    setBg(pvLast(i, function (s) { return s.bg; }) || "xst-path.webp");
+    mood = []; for (var j = 0; j <= i; j++) if (steps[j].mood) mood.push(steps[j].mood); drawMood();
+    var v = pvLast(i, function (s) { return s.read ? { type: "text", hl: null } : s.vis; }) || { type: "title" };
+    drawVis(v);
+    curStu = pvLast(i, function (s) { return s.stu; }) || { type: "wait" };
+    var who = st.invite || st.judge ? "hy" : st.who;
+    cast(who || null);
+    if (st.invite) {
+      var name = ROSTER[i % ROSTER.length];
+      showInvite(name, st); sub("hy", L.sys.invitePre + name + L.sys.inviteSuf + st.say);
+    } else if (st.say) sub(st.who, st.say); else sub(null);
+    if (st.judge) {
+      $("#judgeQ").textContent = st.say;
+      $("#judgeBt").innerHTML = st.judge.opts.map(function (o) { return '<button title="' + esc(o.say) + '">' + esc(o.label) + "</button>"; }).join("");
+      Array.prototype.forEach.call($("#judgeBt").querySelectorAll("button"), function (b, k) { b.onclick = function () { sub("hy", st.judge.opts[k].say); }; });
+      $("#judge").classList.add("on");
+    }
+    if (st.timer) {
+      var el = st.timer.tense ? $("#tense") : $("#ntimer"); el.classList.add("on");
+      if (st.timer.tense) $("#tense b").textContent = st.timer.s; else el.textContent = "⏱ " + mmss(st.timer.s);
+    }
+    if (st.tip) { $("#tip").textContent = "助教老师：" + st.tip; $("#tip").classList.add("on"); }
+    if (st.opt) { $("#tip").textContent = "可跳过：" + st.opt.name + "（时间紧时系统会建议跳过）"; $("#tip").classList.add("on"); }
+    // 顶栏：按计划时间
+    var sec = st.sec;
+    $("#prog").innerHTML = L.secs.map(function (x, k) { return '<span class="' + (k < sec ? "done" : k === sec ? "on" : "") + '">' + x.name + "</span>"; }).join("");
+    $("#clock").innerHTML = "预览　第 <b>" + (i + 1) + "</b> ／ " + steps.length + " 步　约 " + mmss(pvTimes[i]);
+    $("#seccd").innerHTML = "本环节计划 <b>" + mmss(L.secs[sec].s) + "</b>";
+    // 目录高亮、学生设备
+    Array.prototype.forEach.call(document.querySelectorAll("#pvList div"), function (d, k) { d.classList.toggle("on", k === i); if (k === i) d.scrollIntoView({ block: "nearest" }); });
+    var u = curStu;
+    $("#pvStu").innerHTML = "<b>学生设备：</b>" + ({ wait: "看投屏", read: "读原文", input: "输入", choice: "点选", choicetext: "点选＋输入", timer: "倒计时（写、画、说在纸上或口头）", path: "去自学版按钮" }[u.type] || u.type) +
+      (u.prompt ? "<br>" + esc(u.prompt) : "") + (u.opts ? "<br>选项：" + u.opts.map(esc).join("／") : "") + (u.frame ? "<br>句框：" + esc(u.frame) : "") +
+      (st.invite ? "<br><i>被点到的同学设备上：轮到你了</i>" : "");
+    if (SET.pvVoice) {
+      if (st.invite) speak("hy", L.sys.invitePre + ROSTER[i % ROSTER.length] + L.sys.inviteSuf).then(function () { if (idx === i) speak("hy", st.say); });
+      else if (st.say) speak(st.who || "hy", st.say);
+    }
+  }
+  function startPreview() {
+    PREVIEW = true; answers = pvSamples();
+    var t = 0; pvTimes = steps.map(function (s) { var a = t; t += est(s); return a; });
+    $("#start").style.display = "none"; $("#pv").classList.add("on"); document.body.classList.add("preview");
+    $("#pvList").innerHTML = steps.map(function (s, k) {
+      var tag = (s.invite ? "【点名】" : "") + (s.judge ? "【判断】" : "") + (s.timer && s.timer.tense ? "【限时" + s.timer.s + "秒】" : "") + (s.opt ? "【可跳过】" : "") + (s.read ? "【范读】" : "");
+      var w = s.say ? (L.cast[s.invite || s.judge ? "hy" : (s.who || "hy")].name + "：" + s.say) : (s.read ? "范读全文" : "（画面）");
+      return '<div data-i="' + k + '"><em>' + (k + 1) + "　" + L.secs[s.sec].name + "</em>" + tag + esc(w) + "</div>";
+    }).join("");
+    Array.prototype.forEach.call(document.querySelectorAll("#pvList div"), function (d) { d.onclick = function () { pv(+d.dataset.i); }; });
+    $("#pvHide").onclick = function () { $("#pv").classList.toggle("min"); };
+    try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {}
+    pv(0);
+  }
+
   /* ---------- 学生作答进来 ---------- */
   function onAns(a) {
+    if (PREVIEW) return;
     if (answers.some(function (x) { return x.id === a.id; })) return;
     answers.push(a);
     if (a.qid === "_join") { joined[a.student] = 1; drawJoin(); return; }
@@ -371,7 +497,7 @@
     });
   }
   function init() {
-    preload(); bindCtrl(); drawVis({ type: "title" }); setBg("xst-path.webp"); cast(null); sub(null); drawTop();
+    preload(); bindCtrl(); bindSet(); $("#pvBtn").onclick = startPreview; drawVis({ type: "title" }); setBg("xst-path.webp"); cast(null); sub(null); drawTop();
     if (S && S.ok()) {
       S.create(L.id, L.klass).then(function (id) {
         sid = id; drawJoin();
@@ -382,10 +508,20 @@
     } else drawJoin();
     $("#startBtn").onclick = function () {
       $("#start").style.display = "none";
-      try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {}
-      if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function () {});
+      audioOut();
       t0 = Date.now(); run(0);
     };
+    var sv = null; try { sv = JSON.parse(localStorage.getItem(PKEY) || "null"); } catch (e) {}
+    if (sv && Date.now() - sv.at < 3 * 3600 * 1000 && sv.idx > 0) {
+      var b = $("#resumeBtn"); b.style.display = "";
+      b.textContent = "接着上：第 " + (sv.idx + 1) + " 步（" + L.secs[steps[sv.idx].sec].name + "）";
+      b.onclick = function () {
+        $("#start").style.display = "none"; audioOut();
+        t0 = sv.t0; mood = []; for (var j = 0; j < sv.idx; j++) if (steps[j].mood) mood.push(steps[j].mood); drawMood();
+        (sv.inv || []).forEach(function (n) { invited[n] = 1; });
+        run(sv.idx);
+      };
+    }
   }
   window.addEventListener("load", init);
   window.LIVE_DEBUG = { run: run, shift: function (sec) { t0 -= sec * 1000; }, state: function () { return { idx: idx, sid: sid, joined: joined, answers: answers.length }; }, release: release };

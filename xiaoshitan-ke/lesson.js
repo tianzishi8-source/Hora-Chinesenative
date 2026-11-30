@@ -53,8 +53,8 @@ window.LIVE_LESSON = {
       vis: { type: "wall", qid: "q0", text: "同一个地方，你的心情会变吗？是什么让它变的？" },
       stu: { type: "input", qid: "q0", prompt: "同一个地方，你的心情会变吗？是什么让它变的？", frame: "在＿＿，我本来＿＿，后来＿＿，因为＿＿。", max: 40 },
       timer: { s: 90, tense: true } },
-    { sec: 0, who: "hy", invite: { from: "q0" }, say: "说一说你写的。", timer: { s: 30, tense: true } },
-    { sec: 0, who: "hy", invite: { from: "q0" }, say: "也说一说你写的。", timer: { s: 30, tense: true }, opt: { key: "inv0", name: "再请一位同学说经验" } },
+    { sec: 0, who: "hy", invite: { from: "q0", k: 1, of: 2 }, say: "说一说你写的。", timer: { s: 30, tense: true } },
+    { sec: 0, who: "hy", invite: { from: "q0", k: 2, of: 2 }, say: "也说一说你写的。", timer: { s: 30, tense: true }, opt: { key: "inv0", name: "再请一位同学说经验" } },
     { sec: 0, who: "hy", say: "天色、声音、安静，都会让同一个地方变得不一样。心情，会跟着环境变。", vis: { type: "wall", qid: "q0", text: "心情，会跟着环境变。" }, stu: { type: "wait", prompt: "看投屏。" } },
     { sec: 0, who: "hy", say: "一千二百年前，柳宗元在永州发现了一个小潭。", vis: { type: "dark" }, amb: "water" },
     { sec: 0, who: "hy", say: "他一开始很喜欢，后来却写下“不可久居”，走了。" },
@@ -75,7 +75,7 @@ window.LIVE_LESSON = {
 
     /* ───── 三、讲明与追问 ───── */
     // 3.1 第 1 段
-    { sec: 2, who: "hy", invite: {}, say: "朗读第一段。", vis: { type: "text", hl: [0] }, bg: "xst-bamboo.webp", stu: { type: "read", prompt: "听同学读第一段。", paras: [0] }, timer: { s: 40 } },
+    { sec: 2, who: "hy", invite: { k: 1, of: 1 }, say: "朗读第一段。", vis: { type: "text", hl: [0] }, bg: "xst-bamboo.webp", stu: { type: "read", prompt: "听同学读第一段。", paras: [0] }, timer: { s: 40 } },
     { sec: 2, who: "hy", say: "在设备上选：作者是先听见，还是先看见？",
       vis: { type: "dist", qid: "q1", text: "作者是先听见，还是先看见？" },
       stu: { type: "choice", qid: "q1", prompt: "作者是先听见，还是先看见？", opts: ["先听见", "先看见"], paras: [0] }, timer: { s: 20, tense: true } },
@@ -96,20 +96,20 @@ window.LIVE_LESSON = {
     { sec: 2, who: "hy", say: "好问题。在原文里找一句，说明水很清，写在设备上。",
       vis: { type: "wall", qid: "q4", text: "找一句：哪一句说明水很清？" },
       stu: { type: "input", qid: "q4", prompt: "第二段里，哪一句说明水很清？抄下来。", max: 30, paras: [1] }, timer: { s: 60, tense: true } },
-    { sec: 2, who: "hy", invite: { from: "q4" }, say: "说说你为什么选这一句。", timer: { s: 40, tense: true } },
+    { sec: 2, who: "hy", invite: { from: "q4", k: 1, of: 1 }, say: "说说你为什么选这一句。", timer: { s: 40, tense: true } },
     { sec: 2, who: "hy", say: "鱼“皆若空游无所依”，好像在空中游，没有依靠——因为水清得像没有一样。", vis: { type: "quote", lines: ["皆若空游无所依"] }, stu: { type: "wait", prompt: "看投屏。" } },
     { sec: 2, who: "hy", say: "“日光下澈，影布石上”，连鱼的影子，都清清楚楚落在石头上。", vis: { type: "quote", lines: ["皆若空游无所依", "日光下澈，影布石上"] } },
     { sec: 2, who: "hy", say: "不写水，写鱼，水的清自己就显出来了。我们把它叫作——以鱼写水。", vis: { type: "know", k: "以鱼写水", lines: ["不写水，写鱼，水清自现"] }, bg: "xst-fish.webp" },
     { sec: 2, who: "cg", say: "我要是那条鱼，就在空中游泳！", vis: { type: "img", img: "xst-fish.webp" } },
     { sec: 2, who: "hy", say: "鱼“似与游者相乐”——好像在和游人互相逗乐。他看得多开心！", mood: "似与游者相乐" },
     // 3.3 第 3 段
-    { sec: 2, who: "hy", invite: {}, say: "朗读第三段。", vis: { type: "text", hl: [2] }, bg: "xst-pond.webp", stu: { type: "read", prompt: "听同学读第三段。", paras: [2] }, timer: { s: 30 } },
+    { sec: 2, who: "hy", invite: { k: 1, of: 1 }, say: "朗读第三段。", vis: { type: "text", hl: [2] }, bg: "xst-pond.webp", stu: { type: "read", prompt: "听同学读第三段。", paras: [2] }, timer: { s: 30 } },
     { sec: 2, who: "hy", say: "三个词：斗折，像北斗星那样曲折；蛇行，像蛇那样蜿蜒前行。", vis: { type: "cards", big: true, cards: [["斗折", "像北斗星那样曲折"], ["蛇行", "像蛇那样蜿蜒前行"], ["犬牙差互", "像狗的牙齿那样交错"]] }, stu: { type: "wait", prompt: "看投屏。" } },
     { sec: 2, who: "hy", say: "犬牙差互，像狗的牙齿那样交错。" },
     { sec: 2, who: "hy", say: "在自己的纸上，画出小溪和两岸的样子。九十秒！助教老师，请看看大家的画。",
       vis: { type: "big", text: "在纸上画：\n潭西南的小溪，和两岸", small: "斗折蛇行　明灭可见　犬牙差互" },
       stu: { type: "timer", prompt: "在纸上画出小溪和两岸的样子。", paras: [2] }, timer: { s: 90, tense: true } },
-    { sec: 2, who: "hy", invite: {}, say: "举起你的画，说说是怎么画的。", timer: { s: 40, tense: true } },
+    { sec: 2, who: "hy", invite: { k: 1, of: 1 }, say: "举起你的画，说说是怎么画的。", timer: { s: 40, tense: true } },
     { sec: 2, who: "hy", say: "助教老师，请看这位同学的画：画出弯弯折折了吗？画出时隐时现了吗？请在屏幕上选。",
       judge: { opts: [
         { label: "都画出了", say: "画得好，弯折和时隐时现都有了。" },
@@ -134,12 +134,12 @@ window.LIVE_LESSON = {
     { sec: 3, who: "hy", say: "清弦说了一种。你怎么看？在设备上选一个原因，再写一句依据，最好是原文。",
       vis: { type: "dist", qid: "q6", text: "他为什么待不下去？", quotes: true },
       stu: { type: "choicetext", qid: "q6", prompt: "他为什么待不下去？选一个，再写一句依据（最好是原文）。", opts: ["环境太清太静", "天黑了", "他心里本来就有事", "其他"], frame: "依据（原文，或你知道的）：", max: 40, paras: [3] }, timer: { s: 75, tense: true } },
-    { sec: 3, who: "hy", invite: { diff: "q6" }, say: "说说你的理由。", timer: { s: 30, tense: true } },
+    { sec: 3, who: "hy", invite: { diff: "q6", k: 1, of: 2 }, say: "说说你的理由。", timer: { s: 30, tense: true } },
     { sec: 3, who: "hy", say: "助教老师，这位同学说的有没有依据？请在屏幕上选。",
       judge: { opts: [
         { label: "有依据", say: "有依据，说得清楚。" },
         { label: "还没有依据", say: "请你再找一句原文：哪一句告诉你的？" }] } },
-    { sec: 3, who: "hy", invite: { diff: "q6" }, say: "你选的不一样，说说你的理由。", timer: { s: 30, tense: true }, opt: { key: "inv6", name: "再请一位选得不同的同学" } },
+    { sec: 3, who: "hy", invite: { diff: "q6", k: 2, of: 2 }, say: "你选的不一样，说说你的理由。", timer: { s: 30, tense: true }, opt: { key: "inv6", name: "再请一位选得不同的同学" } },
     { sec: 3, who: "hy", say: "助教老师，这位同学说的有没有依据？请在屏幕上选。", opt: { key: "inv6", name: "再请一位选得不同的同学" },
       judge: { opts: [
         { label: "有依据", say: "有依据，说得清楚。" },
@@ -157,7 +157,7 @@ window.LIVE_LESSON = {
     { sec: 4, who: "hy", say: "在纸上写一句：他待不下去，是因为……要引一句原文。两分钟！",
       vis: { type: "big", text: "他待不下去，是因为……", small: "保底：一句话，引一句原文\n提前完成：说说“清”字前后的两种意思" },
       stu: { type: "timer", prompt: "在纸上写：他待不下去，是因为……（引一句原文）" }, timer: { s: 120, tense: true } },
-    { sec: 4, who: "hy", invite: {}, say: "读一读你写的。", timer: { s: 30, tense: true }, opt: { key: "w", name: "请一位同学读写的句子" } },
+    { sec: 4, who: "hy", invite: { k: 1, of: 1 }, say: "读一读你写的。", timer: { s: 30, tense: true }, opt: { key: "w", name: "请一位同学读写的句子" } },
     { sec: 4, who: "hy", say: "助教老师，请判断：这位同学引了原文吗？是自己的话吗？请在屏幕上选。", opt: { key: "w", name: "请一位同学读写的句子" },
       judge: { opts: [
         { label: "引了原文，是自己的话", say: "引了原文，又是自己的话，这就是我们要的。" },
@@ -174,6 +174,16 @@ window.LIVE_LESSON = {
       vis: { type: "path", items: ["HORA 网站", "八年级", "《小石潭记》", "自学版 第 1 天"] }, stu: { type: "path", prompt: "课后：自学版第 1 天（练习题在里面）", href: "../xiaoshitan/" } },
     { sec: 5, who: "hy", say: "请助教老师收齐大家的纸。今天就到这里，下课！", vis: { type: "end" } }
   ],
+  // 预览审课时，用这些示例作答填答案墙和选项分布（不会存进课堂）
+  samples: {
+    q0: ["在晚上的操场，本来很开心，后来人走光了，因为太安静", "在雨天的教室，本来很困，后来听着雨声很舒服", "在医院走廊，本来不怕，后来太安静，有点紧张"],
+    q1: ["先听见", "先听见", "先看见", "先听见"],
+    q2: ["心乐之", "心乐之", "如鸣佩环"],
+    q3: ["没有", "有", "没有", "没有"],
+    q4: ["皆若空游无所依", "日光下澈，影布石上", "皆若空游无所依"],
+    q5: ["凄神寒骨", "凄神寒骨", "悄怆幽邃"],
+    q6: [["环境太清太静", "以其境过清"], ["他心里本来就有事", "凄神寒骨，悄怆幽邃"], ["天黑了", "四面竹树环合"], ["环境太清太静", "寂寥无人"]]
+  },
   // 系统台词（点名、时间提醒、计时结束）
   sys: {
     invitePre: "请助教老师邀请",
