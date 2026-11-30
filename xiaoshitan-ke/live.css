@@ -169,7 +169,14 @@ body.dark .quote{color:#f2ead8;text-shadow:none}
 #pvList div.on{background:#f2c76e55;font-weight:700}
 body.preview #ctrl{opacity:1;right:25vw}
 
-body.textv #stage{left:11vw;right:11vw;top:8vh;height:68vh;z-index:9}
-body.textv .text{line-height:1.65;padding:2vh 2.2vw}
+body.textv #stage{left:9vw;right:9vw;top:7.5vh;height:74vh;z-index:9}
+body.textv .text{line-height:1.62;padding:2vh 2.2vw;background:rgba(255,252,243,.95)}
 #resumeBtn{font-size:1.6vw!important;padding:1.4vh 2vw!important;background:#8fd1b5!important;color:#1d2a26!important}
 #jumpDlg{bottom:auto;top:25vh;z-index:60}
+
+.card{transition:transform .3s}
+.card.on{border-color:var(--red);border-width:.5vh;transform:scale(1.12);background:#fff8e6}
+#prepBox{text-align:center}
+#prepBox .prepT{font-size:2.4vw}#prepBox .prepT b{color:#f2c76e;font-variant-numeric:tabular-nums}
+#prepBox ol{font-size:1.8vw;text-align:left;display:inline-block;margin-top:1.5vh;line-height:1.7}
+body.preview #stage,body.preview.textv #stage{right:25vw}body.preview #c-qx,body.preview #c-cg{right:24vw}

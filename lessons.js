@@ -38,6 +38,13 @@ window.HORA_LESSONS = [
   { id: "g8-xiaoshitan", folder: "xiaoshitan", grade: 8, title: "小石潭记", author: "柳宗元",
     blurb: "跟着柳先生，从小丘往西走一百二十步：先听见水声，再砍开竹子看见小潭、潭底的石头、空中游的鱼。第一天读懂、背第2段；后两天看他为什么越坐越冷。",
     open: 3, total: 3,
+    /* 11-30：加课堂版。点开时三选一：课堂（学生）、课堂（投屏，老师用）、自学版 */
+    chooseLead: "上课时选“课堂”；课后选“自学版”。",
+    choose: [
+      { label: "课堂 · 学生", folder: "xiaoshitan-ke/xue.html", desc: "上课时用：选自己的名字，跟着投屏作答。" },
+      { label: "课堂 · 投屏（老师用）", folder: "xiaoshitan-ke/index.html", desc: "老师在投屏电脑上打开：课前准备、上课、预览审课。" },
+      { label: "自学版", folder: "xiaoshitan", desc: "课后自学三天：读懂、背诵、练习题都在这里。" }
+    ],
     pic: "xiaoshitan/img/xst-pond.webp?v=2", picAlt: "示意画：竹林环绕的一个清澈小潭" },
   { id: "g8-dushu", folder: "dushu", grade: 8, title: "读书的三种姿势", author: "孙绍振",
     blurb: "读书有三种姿势：躺着读、坐着读、站着读。读懂它，复述它，最后站起来，读孙先生自己。",

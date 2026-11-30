@@ -129,7 +129,7 @@
     var h = "";
     if (v.type === "title") h = '<div class="pane title">' + L.title + "<small>唐 · " + L.author + "</small></div>";
     else if (v.type === "big") h = '<div class="pane big' + (v.core ? " core" : "") + '">' + esc(v.text) + (v.small ? '<span class="sm">' + esc(v.small) + "</span>" : "") + "</div>";
-    else if (v.type === "cards") h = '<div class="pane cards' + (v.big ? " wide" : "") + '">' + v.cards.map(function (c) { return '<div class="card"><b>' + c[0] + "</b><i>" + c[1] + "</i></div>"; }).join("") + "</div>";
+    else if (v.type === "cards") h = '<div class="pane cards' + (v.big ? " wide" : "") + '">' + v.cards.map(function (c, k) { return '<div class="card' + (v.on === k ? (v.bad ? " on bad" : " on") : "") + '"><b>' + c[0] + "</b><i>" + c[1] + "</i></div>"; }).join("") + "</div>";
     else if (v.type === "text") h = '<div class="pane text' + (v.hl ? "" : " all") + '">' + L.paras.map(function (p, i) { return '<p class="' + (v.hl && v.hl.indexOf(i) >= 0 ? "on" : "") + (v.now === i ? " now" : "") + '">' + p + "</p>"; }).join("") + "</div>";
     else if (v.type === "quote") h = '<div class="pane quote">' + v.lines.map(function (x) { return "<div>" + esc(x) + "</div>"; }).join("") + "</div>";
     else if (v.type === "know") h = '<div class="pane"><div class="know"><b>' + esc(v.k) + "</b>" + v.lines.map(function (x) { return "<span>" + esc(x) + "</span>"; }).join("") + "</div></div>";
@@ -152,7 +152,7 @@
     $("#stage").innerHTML = h;
     document.body.classList.toggle("textv", v.type === "text");
     var pane = $("#stage .text");
-    if (pane) { var fs = 1.62; pane.style.fontSize = fs + "vw"; while (pane.scrollHeight > $("#stage").clientHeight && fs > 1.1) { fs -= 0.06; pane.style.fontSize = fs + "vw"; } }
+    if (pane) { var fs = 2.4, sg = $("#stage"); pane.style.fontSize = fs + "vw"; while ((pane.scrollHeight > sg.clientHeight || pane.scrollWidth > sg.clientWidth + 2) && fs > 1.1) { fs -= 0.05; pane.style.fontSize = fs + "vw"; } }
   }
   function stepOf(qid) { for (var i = 0; i < steps.length; i++) if (steps[i].stu && steps[i].stu.qid === qid) return steps[i]; return null; }
   function drawMood() {
@@ -367,6 +367,12 @@
       if (!cur.audio) return;
       if (cur.audio.paused) { cur.audio.play(); $("#bPause").textContent = "暂停"; } else { cur.audio.pause(); $("#bPause").textContent = "接着说"; }
     };
+    function fullToggle() {
+      if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
+      else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function () {});
+    }
+    $("#bFull").onclick = fullToggle; $("#startFull").onclick = fullToggle;
+    document.addEventListener("fullscreenchange", function () { var t = document.fullscreenElement ? "退出全屏" : "全屏"; $("#bFull").textContent = t; $("#startFull").textContent = t; });
     $("#bJump").onclick = function () {
       $("#jumpBt").innerHTML = L.secs.map(function (x, n) { return '<button data-n="' + n + '">' + (n + 1) + " " + x.name + "</button>"; }).join("") + '<button class="alt" data-n="-1">取消</button>';
       $("#jumpDlg").classList.add("on");
@@ -507,6 +513,12 @@
         push();
       }).catch(function (e) { console.warn(e); drawJoin(); });
     } else drawJoin();
+    $("#prepBtn").onclick = async function () {
+      audioOut(); $("#prepBtn").style.display = "none"; $("#prepBox").style.display = "";
+      var end = Date.now() + 180000;
+      var iv = setInterval(function () { var l = Math.max(0, (end - Date.now()) / 1000); $("#prepCd").textContent = mmss(l); if (l <= 0) { clearInterval(iv); $("#prepCd").textContent = "准备好了，可以开始上课"; } }, 500);
+      for (var k = 0; k < L.sys.prep.length; k++) { await speak("hy", L.sys.prep[k]); await wait(600); }
+    };
     $("#startBtn").onclick = function () {
       $("#start").style.display = "none";
       audioOut();

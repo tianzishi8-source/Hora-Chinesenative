@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>小石潭记 · 课堂版（投屏）</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css">
-<link rel="stylesheet" href="live.css?v=4">
+<link rel="stylesheet" href="live.css?v=5">
 </head>
 <body>
 <div id="bg"></div><div id="bg2" style="opacity:0"></div><div id="veil"></div>
@@ -35,6 +35,7 @@
   <button id="bAdd">＋30秒</button>
   <button id="bJump">跳到环节</button>
   <button id="bSet">声音</button>
+  <button id="bFull">全屏</button>
   <button id="bNext">继续 ▶</button>
 </div>
 <div id="join">连接中…</div>
@@ -56,16 +57,17 @@
   <p>请学生用自己的设备打开：<b id="stuUrl"></b>，选自己的名字进入。</p>
   <div class="names" id="startNames"></div>
   <p id="startCount"></p>
-  <div class="sbtns"><button id="startBtn">开始上课</button><button id="resumeBtn" style="display:none"></button><button id="pvBtn" class="pvb">预览审课（不计时）</button><button id="startSet" class="pvb">声音设置</button></div>
-  <small>上课中：空格键或“继续”＝下一步；鼠标移到右下角显示控制条。想全屏请自己按 F11（Mac：Ctrl+Cmd+F），按 Esc 退出。</small>
+  <div id="prepBox" style="display:none"><div class="prepT">课前准备　<b id="prepCd">3:00</b></div><ol><li>拿出课本、笔记本和笔</li><li>用自己的设备打开课堂链接，选自己的名字</li></ol></div>
+  <div class="sbtns"><button id="prepBtn" class="pvb">课前准备（3 分钟）</button><button id="startBtn">开始上课</button><button id="resumeBtn" style="display:none"></button><button id="pvBtn" class="pvb">预览审课（不计时）</button><button id="startSet" class="pvb">声音设置</button><button id="startFull" class="pvb">全屏</button></div>
+  <small>上课中：空格键或“继续”＝下一步；鼠标移到右下角显示控制条。“全屏”按钮可以进入／退出全屏，Esc 也能退出。</small>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../ketang/roster.js"></script>
-<script src="lesson.js?v=2"></script>
-<script src="voice/index.js?v=1"></script>
+<script src="lesson.js?v=5"></script>
+<script src="voice/index.js?v=5"></script>
 <script src="sync.js?v=1"></script>
-<script src="live.js?v=4"></script>
+<script src="live.js?v=5"></script>
 <script>document.getElementById("stuUrl").textContent = location.href.replace(/index\.html.*$/, "").replace(/[?#].*$/, "") + "xue.html";</script>
 </body>
 </html>
