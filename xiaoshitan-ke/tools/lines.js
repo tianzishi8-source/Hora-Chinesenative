@@ -29,7 +29,7 @@ L.steps.forEach(st => {
   });
 });
 ROSTER.forEach(n => add("hy", L.sys.invitePre + n + L.sys.inviteSuf));
-add("hy", L.sys.tight);
+add("hy", L.sys.tight); add("hy", L.sys.paperDone); add("hy", L.sys.holdRead);
 (L.sys.prep || []).forEach(t => add("hy", t));
 const long = out.filter(x => x.shown.length > 56);
 if (long.length) console.error("超过56字：", long.map(x => x.shown));

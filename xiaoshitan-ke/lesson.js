@@ -28,8 +28,8 @@ window.LIVE_LESSON = {
   narr: "../xiaoshitan/voice/n",
   cast: {
     hy: { name: "徽音老师", img: ["../chars/teacher_outfit_ancient.webp", "../chars/teacher_outfit_daily.webp"], talk: "../chars/teacher_outfit_ancient_talk.webp" },
-    qx: { name: "清弦", img: ["../chars/qingxian_outfit_ancient.webp"] },
-    cg: { name: "长歌", img: ["../chars/changge_outfit_ancient.webp"] }
+    qx: { name: "清弦", img: ["../chars/qingxian_outfit_ancient_idle.webp", "../chars/qingxian_outfit_ancient.webp"], talk: "../chars/qingxian_outfit_ancient_talk.webp" },
+    cg: { name: "长歌", img: ["../chars/changge_outfit_ancient.webp"], talk: "../chars/changge_outfit_ancient_talk.webp" }
   },
   paras: [
     "从小丘西行百二十步，隔篁竹，闻水声，如鸣佩环，心乐之。伐竹取道，下见小潭，水尤清冽。全石以为底，近岸，卷石底以出，为坻，为屿，为嵁，为岩。青树翠蔓，蒙络摇缀，参差披拂。",
@@ -75,7 +75,7 @@ window.LIVE_LESSON = {
     { sec: 1, who: "cg", say: "第一排第三个字“坻”，我知道，读 dǐ！", v: "第一排第三个字，我知道，读底！", vis: { type: "cards", cards: [["篁", "huáng"], ["冽", "liè"], ["坻", "chí"], ["嵁", "kān"], ["佁", "yǐ"], ["俶", "chù"], ["翕", "xī"], ["邃", "suì"]], on: 2, bad: true } },
     { sec: 1, who: "hy", say: "全班看第一排第三个字，长歌读对了吗？一起告诉他，读——", wait: 3 },
     { sec: 1, who: "hy", say: "对，读 chí。水中的高地，叫坻。", v: "对，读迟。水中的高地，叫迟。", vis: { type: "cards", cards: [["篁", "huáng"], ["冽", "liè"], ["坻", "chí"], ["嵁", "kān"], ["佁", "yǐ"], ["俶", "chù"], ["翕", "xī"], ["邃", "suì"]], on: 2 } },
-    { sec: 1, who: "hy", say: "这几个字容易读错。请在课本上，给它们标上拼音。", vis: { type: "cards", cards: [["篁", "huáng"], ["冽", "liè"], ["坻", "chí"], ["嵁", "kān"], ["佁", "yǐ"], ["俶", "chù"], ["翕", "xī"], ["邃", "suì"]] }, stu: { type: "timer", prompt: "在课本上给这几个字标上拼音：篁 huáng　冽 liè　坻 chí　嵁 kān　佁 yǐ　俶 chù　翕 xī　邃 suì" }, timer: { s: 45, tense: true } },
+    { paper: true, sec: 1, who: "hy", say: "这几个字容易读错。请在课本上，给它们标上拼音。", vis: { type: "cards", cards: [["篁", "huáng"], ["冽", "liè"], ["坻", "chí"], ["嵁", "kān"], ["佁", "yǐ"], ["俶", "chù"], ["翕", "xī"], ["邃", "suì"]] }, stu: { type: "timer", prompt: "在课本上给这几个字标上拼音：篁 huáng　冽 liè　坻 chí　嵁 kān　佁 yǐ　俶 chù　翕 xī　邃 suì" }, timer: { s: 45, tense: true } },
     { sec: 1, who: "hy", say: "现在听全文。眼睛跟着看，留意哪里停顿。", vis: { type: "text", hl: null }, stu: { type: "read", prompt: "跟着看原文，留意停顿。" } },
     { sec: 1, read: [0, 1, 2, 3, 4] },
     { sec: 1, who: "hy", say: "全班一起读，读出停顿。助教老师，请在教室里走一圈，听听谁还没开口。", vis: { type: "text", hl: null }, timer: { s: 120 }, hold: true, tip: "全班齐读全文，读完点“继续”。", opt: { key: "qidu", name: "齐读全文", alt: { say: "时间紧，我们只齐读第一、二段。助教老师，请听听谁还没开口。", vis: { type: "text", hl: [0, 1] }, timer: { s: 60 }, tip: "全班齐读第一、二段，读完点“继续”。" } } },
@@ -129,7 +129,7 @@ window.LIVE_LESSON = {
     { sec: 2, who: "hy", invite: { k: 1, of: 1 }, say: "朗读第三段。", vis: { type: "text", hl: [2] }, bg: "xst-pond.webp", stu: { type: "read", prompt: "听同学读第三段。", paras: [2] }, timer: { s: 30 } },
     { sec: 2, who: "hy", say: "三个词：斗折，像北斗星那样曲折；蛇行，像蛇那样蜿蜒前行。", vis: { type: "cards", big: true, cards: [["斗折", "像北斗星那样曲折"], ["蛇行", "像蛇那样蜿蜒前行"], ["犬牙差互", "像狗的牙齿那样交错"]] }, stu: { type: "wait", prompt: "看投屏。" } },
     { sec: 2, who: "hy", say: "犬牙差互，像狗的牙齿那样交错。" },
-    { sec: 2, who: "hy", say: "在自己的纸上，画出小溪和两岸的样子。九十秒！助教老师，请看看大家的画。",
+    { paper: true, sec: 2, who: "hy", say: "在自己的纸上，画出小溪和两岸的样子。九十秒！助教老师，请看看大家的画。",
       vis: { type: "big", text: "在纸上画：\n潭西南的小溪，和两岸", small: "斗折蛇行　明灭可见　犬牙差互" },
       stu: { type: "timer", prompt: "在纸上画出小溪和两岸的样子。", paras: [2] }, timer: { s: 90, tense: true } },
     { sec: 2, who: "hy", invite: { k: 1, of: 1 }, say: "举起你的画，说说是怎么画的。", timer: { s: 40, tense: true } },
@@ -182,7 +182,7 @@ window.LIVE_LESSON = {
     { sec: 3, who: "hy", say: "就像我们开头写的：心情会被环境改变。柳宗元，也一样。", vis: { type: "wall", qid: "q0", text: "心情，会跟着环境变。" } },
 
     /* ───── 五、写 ───── */
-    { sec: 4, who: "hy", say: "在纸上写一句：他待不下去，是因为……要引一句原文。两分钟！",
+    { paper: true, sec: 4, who: "hy", say: "在纸上写一句：他待不下去，是因为……要引一句原文。两分钟！",
       vis: { type: "big", text: "他待不下去，是因为……", small: "保底：一句话，引一句原文\n提前完成：说说“清”字前后的两种意思" },
       stu: { type: "timer", prompt: "在纸上写：他待不下去，是因为……（引一句原文）" }, timer: { s: 120, tense: true } },
     { sec: 4, who: "hy", invite: { k: 1, of: 1 }, say: "读一读你写的。", timer: { s: 30, tense: true }, opt: { key: "w", name: "请一位同学读写的句子" } },
@@ -217,6 +217,8 @@ window.LIVE_LESSON = {
     invitePre: "请助教老师邀请",
     inviteSuf: "同学，",
     prep: ["同学们好，还有三分钟上课。", "请助教老师提醒大家：拿出课本、笔记本和笔。", "再用自己的设备打开课堂链接，选自己的名字。"],
+    paperDone: "时间到。助教老师，请看看大家是否都完成了；都完成了，请点继续。",
+    holdRead: "读完后，请助教老师点继续。",
     tight: "时间有点紧。我建议这一步留到课后。助教老师，请在屏幕上选：继续，或者跳过。",
     timeUp: "时间到。",
     next: "我们进入下一个环节。"

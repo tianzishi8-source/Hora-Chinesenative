@@ -16,7 +16,7 @@
   function dur(who, text) { var d = V[key(who, text)]; return (d || Math.max(1.5, vtext(text).length / 4.2)) / ((typeof SET !== "undefined" && SET.rate) || 1); }
 
   /* ---------- 声音 ---------- */
-  var SET = { vol: 1.8, rate: 1.0, amb: 0.15, pvVoice: false };
+  var SET = { vol: 1.8, rate: 1.0, amb: 0.15, pvVoice: false, auto: true };
   try { Object.assign(SET, JSON.parse(localStorage.getItem("hora-live-set") || "{}")); } catch (e) {}
   function saveSet() { try { localStorage.setItem("hora-live-set", JSON.stringify(SET)); } catch (e) {} }
   var AC = null, master = null, ambEl = null, voiceOn = false, ambName = null, ambMuted = false, PREVIEW = false;
@@ -277,7 +277,8 @@
   function holdFor(tip) {
     $("#ctrl").classList.add("need");
     if (tip) { $("#tip").textContent = "助教老师：" + tip; $("#tip").classList.add("on"); }
-    return new Promise(function (r) { cur.release = r; });
+    $("#waitBar").classList.add("on");
+    return new Promise(function (r) { cur.release = function () { $("#waitBar").classList.remove("on"); r(); }; });
   }
 
   async function run(i) {
@@ -287,7 +288,7 @@
     if (cur.audio) { try { cur.audio.pause(); } catch (e) {} }
     stopTimer(); $("#invite").classList.remove("on"); $("#judge").classList.remove("on"); $("#tight").classList.remove("on");
     $("#ctrl").classList.remove("need"); $("#tip").classList.remove("on"); cur.release = null;
-    document.body.classList.remove("scene", "sdim"); $("#cap").innerHTML = "";
+    document.body.classList.remove("scene", "sdim"); $("#cap").innerHTML = ""; $("#waitBar").classList.remove("on");
     var st = steps[i];
     try { localStorage.setItem(PKEY, JSON.stringify({ idx: i, t0: t0, at: Date.now(), inv: Object.keys(invited) })); } catch (e) {}
     // 可跳过的步骤：按实际用时判断
@@ -339,11 +340,25 @@
       var o = await jp; if (!alive(tk)) return;
       sub("hy", o.say); await speak("hy", o.say); if (!alive(tk)) return;
     }
+    // 等全班读：先由主讲老师请助教老师读完点继续
+    if (st.hold && SET.auto) { await speak("hy", L.sys.holdRead); if (!alive(tk)) return; }
     if (st.timer) {
-      await new Promise(function (r) { startTimer(st.timer.s, st.timer.tense, r); if (st.hold) { holdFor(st.tip).then(r); } else { cur.release = r; $("#ctrl").classList.remove("need"); } });
+      var how = await new Promise(function (r) {
+        startTimer(st.timer.s, st.timer.tense, function () { r("time"); });
+        if (st.hold) holdFor(st.tip).then(function () { r("click"); });
+        else { cur.release = function () { r("click"); }; $("#ctrl").classList.remove("need"); }
+      });
       if (!alive(tk)) return;
+      // 写在书上、纸上的任务：时间到不自动往下，请助教老师看过再点继续
+      if (st.paper && how === "time") {
+        if (SET.auto) { sub("hy", L.sys.paperDone); cast("hy"); await speak("hy", L.sys.paperDone); if (!alive(tk)) return; }
+        await holdFor("大家都完成了，点“继续”。"); if (!alive(tk)) return;
+      }
+      if (st.hold && how === "time") { await holdFor(st.tip); if (!alive(tk)) return; }
     } else if (st.wait) { await wait(st.wait * 1000); if (!alive(tk)) return; }
     else if (st.hold) { await holdFor(st.tip); if (!alive(tk)) return; }
+    // 关掉自动播放时：每一步都等助教老师点继续
+    if (!SET.auto) { await holdFor("点“继续”进入下一步。"); if (!alive(tk)) return; }
     if (ambMuted) { ambMuted = false; ambLevel(); }
     await wait(450); if (!alive(tk)) return;
     next();
@@ -428,6 +443,7 @@
   function bindSet() {
     var d = $("#setDlg");
     function show() {
+      $("#sAuto").checked = SET.auto !== false;
       $("#sVol").value = Math.round(SET.vol * 100); $("#sRate").value = Math.round(SET.rate * 100); $("#sAmb").value = Math.round(SET.amb * 100); $("#sPv").checked = !!SET.pvVoice;
       lab(); d.classList.add("on");
     }
@@ -437,6 +453,7 @@
       if (master) master.gain.value = SET.vol; if (cur.audio) cur.audio.playbackRate = SET.rate; ambLevel(); lab(); saveSet();
     }; });
     $("#sPv").onchange = function () { SET.pvVoice = $("#sPv").checked; saveSet(); };
+    $("#sAuto").onchange = function () { SET.auto = $("#sAuto").checked; saveSet(); };
     $("#sTry").onclick = function () { speak("hy", steps[0].say); };
     $("#sClose").onclick = function () { d.classList.remove("on"); };
     $("#bSet").onclick = show; $("#startSet").onclick = show;
@@ -527,6 +544,11 @@
     answers.push(a);
     if (a.qid === "_join") { joined[a.student] = 1; drawJoin(); return; }
     if (vis && (vis.type === "wall" || vis.type === "dist") && vis.qid === a.qid) drawVis();
+    var st = steps[idx];
+    if (timer && st && st.stu && st.stu.qid === a.qid && !st.invite) {
+      var n = Object.keys(joined).length, got = Object.keys(latestBy(a.qid)).length;
+      if (n > 0 && got >= n && timer.end - Date.now() > 4000) { timer.end = Date.now() + 3000; push({ left: 3, timerTense: timer.tense }); }
+    }
   }
   function drawJoin() {
     var n = Object.keys(joined).length;

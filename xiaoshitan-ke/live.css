@@ -100,7 +100,7 @@ body.dark .quote{color:#f2ead8;text-shadow:none}
 #sub .nm{font-size:1.4vw;color:var(--jade);font-weight:700;margin-bottom:.6vh}
 #sub .ln{font-size:2.3vw;line-height:1.5;color:var(--ink)}
 #sub.empty{opacity:0}
-#tip{position:fixed;left:17vw;bottom:18vh;font-size:1.25vw;color:#fff;background:rgba(178,58,42,.88);padding:.6vh 1vw;border-radius:.6vh;z-index:9;display:none}
+#tip{position:fixed;left:21vw;bottom:22vh;font-size:1.25vw;color:#fff;background:rgba(178,58,42,.88);padding:.6vh 1vw;border-radius:.6vh;z-index:9;display:none}
 #tip.on{display:block}
 
 /* 点名 */
@@ -199,3 +199,5 @@ body:not(.scene) #cap{display:none}
 .pane.board{display:inline-block;width:auto;min-width:46vw;max-width:100%;background:rgba(255,252,243,.9);border-radius:1.6vh;padding:2.4vh 2.6vw;box-shadow:0 1vh 3vh rgba(0,0,0,.14)}
 .board .qhead{background:none;box-shadow:none;padding:0;display:block}
 #stage{flex-direction:column}
+#waitBar{position:fixed;top:7.4vh;left:50%;transform:translateX(-50%);background:#b23a2a;color:#fff;font-size:1.7vw;padding:1vh 2vw;border-radius:0 0 1.2vh 1.2vh;z-index:25;display:none;box-shadow:0 .6vh 2vh rgba(0,0,0,.25)}
+#waitBar.on{display:block}
