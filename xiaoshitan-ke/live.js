@@ -136,11 +136,11 @@
     else if (v.type === "img") h = '<div class="pane imgbox"><img src="' + L.img + v.img + '">' + (v.cap ? '<div class="cap">' + esc(v.cap) + "</div>" : "") + "</div>";
     else if (v.type === "wall") {
       var m = latestBy(v.qid), ks = Object.keys(m);
-      h = '<div class="pane"><div class="qhead">' + esc(v.text) + '</div><div class="wall">' + ks.map(function (k) { return "<div>" + esc(m[k].txt || m[k].choice) + "</div>"; }).join("") + '</div><div class="count">已提交 ' + ks.length + " ／ " + Math.max(Object.keys(joined).length, ks.length) + "</div></div>";
+      h = '<div class="pane board"><div class="qhead">' + esc(v.text) + '</div><div class="wall">' + ks.map(function (k) { return "<div>" + esc(m[k].txt || m[k].choice) + "</div>"; }).join("") + '</div><div class="count">已提交 ' + ks.length + " ／ " + Math.max(Object.keys(joined).length, ks.length) + "</div></div>";
     } else if (v.type === "dist") {
       var mm = latestBy(v.qid), st = stepOf(v.qid), opts = (st && st.stu && st.stu.opts) || [], cnt = {}, tot = 0;
       Object.keys(mm).forEach(function (k) { var c = mm[k].choice; cnt[c] = (cnt[c] || 0) + 1; tot++; });
-      h = '<div class="pane"><div class="qhead">' + esc(v.text) + '</div><div class="dist">' + opts.map(function (o) {
+      h = '<div class="pane board"><div class="qhead">' + esc(v.text) + '</div><div class="dist">' + opts.map(function (o) {
         var n = cnt[o] || 0; return '<div class="bar"><span class="lb">' + esc(o) + '</span><span class="tr"><span class="fl" style="width:' + (tot ? n / tot * 100 : 0) + '%"></span></span><span class="n">' + n + "</span></div>";
       }).join("") + "</div>";
       if (v.quotes) h += '<div class="quotes">' + Object.keys(mm).filter(function (k) { return mm[k].txt; }).slice(0, 6).map(function (k) { return "<div>“" + esc(mm[k].txt) + "”</div>"; }).join("") + "</div>";
@@ -235,6 +235,7 @@
     if (st.timer) d += st.timer.s;
     if (st.wait) d += st.wait;
     if (st.read) d += st.read.length * 14;
+    if (st.scene) d += 18;
     if (st.judge) d += 12;
     return d;
   }
@@ -277,6 +278,7 @@
     if (cur.audio) { try { cur.audio.pause(); } catch (e) {} }
     stopTimer(); $("#invite").classList.remove("on"); $("#judge").classList.remove("on"); $("#tight").classList.remove("on");
     $("#ctrl").classList.remove("need"); $("#tip").classList.remove("on"); cur.release = null;
+    document.body.classList.remove("scene", "sdim"); $("#cap").innerHTML = "";
     var st = steps[i];
     try { localStorage.setItem(PKEY, JSON.stringify({ idx: i, t0: t0, at: Date.now(), inv: Object.keys(invited) })); } catch (e) {}
     // 可跳过的步骤：按实际用时判断
@@ -312,6 +314,7 @@
       cast(st.who); sub(st.who, st.say);
       await speak(st.who, st.say); if (!alive(tk)) return;
     }
+    if (st.scene) { await playScene(st.scene, tk); if (!alive(tk)) return; }
     if (st.read) {
       for (var r = 0; r < st.read.length; r++) {
         var p = st.read[r]; drawVis({ type: "text", hl: null, now: p });
@@ -340,6 +343,28 @@
     var act = /朗读|读一读/.test(st.say) ? "朗读" : "发言";
     var n = st.invite.of > 1 ? "（第 " + st.invite.k + "／" + st.invite.of + " 位）" : "";
     return act + n + (st.timer ? "　限时 " + st.timer.s + " 秒" : "");
+  }
+  function sceneShot(sc, k) {
+    var sh = sc.shots[k]; setBg(sh.img);
+    $("#cap").innerHTML = '<div class="ln">' + esc(sh.line) + "</div>";
+  }
+  async function playScene(sc, tk) {
+    document.body.classList.add("scene"); document.body.classList.toggle("sdim", !!sc.dim);
+    cast(null); sub(null); $("#stage").innerHTML = ""; vis = null;
+    if (sc.amb) setAmb(sc.amb);
+    var lens = sc.shots.map(function (x) { return x.line.length; }), tot = lens.reduce(function (a, b) { return a + b; }, 0), acc = 0;
+    var cuts = lens.map(function (l) { var c = acc / tot; acc += l; return c; }), shown = -1;
+    sceneShot(sc, 0); shown = 0;
+    var p = playClip(L.narr + sc.para + ".mp3", 1), a = cur.audio;
+    var iv = setInterval(function () {
+      if (!a || !a.duration) return;
+      var f = a.currentTime / a.duration, k = 0;
+      for (var j = 0; j < cuts.length; j++) if (f >= cuts[j] - 0.02) k = j;
+      if (k !== shown) { shown = k; sceneShot(sc, k); }
+    }, 200);
+    await p; clearInterval(iv);
+    await wait(1200);
+    document.body.classList.remove("scene", "sdim"); $("#cap").innerHTML = "";
   }
   function showInvite(name, st) {
     $("#inviteName").textContent = name; $("#inviteInfo").textContent = inviteInfo(st); $("#invite").classList.add("on");
@@ -427,11 +452,17 @@
     stopTimer(); ["#invite", "#judge", "#tight"].forEach(function (s) { $(s).classList.remove("on"); }); $("#tip").classList.remove("on");
     setBg(pvLast(i, function (s) { return s.bg; }) || "xst-path.webp");
     mood = []; for (var j = 0; j <= i; j++) if (steps[j].mood) mood.push(steps[j].mood); drawMood();
-    var v = pvLast(i, function (s) { return s.read ? { type: "text", hl: null } : s.vis; }) || { type: "title" };
+    var v = pvLast(i, function (s) { return s.read ? { type: "text", hl: null } : (s.scene ? { type: "none" } : s.vis); }) || { type: "title" };
     drawVis(v);
+    document.body.classList.remove("scene", "sdim"); $("#cap").innerHTML = "";
+    if (st.scene) {
+      document.body.classList.add("scene"); document.body.classList.toggle("sdim", !!st.scene.dim);
+      $("#cap").innerHTML = st.scene.shots.map(function (x) { return '<div class="ln">' + esc(x.line) + "</div>"; }).join("");
+      setBg(st.scene.shots[0].img);
+    }
     curStu = pvLast(i, function (s) { return s.stu; }) || { type: "wait" };
     var who = st.invite || st.judge ? "hy" : st.who;
-    cast(who || null);
+    cast(st.scene ? null : (who || null));
     if (st.invite) {
       var name = ROSTER[i % ROSTER.length];
       showInvite(name, st); sub("hy", L.sys.invitePre + name + L.sys.inviteSuf + st.say);
@@ -462,6 +493,7 @@
     if (SET.pvVoice) {
       if (st.invite) speak("hy", L.sys.invitePre + ROSTER[i % ROSTER.length] + L.sys.inviteSuf).then(function () { if (idx === i) speak("hy", st.say); });
       else if (st.say) speak(st.who || "hy", st.say);
+      else if (st.scene) playClip(L.narr + st.scene.para + ".mp3", 1);
     }
   }
   function startPreview() {
@@ -470,7 +502,7 @@
     $("#start").style.display = "none"; $("#pv").classList.add("on"); document.body.classList.add("preview");
     $("#pvList").innerHTML = steps.map(function (s, k) {
       var tag = (s.invite ? "【点名】" : "") + (s.judge ? "【判断】" : "") + (s.timer && s.timer.tense ? "【限时" + s.timer.s + "秒】" : "") + (s.opt ? "【可跳过】" : "") + (s.read ? "【范读】" : "");
-      var w = s.say ? (L.cast[s.invite || s.judge ? "hy" : (s.who || "hy")].name + "：" + s.say) : (s.read ? "范读全文" : "（画面）");
+      var w = s.say ? (L.cast[s.invite || s.judge ? "hy" : (s.who || "hy")].name + "：" + s.say) : (s.read ? "范读全文" : s.scene ? "【情景】第" + (s.scene.para + 1) + "段：画面＋原文朗读＋环境音" : "（画面）");
       return '<div data-i="' + k + '"><em>' + (k + 1) + "　" + L.secs[s.sec].name + "</em>" + tag + esc(w) + "</div>";
     }).join("");
     Array.prototype.forEach.call(document.querySelectorAll("#pvList div"), function (d) { d.onclick = function () { pv(+d.dataset.i); }; });

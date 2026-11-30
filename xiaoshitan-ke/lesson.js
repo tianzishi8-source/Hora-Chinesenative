@@ -24,7 +24,7 @@ window.LIVE_LESSON = {
   ],
   core: "这么清、这么美的地方，他为什么待不下去？",
   img: "../xiaoshitan/img/",
-  amb: { brook: "../xiaoshitan/amb/xst-brook.mp3", wind: "../xiaoshitan/amb/xst-wind.mp3", water: "../xiaoshitan/amb/xst-hear.mp3" },
+  amb: { brook: "../xiaoshitan/amb/xst-brook.mp3", wind: "../xiaoshitan/amb/xst-wind.mp3", water: "../xiaoshitan/amb/xst-hear.mp3", stream: "../xiaoshitan/amb/xst-stream.mp3", cold: "../xiaoshitan/amb/xst-cold.mp3" },
   narr: "../xiaoshitan/voice/n",
   cast: {
     hy: { name: "徽音老师", img: ["../chars/teacher_outfit_ancient.webp", "../chars/teacher_outfit_daily.webp"] },
@@ -82,6 +82,13 @@ window.LIVE_LESSON = {
 
     /* ───── 三、讲明与追问 ───── */
     // 3.1 第 1 段
+    { sec: 2, scene: { para: 0, amb: "water", shots: [
+        { img: "xst-path.webp", line: "从小丘西行百二十步，" },
+        { img: "xst-bamboo.webp", line: "隔篁竹，闻水声，如鸣佩环，心乐之。" },
+        { img: "xst-cut-front.webp", line: "伐竹取道，下见小潭，水尤清冽。" },
+        { img: "xst-stones.webp", line: "全石以为底，近岸，卷石底以出，为坻，为屿，为嵁，为岩。" },
+        { img: "xst-vines.webp", line: "青树翠蔓，蒙络摇缀，参差披拂。" }] },
+      stu: { type: "read", prompt: "听，看：跟着柳宗元走进小石潭。", paras: [0] } },
     { sec: 2, who: "hy", invite: { k: 1, of: 1 }, say: "朗读第一段。", vis: { type: "text", hl: [0] }, bg: "xst-bamboo.webp", stu: { type: "read", prompt: "听同学读第一段。", paras: [0] }, timer: { s: 40 } },
     { sec: 2, who: "hy", say: "在设备上选：作者是先听见，还是先看见？",
       vis: { type: "dist", qid: "q1", text: "作者是先听见，还是先看见？" },
@@ -93,6 +100,11 @@ window.LIVE_LESSON = {
     { sec: 2, who: "hy", say: "心乐之——心里很快乐。", vis: { type: "quote", lines: ["心乐之"] }, opt: { key: "q2", name: "第一段第二问（心乐之）" } },
     { sec: 2, who: "hy", say: "这里只讲一个词：清冽，是清澈而寒冷。水很清，也很凉。", vis: { type: "know", k: "清冽", lines: ["清澈而寒冷"] }, mood: "心乐之", stu: { type: "wait", prompt: "看投屏。" } },
     // 3.2 第 2 段
+    { sec: 2, scene: { para: 1, amb: "brook", shots: [
+        { img: "xst-fish.webp", line: "潭中鱼可百许头，皆若空游无所依。" },
+        { img: "xst-fish-floor.webp", line: "日光下澈，影布石上，" },
+        { img: "xst-fish-one.webp", line: "佁然不动；俶尔远逝，往来翕忽，似与游者相乐。" }] },
+      stu: { type: "read", prompt: "听，看：潭里的鱼。", paras: [1] } },
     { sec: 2, who: "hy", say: "第二段，全班一起读。", vis: { type: "text", hl: [1] }, bg: "xst-fish-floor.webp", stu: { type: "read", prompt: "全班齐读第二段。", paras: [1] }, timer: { s: 30 }, hold: true, tip: "全班读完第二段，点“继续”。" },
     { sec: 2, who: "cg", say: "这段写了水呀，“日光下澈”就是在写水！" },
     { sec: 2, who: "hy", say: "长歌说得对不对？在设备上选：第二段有没有一个字直接写水？",
@@ -110,6 +122,10 @@ window.LIVE_LESSON = {
     { sec: 2, who: "cg", say: "我要是那条鱼，就在空中游泳！", vis: { type: "img", img: "xst-fish.webp" } },
     { sec: 2, who: "hy", say: "鱼“似与游者相乐”——好像在和游人互相逗乐。他看得多开心！", mood: "似与游者相乐" },
     // 3.3 第 3 段
+    { sec: 2, scene: { para: 2, amb: "stream", dim: true, shots: [
+        { img: "xst-pond.webp", line: "潭西南而望，斗折蛇行，明灭可见。" },
+        { img: "xst-pond.webp", line: "其岸势犬牙差互，不可知其源。" }] },
+      stu: { type: "read", prompt: "听：往潭的西南望去。先在心里想一想它的样子。", paras: [2] } },
     { sec: 2, who: "hy", invite: { k: 1, of: 1 }, say: "朗读第三段。", vis: { type: "text", hl: [2] }, bg: "xst-pond.webp", stu: { type: "read", prompt: "听同学读第三段。", paras: [2] }, timer: { s: 30 } },
     { sec: 2, who: "hy", say: "三个词：斗折，像北斗星那样曲折；蛇行，像蛇那样蜿蜒前行。", vis: { type: "cards", big: true, cards: [["斗折", "像北斗星那样曲折"], ["蛇行", "像蛇那样蜿蜒前行"], ["犬牙差互", "像狗的牙齿那样交错"]] }, stu: { type: "wait", prompt: "看投屏。" } },
     { sec: 2, who: "hy", say: "犬牙差互，像狗的牙齿那样交错。" },
@@ -126,7 +142,12 @@ window.LIVE_LESSON = {
     { sec: 2, who: "hy", say: "看，这就是潭西南的小溪。", vis: { type: "img", img: "xst-stream.webp" }, bg: "xst-stream.webp", stu: { type: "wait", prompt: "看投屏，对一对你的画。" } },
     { sec: 2, who: "hy", say: "“明灭可见”：时而看得见，时而看不见。你画出时隐时现了吗？", wait: 3 },
     // 3.4 第 4 段
-    { sec: 2, who: "hy", say: "第四段，全班一起读。", vis: { type: "text", hl: [3] }, bg: "xst-cold.webp", amb: "wind", stu: { type: "read", prompt: "全班齐读第四段。", paras: [3] }, timer: { s: 30 }, hold: true, tip: "全班读完第四段，点“继续”。" },
+    { sec: 2, scene: { para: 3, amb: "cold", shots: [
+        { img: "xst-cold.webp", line: "坐潭上，四面竹树环合，寂寥无人，" },
+        { img: "xst-cold.webp", line: "凄神寒骨，悄怆幽邃。" },
+        { img: "xst-leave.webp", line: "以其境过清，不可久居，乃记之而去。" }] },
+      stu: { type: "read", prompt: "听，看：坐在潭边。", paras: [3] } },
+    { sec: 2, who: "hy", say: "第四段，全班一起读。", vis: { type: "text", hl: [3] }, bg: "xst-cold.webp", stu: { type: "read", prompt: "全班齐读第四段。", paras: [3] }, timer: { s: 30 }, hold: true, tip: "全班读完第四段，点“继续”。" },
     { sec: 2, who: "hy", say: "坐下来以后，他是什么感觉？在原文里找四个字，写在设备上。",
       vis: { type: "wall", qid: "q5", text: "坐下来以后，他是什么感觉？（原文四个字）" },
       stu: { type: "input", qid: "q5", prompt: "坐在潭上，他身上、心里是什么感觉？找原文四个字。", max: 10, paras: [3] }, timer: { s: 40, tense: true } },

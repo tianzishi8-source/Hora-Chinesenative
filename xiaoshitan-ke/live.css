@@ -9,7 +9,7 @@ button{font-family:inherit;cursor:pointer}
 
 /* 背景：场景图＋纸色 */
 #bg,#bg2{position:fixed;inset:0;background-size:cover;background-position:center;transition:opacity 1.2s}
-#veil{position:fixed;inset:0;background:linear-gradient(180deg,rgba(244,239,226,.58),rgba(244,239,226,.38) 45%,rgba(244,239,226,.72));pointer-events:none}
+#veil{position:fixed;inset:0;background:linear-gradient(180deg,rgba(244,239,226,.30),rgba(244,239,226,.12) 40%,rgba(244,239,226,.18) 70%,rgba(244,239,226,.55));pointer-events:none;transition:background 1s}
 #veil::after{content:none}
 body.dark #veil{background:rgba(8,14,12,.92)}
 body.dark #veil::after{opacity:0}
@@ -180,3 +180,22 @@ body.textv .text{line-height:1.62;padding:2vh 2.2vw;background:rgba(255,252,243,
 #prepBox .prepT{font-size:2.4vw}#prepBox .prepT b{color:#f2c76e;font-variant-numeric:tabular-nums}
 #prepBox ol{font-size:1.8vw;text-align:left;display:inline-block;margin-top:1.5vh;line-height:1.7}
 body.preview #stage,body.preview.textv #stage{right:25vw}body.preview #c-qx,body.preview #c-cg{right:24vw}
+
+/* 让画面成为情景：文字放在半透明纸面上，画面本身露出来 */
+.big,.quote,.qhead,.title{display:inline-block;background:rgba(255,252,243,.84);border-radius:1.4vh;padding:2.2vh 3vw;box-shadow:0 1vh 3vh rgba(0,0,0,.12)}
+.qhead{padding:1.2vh 2vw}
+.pane.wall,.wall{}
+body.dark .quote{background:none;box-shadow:none}
+/* 情景：画面铺满、慢慢推近，原文像电影字幕 */
+body.scene #veil{background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(10,18,15,.62))}
+body.scene.sdim #veil{background:linear-gradient(180deg,rgba(10,18,15,.35),rgba(10,18,15,.7))}
+body.scene #bg,body.scene #bg2{animation:kb 24s ease-out forwards}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.07)}}
+body.scene .who{opacity:0}
+body.scene #mood{opacity:0}
+#cap{position:fixed;left:8vw;right:8vw;bottom:7vh;text-align:center;z-index:8;pointer-events:none}
+#cap .ln{font-size:3.3vw;line-height:1.5;color:#fff;letter-spacing:.12em;text-shadow:0 .3vh 1.4vh rgba(0,0,0,.7);animation:fadeup 1s ease}
+body:not(.scene) #cap{display:none}
+.pane.board{display:inline-block;width:auto;min-width:46vw;max-width:100%;background:rgba(255,252,243,.9);border-radius:1.6vh;padding:2.4vh 2.6vw;box-shadow:0 1vh 3vh rgba(0,0,0,.14)}
+.board .qhead{background:none;box-shadow:none;padding:0;display:block}
+#stage{flex-direction:column}
