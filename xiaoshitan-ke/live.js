@@ -46,11 +46,20 @@
       a.play().catch(function () { setTimeout(fin, 300); });
     });
   }
+  var flapIv = null;
+  function flap(who, on) {   // 说话时张嘴、闭嘴交替
+    clearInterval(flapIv); flapIv = null;
+    var c = L.cast[who], el = document.querySelector("#c-" + who + " img");
+    if (!c || !c.talk || !el || !el.dataset.base) return;
+    if (!on) { el.src = el.dataset.base; return; }
+    var open = false;
+    flapIv = setInterval(function () { open = !open && Math.random() > 0.15; el.src = open ? c.talk : el.dataset.base; }, 150);
+  }
   function speak(who, text) {
     var k = key(who, text);
-    voiceOn = true; ambLevel();
+    voiceOn = true; ambLevel(); flap(who, true);
     var p = V[k] ? playClip("voice/" + k + ".mp3", SET.rate) : new Promise(function (r) { setTimeout(r, dur(who, text) * 1000 / SET.rate); });
-    return p.then(function () { voiceOn = false; ambLevel(); });
+    return p.then(function () { voiceOn = false; ambLevel(); flap(who, false); });
   }
   function setAmb(name) {
     if (name === undefined || name === ambName) return;
@@ -531,8 +540,9 @@
   function preload() {
     ["hy", "qx", "cg"].forEach(function (w) {
       var el = $("#c-" + w + " img"), list = L.cast[w].img.slice();
-      function tryNext() { if (!list.length) return; el.src = list.shift(); }
-      el.onerror = tryNext; tryNext();
+      function tryNext() { if (!list.length) return; var u = list.shift(); el.src = u; el.dataset.base = u.indexOf("ancient") >= 0 ? u : ""; }
+      el.onerror = tryNext; el.onload = function () { el.onerror = null; el.onload = null; }; tryNext();
+      if (L.cast[w].talk) { var pre = new Image(); pre.src = L.cast[w].talk; }
     });
   }
   function init() {

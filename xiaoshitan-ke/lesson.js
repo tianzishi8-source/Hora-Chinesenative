@@ -27,7 +27,7 @@ window.LIVE_LESSON = {
   amb: { brook: "../xiaoshitan/amb/xst-brook.mp3", wind: "../xiaoshitan/amb/xst-wind.mp3", water: "../xiaoshitan/amb/xst-hear.mp3", stream: "../xiaoshitan/amb/xst-stream.mp3", cold: "../xiaoshitan/amb/xst-cold.mp3" },
   narr: "../xiaoshitan/voice/n",
   cast: {
-    hy: { name: "徽音老师", img: ["../chars/teacher_outfit_ancient.webp", "../chars/teacher_outfit_daily.webp"] },
+    hy: { name: "徽音老师", img: ["../chars/teacher_outfit_ancient.webp", "../chars/teacher_outfit_daily.webp"], talk: "../chars/teacher_outfit_ancient_talk.webp" },
     qx: { name: "清弦", img: ["../chars/qingxian_outfit_ancient.webp"] },
     cg: { name: "长歌", img: ["../chars/changge_outfit_ancient.webp"] }
   },
