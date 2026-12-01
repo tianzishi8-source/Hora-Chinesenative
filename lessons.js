@@ -123,5 +123,12 @@ window.HORA_LESSONS = [
   { id: "g9-maiqi", folder: "maiqi", grade: 9, title: "麦琪的礼物", author: "欧·亨利",
     blurb: "一元八角七，第二天就是圣诞节。德拉卖了长发，吉姆推门进来，死死地盯着她……先听故事，再看两件礼物：作者为什么说这两个“傻孩子”最聪明？",
     open: 2, total: 2,
+    /* 12-01：两天课堂版。第 1 天课堂版先上线；第 2 天课堂版做好后加入 */
+    chooseLead: "上课时选“课堂”；课后选“自学版”。",
+    choose: [
+      { label: "课堂第1天 · 学生", folder: "maiqi-ke/xue.html", desc: "上课时用：选自己的名字，跟着投屏作答。" },
+      { label: "课堂第1天 · 投屏（老师用）", folder: "maiqi-ke/index.html", desc: "老师在投屏电脑上打开：课前阅读、分队、上课、预览审课。" },
+      { label: "自学版", folder: "maiqi", desc: "课后自学与练习。" }
+    ],
     pic: "maiqi/img/mq-cover.webp?v=2", picAlt: "示意画：圣诞前夜，煤气灯亮着的旧公寓小窗，篱笆上一只灰白色的猫" }
 ];
