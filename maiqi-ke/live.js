@@ -225,10 +225,14 @@
   var curStu = { type: "wait", prompt: "等待上课。" };
 
   /* ---------- 选人 ---------- */
+  var MAXSPEAK = 2, absent = {};
+  // 本节开口次数最少的人里随机选一位
+  function fewest(c) { var lo = Math.min.apply(null, c.map(function (n) { return invited[n] || 0; })); var f = c.filter(function (n) { return (invited[n] || 0) === lo; }); return f[Math.floor(Math.random() * f.length)]; }
   function pool() { var j = Object.keys(joined); return j.length ? j : ROSTER.slice(); }
   function pick(inv) {
-    var cand = pool().filter(function (n) { return !invited[n]; });
-    if (!cand.length) { invited = {}; cand = pool(); }
+    var cand = pool().filter(function (n) { return (invited[n] || 0) < MAXSPEAK && !absent[n]; });
+    if (!cand.length) cand = pool().filter(function (n) { return !absent[n]; });
+    if (!cand.length) cand = pool();
     if (inv.from) {
       var m = latestBy(inv.from), a = cand.filter(function (n) { return m[n]; });
       if (a.length) cand = a;
@@ -243,8 +247,8 @@
       if (!ct.length) { ct = pool().filter(function (n) { return team[n] === want; }); }
       if (ct.length) cand = ct;
     }
-    var name = cand[Math.floor(Math.random() * cand.length)];
-    invited[name] = 1; lastInvited = name; if (team[name] !== undefined) lastTeam = team[name];
+    var name = fewest(cand);
+    invited[name] = (invited[name] || 0) + 1; lastInvited = name; if (team[name] !== undefined) lastTeam = team[name];
     if (inv.diff) { var x = latestBy(inv.diff)[name]; if (x) lastDiff[inv.diff] = x.choice; }
     return name;
   }
@@ -328,7 +332,7 @@
     $("#ctrl").classList.remove("need"); $("#tip").classList.remove("on"); cur.release = null;
     document.body.classList.remove("scene", "sdim"); $("#cap").innerHTML = ""; $("#waitBar").classList.remove("on");
     var st = steps[i];
-    try { localStorage.setItem(PKEY, JSON.stringify({ idx: i, t0: t0, at: Date.now(), inv: Object.keys(invited) })); } catch (e) {}
+    try { localStorage.setItem(PKEY, JSON.stringify({ idx: i, t0: t0, at: Date.now(), inv: invited })); } catch (e) {}
     // 可跳过的步骤：按实际用时判断
     if (st.opt) {
       if (skipped[st.opt.key]) { return next(); }
@@ -374,6 +378,7 @@
     }
     if (st.judge) {
       cast("hy"); sub("hy", st.say);
+      if (st.judge.auto) { await autoCheck(st.judge.auto, tk); if (!alive(tk)) return; }
       var jp = judge(st);
       await speak("hy", st.say); if (!alive(tk)) return;
       var o = await jp; if (!alive(tk)) return;
@@ -439,6 +444,23 @@
     await wait(1200);
     document.body.classList.remove("scene", "sdim"); $("#cap").innerHTML = "";
   }
+  // 自动核对：被点名同学在设备上写的段号和原文，对不对得上课文（段号前后差一段也算）
+  function checkQuote(txt) {
+    if (!txt) return "none";
+    var body = String(txt).split("思路")[0], m = body.match(/(\d+)\s*段/) || body.match(/第\s*(\d+)/) || body.match(/^\s*(\d+)/);
+    if (!m) return "no";
+    var k = +m[1] - 1, q = body.replace(/第?\s*\d+\s*段?/g, "").replace(/[\s“”"'‘’「」：:，,。.、！？!?；;（）()…—\-＿_]/g, "");
+    if (q.length < 3) return "no";
+    var paras = [k - 1, k, k + 1].filter(function (i) { return i >= 0 && i < L.paras.length; }).map(function (i) { return L.paras[i].replace(/[\s“”"'‘’「」：:，,。.、！？!?；;（）()…—\-]/g, ""); }).join("|");
+    var n = q.length >= 4 ? 4 : 3;
+    for (var i = 0; i + n <= q.length; i++) if (paras.indexOf(q.substr(i, n)) >= 0) return "ok";
+    return "no";
+  }
+  async function autoCheck(qid, tk) {
+    var a = lastInvited ? latestBy(qid)[lastInvited] : null, r = checkQuote(a && a.txt), A = L.sys.auto;
+    if (r === "ok" && team[lastInvited] !== undefined) addScore(team[lastInvited], 1);
+    var line = A[r]; cast("hy"); sub("hy", line); await speak("hy", line);
+  }
   async function talkDoubts(dt, tk) {
     var D = L.doubts, rk = doubtRank(dt.qid).slice(0, dt.n);
     curStu = { type: "wait", prompt: "看投屏：全班疑问最多的句子。" }; push();
@@ -452,10 +474,10 @@
         for (var k = 0; k < prep.say.length; k++) { cast("hy"); sub("hy", prep.say[k]); await speak("hy", prep.say[k]); if (!alive(tk)) return; }
         await wait(600);
       } else {
-        var cand = pool().filter(function (n) { return r.who.indexOf(n) < 0 && !invited[n]; });
+        var cand = pool().filter(function (n) { return r.who.indexOf(n) < 0 && (invited[n] || 0) < MAXSPEAK && !absent[n]; });
         if (!cand.length) cand = pool().filter(function (n) { return r.who.indexOf(n) < 0; });
         if (!cand.length) cand = pool();
-        var name = cand[Math.floor(Math.random() * cand.length)]; invited[name] = 1; lastInvited = name; if (team[name] !== undefined) lastTeam = team[name];
+        var name = fewest(cand); invited[name] = (invited[name] || 0) + 1; lastInvited = name; if (team[name] !== undefined) lastTeam = team[name];
         var fake = { say: "说说你怎么读懂这一句的。", invite: { k: 1, of: 1 }, timer: { s: 40 } };
         showInvite(name, fake); cast("hy"); sub("hy", D.peerPre + name + D.peerSuf);
         push({ turn: name, turnPrompt: "说说你怎么读懂这一句的（限时 40 秒）：" + r.s.text });
@@ -467,7 +489,7 @@
   }
   function showInvite(name, st) {
     $("#inviteName").textContent = name; $("#inviteInfo").textContent = inviteInfo(st); $("#invite").classList.add("on");
-    $("#reroll").onclick = function () { delete invited[name]; var n2 = pick(st.invite); run2invite(n2, st); };
+    $("#reroll").onclick = function () { invited[name] = Math.max(0, (invited[name] || 1) - 1); absent[name] = 1; var n2 = pick(st.invite); run2invite(n2, st); };
   }
   async function run2invite(name, st) {   // 换一位：只重念名字
     var tk = cur.token;
@@ -688,11 +710,11 @@
       b.onclick = function () {
         $("#start").style.display = "none"; audioOut();
         t0 = sv.t0; mood = []; for (var j = 0; j < sv.idx; j++) if (steps[j].mood) mood.push(steps[j].mood); drawMood();
-        (sv.inv || []).forEach(function (n) { invited[n] = 1; });
+        if (Array.isArray(sv.inv)) sv.inv.forEach(function (n) { invited[n] = 1; }); else if (sv.inv) invited = sv.inv;
         run(sv.idx);
       };
     }
   }
   window.addEventListener("load", init);
-  window.LIVE_DEBUG = { run: run, shift: function (sec) { t0 -= sec * 1000; }, state: function () { return { idx: idx, sid: sid, joined: joined, answers: answers.length }; }, release: release };
+  window.LIVE_DEBUG = { run: run, shift: function (sec) { t0 -= sec * 1000; }, state: function () { return { idx: idx, sid: sid, joined: joined, answers: answers.length }; }, release: release, ans: function (a) { onAns(a); }, inv: function () { return invited; } };
 })();
