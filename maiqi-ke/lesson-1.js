@@ -25,7 +25,7 @@ window.LIVE_LESSON = {
   amb: {},
   narr: "../maiqi/voice/n",
   cast: {
-    hy: { name: "徽音老师", img: ["../chars/teacher_outfit_daily.webp"] },
+    hy: { name: "徽音老师", img: ["../chars/teacher_outfit_daily.webp"], talk: "../chars/teacher_outfit_daily_talk.webp" },
     qx: { name: "清弦", img: ["../chars/qingxian_outfit_daily_idle.webp", "../chars/qingxian_outfit_daily.webp"], talk: "../chars/qingxian_outfit_daily_talk.webp" },
     cg: { name: "长歌", img: ["../chars/changge_outfit_daily_base.webp", "../chars/changge_outfit_daily.webp"], talk: "../chars/changge_outfit_daily_talk.webp" }
   },
