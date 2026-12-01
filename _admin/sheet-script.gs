@@ -20,6 +20,7 @@
  */
 
 const TEACHER_PASSWORD = '在这里改成你的老师密码';
+const GUEST_PASSWORD = 'kanke2580';   // 来访老师用：只能看（全班作答、名单），不能撤下分享、改作业状态、清头像。不用了改成 '' 就关掉。
 const CLASS_CODES = [];   // 例：['G8A','G8B']。留空 [] 表示任何班级码都可以。
 
 /* ---------- 下面不用改 ---------- */
@@ -54,7 +55,9 @@ function handle(q) {
   const lesson = String(q.lesson || '').slice(0, 60);
   if (!lesson) fail('bad');
   if (a === 't_all' || a === 't_hide' || a === 't_hwflag' || a === 't_roster' || a === 't_avclear') {
-    if (String(q.pw || '') !== TEACHER_PASSWORD) fail('pw');
+    const pw = String(q.pw || '');
+    const guest = GUEST_PASSWORD && pw === GUEST_PASSWORD && (a === 't_all' || a === 't_roster');
+    if (pw !== TEACHER_PASSWORD && !guest) fail('pw');
     if (a === 't_roster') return teacherRoster();
     if (a === 't_hwflag') return teacherHwFlag(lesson, q);
     if (a === 't_avclear') return teacherAvClear(lesson, q.sid);
