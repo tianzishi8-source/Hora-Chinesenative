@@ -1,0 +1,25 @@
+/* 《读书的三种姿势》专属外观：书房 · 灯下（12-01，照 kule 的 theme-kule.css 改）
+   画面按场景换色调：卧室、书桌前的夜里是夜蓝（night），书房、白天的桌面是灯下的暖黄（warm），荷塘月色是月下的青灰（moon），讲堂用默认的木色。
+   原文区：一页旧书——米黄的纸、上下两道墨色细线、顶上一行小字栏目名。 */
+body.th-dushu{--th-glass:rgba(58,42,28,0.56);--th-glass2:rgba(46,33,22,0.82);--th-line:rgba(255,232,196,.16);--th-ink:#f6ecdc;--th-dim:rgba(246,236,220,.74);
+  --th-acc:#d8ad6a;--th-acc-ink:#20170a;--th-vig:rgba(30,20,10,.34);--th-bg:#2a2119;--thi-acc:#d8ad6a}
+body.th-dushu[data-tint=warm]{--th-glass:rgba(84,58,32,0.54);--th-glass2:rgba(70,48,28,0.82);--th-line:rgba(255,226,180,.18);--th-ink:#fbefdc;--th-vig:rgba(70,40,12,.30)}
+body.th-dushu[data-tint=night]{--th-glass:rgba(40,44,66,0.58);--th-glass2:rgba(32,35,54,0.84);--th-line:rgba(225,228,250,.16);--th-ink:#f0f0f8;--th-vig:rgba(14,16,34,.36);--th-bg:#23253a;--th-acc:#e6b86a}
+body.th-dushu[data-tint=moon]{--th-glass:rgba(30,52,54,0.56);--th-glass2:rgba(24,42,46,0.84);--th-line:rgba(220,240,235,.16);--th-ink:#eef4f0;--th-vig:rgba(10,24,28,.34);--th-bg:#1c2e30}
+/* 原文：旧书的一页 */
+body.th-dushu #reader{background:
+  linear-gradient(180deg,rgba(40,30,22,.78) 0,rgba(40,30,22,.78) 1.5px,transparent 1.5px,transparent 4px,rgba(40,30,22,.5) 4px,rgba(40,30,22,.5) 5px,transparent 5px),
+  radial-gradient(120% 90% at 0% 0%,rgba(255,250,236,.55),transparent 55%),
+  radial-gradient(110% 90% at 100% 100%,rgba(140,100,55,.16),transparent 60%),
+  url(img/paper.webp) 0 0/512px,#f4ead6!important;border-radius:4px!important}
+body.th-dushu #reader .rhead::before{content:"读书妙语 · 孙绍振";display:block;width:100%;font-family:var(--f-ui);font-size:.72rem;letter-spacing:.3em;color:#8a2f24;margin-bottom:2px}
+body.th-dushu #reader .rhead{flex-wrap:wrap}
+body.th-dushu #rbody p{text-indent:2em}
+body.th-dushu #rbody p.src{text-indent:0}
+body.th-dushu #rbody p.src::before{content:none!important}
+/* 本课段落不报“第几段”（旧版口径），左边原文也不显示段号 */
+body.th-dushu #rbody p::before{content:none!important}
+/* “三种姿势，比一比”：三行较长，行距放宽一点 */
+body.th-dushu .xlines .xli{line-height:1.75}
+/* 开场竖排标题“读书的三种姿势”七个字：字距收一点、字号随屏高，免得最后一个字掉到第二列 */
+body.th-dushu #thIntro .thi-t{font-size:min(clamp(3rem,6.6vw,5.2rem),9.6vh);letter-spacing:.16em}
