@@ -38,7 +38,7 @@ def to_wav_array(mp3):
 
 async def edge_seg(text, it, sem):
     import edge_tts.communicate as C
-    C._SSL_CTX = ssl.create_default_context(cafile="/root/.ccr/ca-bundle.crt")
+    C._SSL_CTX = C.SSL_CTX = ssl.create_default_context(cafile="/root/.ccr/ca-bundle.crt")
     import edge_tts
     err = None
     async with sem:

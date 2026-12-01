@@ -1,0 +1,35 @@
+/* 《孔孟论学习》专属外观：杏下读书 · 秋叶金（12-01，沿用旧版主题色：秋叶金、木色玻璃）
+   场景按画面换色调：吉他、书房是灯下的暖黄；网课是夜里的屏幕蓝；奕秋、杏树下是青绿；挖井是土色；长城是暮色。
+   原文区：一页线装旧书——米黄的纸、上下两道朱色细线、顶上一行小字栏目名；每则上方标出处（不显示段号，课上不说“第几段”）。 */
+body.th-kongmeng{--th-glass:rgba(48,40,26,0.58);--th-glass2:rgba(40,33,22,0.84);--th-line:rgba(255,232,196,.16);--th-ink:#f6ecdc;--th-dim:rgba(246,236,220,.74);
+  --th-acc:#cfa45c;--th-acc-ink:#1f1608;--th-vig:rgba(30,22,10,.34);--th-bg:#2a2318;--thi-acc:#cfa45c}
+body.th-kongmeng[data-tint=warm]{--th-glass:rgba(84,58,32,0.54);--th-glass2:rgba(70,48,28,0.82);--th-line:rgba(255,226,180,.18);--th-ink:#fbefdc;--th-vig:rgba(70,40,12,.30)}
+body.th-kongmeng[data-tint=night]{--th-glass:rgba(34,42,62,0.58);--th-glass2:rgba(28,34,52,0.84);--th-line:rgba(210,222,250,.16);--th-ink:#eef1f8;--th-vig:rgba(10,14,30,.38);--th-bg:#20263a}
+body.th-kongmeng[data-tint=green]{--th-glass:rgba(40,56,40,0.54);--th-glass2:rgba(32,46,32,0.82);--th-line:rgba(226,240,214,.16);--th-ink:#f1f4ea;--th-vig:rgba(16,28,14,.30);--th-bg:#22301f}
+body.th-kongmeng[data-tint=earth]{--th-glass:rgba(66,50,34,0.58);--th-glass2:rgba(54,40,26,0.84);--th-line:rgba(240,220,190,.16);--th-ink:#f7eddf;--th-vig:rgba(40,26,12,.36)}
+body.th-kongmeng[data-tint=dusk]{--th-glass:rgba(78,46,40,0.54);--th-glass2:rgba(64,38,34,0.84);--th-line:rgba(255,214,190,.18);--th-ink:#fbeee4;--th-vig:rgba(50,20,14,.32);--th-acc:#e8b060}
+/* 原文：线装旧书的一页 */
+body.th-kongmeng #reader{background:
+  linear-gradient(180deg,rgba(150,48,36,.72) 0,rgba(150,48,36,.72) 1.5px,transparent 1.5px,transparent 4px,rgba(150,48,36,.45) 4px,rgba(150,48,36,.45) 5px,transparent 5px),
+  radial-gradient(120% 90% at 0% 0%,rgba(255,250,236,.55),transparent 55%),
+  radial-gradient(110% 90% at 100% 100%,rgba(140,100,55,.16),transparent 60%),
+  url(img/paper.webp) 0 0/512px,#f4ead6!important;border-radius:4px!important}
+body.th-kongmeng #reader .rhead::before{content:"论语六则 · 孟子三则";display:block;width:100%;font-family:var(--f-ui);font-size:.72rem;letter-spacing:.3em;color:#8a2f24;margin-bottom:2px}
+body.th-kongmeng #reader .rhead{flex-wrap:wrap}
+body.th-kongmeng #rbody p{text-indent:0;margin-bottom:1.1em}
+/* 每则上方：出处（代替段号） */
+body.th-kongmeng #rbody p[data-p]::before{display:block;width:auto;margin:0 0 .15em;padding:0;font-family:var(--f-ui);font-size:.72rem;font-weight:500;letter-spacing:.12em;color:#8a2f24;opacity:.85;vertical-align:baseline}
+body.th-kongmeng #rbody p[data-p="0"]::before{content:"《论语·学而》"}
+body.th-kongmeng #rbody p[data-p="1"]::before{content:"《论语·为政》"}
+body.th-kongmeng #rbody p[data-p="2"]::before{content:"《论语·为政》"}
+body.th-kongmeng #rbody p[data-p="3"]::before{content:"《论语·为政》"}
+body.th-kongmeng #rbody p[data-p="4"]::before{content:"《论语·公冶长》"}
+body.th-kongmeng #rbody p[data-p="5"]::before{content:"《论语·雍也》"}
+body.th-kongmeng #rbody p[data-p="6"]::before{content:"《孟子·告子上》"}
+body.th-kongmeng #rbody p[data-p="7"]::before{content:"《孟子·尽心上》"}
+body.th-kongmeng #rbody p[data-p="8"]::before{content:"《孟子·尽心下》"}
+body.th-kongmeng #rbody p.src::before{content:none!important}
+/* 分层用的缝不用 */
+body.th-kongmeng #rbody .gap{display:none}
+/* 默写时盖住原文 */
+body.th-kongmeng.cover-text #reader::after{content:"默写中，原文先盖住"}
