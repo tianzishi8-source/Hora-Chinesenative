@@ -233,3 +233,5 @@ body:not(.scene) #cap{display:none}
 @keyframes toastIn { 0% { opacity: 0; transform: translate(-50%, -1vw) scale(.9); } 12% { opacity: 1; transform: translate(-50%, 0) scale(1.06); } 20% { transform: translate(-50%, 0) scale(1); } 80% { opacity: 1; } 100% { opacity: 0; } }
 #startNames span u { display: block; font-size: .75em; text-decoration: none; color: #999; margin-top: .2em; cursor: pointer; }
 #startNames span u.on { color: #b5651d; font-weight: 700; }
+.qhead .cphint{display:block;font-size:1vw;color:#9a8a74;font-weight:400;margin-top:.3vh}
+.wall.cp > div{cursor:pointer}.wall.cp > div:hover{outline:2px solid #e0a44a}

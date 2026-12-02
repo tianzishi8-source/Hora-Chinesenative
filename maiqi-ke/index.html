@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>麦琪的礼物 · 第1天 · 课堂版（投屏）</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css">
-<link rel="stylesheet" href="live.css?v=2">
+<link rel="stylesheet" href="live.css?v=3">
 </head>
 <body>
 <div id="bg"></div><div id="bg2" style="opacity:0"></div><div id="veil"></div>
@@ -62,6 +62,7 @@
   <p>课堂版 · 主讲：徽音老师（AI）　助教：现场老师</p>
   <p class="sm">点名字可以换队（长歌队／清弦队）。没有设备的同学，点名字下的“没设备？”，标成纸上作答，也会被点名。</p>
   <p>请学生用自己的设备打开：<b id="stuUrl"></b>，选自己的名字进入。</p>
+  <p class="sm">课前先在另一个标签页打开 <a href="https://claude.ai/artifact/5n1fVCwweMUvfbR1aH6mgJ" target="_blank" rel="noopener" style="color:#f0c374">“问一问”页面</a>（用你的 Claude 账号），问一个试试，允许它使用 Claude、朗读和麦克风。课上“问德拉”“问讲故事的人”时切过去。</p>
   <div class="names" id="startNames"></div>
   <p id="startCount"></p>
   <div id="preBox" style="display:none"><div class="prepT">课前阅读　<b id="preCd"></b>　<button id="preLess" class="mini">－5分钟</button><button id="preMore" class="mini">＋5分钟</button></div><p id="preTip"></p></div>
@@ -72,10 +73,10 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../ketang/roster.js"></script>
-<script src="lesson-1.js?v=6"></script>
-<script src="voice/index.js?v=4"></script>
+<script src="lesson-1.js?v=8"></script>
+<script src="voice/index.js?v=5"></script>
 <script src="sync.js?v=1"></script>
-<script src="live.js?v=8"></script>
+<script src="live.js?v=9"></script>
 <script>document.getElementById("stuUrl").textContent = location.href.replace(/[^/]*$/, "") + "xue.html";</script>
 </body>
 </html>

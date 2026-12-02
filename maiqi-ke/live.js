@@ -165,7 +165,7 @@
           '</div><div class="count">' + teamCount(v.qid, ks.length) + "</div></div>";
         $("#stage").innerHTML = h; fitBoard(); return;
       }
-      h = '<div class="pane board"><div class="qhead">' + esc(v.text) + '</div><div class="wall">' + ks.map(function (k) { return "<div>" + esc(m[k].txt || m[k].choice) + "</div>"; }).join("") + '</div><div class="count">' + teamCount(v.qid, ks.length) + "</div></div>";
+      h = '<div class="pane board"><div class="qhead">' + esc(v.text) + (v.copy ? '<small class="cphint">点一条可以复制</small>' : "") + '</div><div class="wall' + (v.copy ? " cp" : "") + '">' + ks.map(function (k) { return "<div>" + esc(m[k].txt || m[k].choice) + "</div>"; }).join("") + '</div><div class="count">' + teamCount(v.qid, ks.length) + "</div></div>";
     } else if (v.type === "dist") {
       var mm = latestBy(v.qid), st = stepOf(v.qid), opts = (st && st.stu && st.stu.opts) || [], cnt = {}, tot = 0;
       Object.keys(mm).forEach(function (k) { var c = mm[k].choice; cnt[c] = (cnt[c] || 0) + 1; tot++; });
@@ -210,6 +210,10 @@
     Object.keys(joined).forEach(function (k) { var t = team[k] ? 1 : 0; n[t]++; if (m[k]) c[t]++; });
     return '<span class="tc0">' + TEAMN[0] + " " + c[0] + "／" + n[0] + '</span>　<span class="tc1">' + TEAMN[1] + " " + c[1] + "／" + n[1] + "</span>";
   }
+  document.addEventListener("click", function (e) {
+    var d = e.target.closest && e.target.closest("#stage .wall.cp > div"); if (!d) return;
+    var t = d.textContent; try { navigator.clipboard.writeText(t).then(function () { toast("已复制：" + t.slice(0, 16)); }, function () { toast("复制不了，请手动输入"); }); } catch (x) { toast("复制不了，请手动输入"); }
+  });
   function stepOf(qid) { for (var i = 0; i < steps.length; i++) if (steps[i].stu && steps[i].stu.qid === qid) return steps[i]; return null; }
   function drawMood() {
     if (!mood.length) { $("#mood").innerHTML = ""; return; }
@@ -402,7 +406,7 @@
       if (L.cheer && tm >= 0 && (o.pts || st.judge.auto)) { await cheer(tm, before, tk); if (!alive(tk)) return; }
     }
     // 等全班读：先由主讲老师请助教老师读完点继续
-    if (st.hold && SET.auto) { await speak("hy", L.sys.holdRead); if (!alive(tk)) return; }
+    if (st.hold && SET.auto && st.holdSay !== false) { var hs = st.holdSay || L.sys.holdRead; sub("hy", hs); await speak("hy", hs); if (!alive(tk)) return; }
     if (st.timer) {
       var how = await new Promise(function (r) {
         startTimer(st.timer.s, st.timer.tense, function () { r("time"); });

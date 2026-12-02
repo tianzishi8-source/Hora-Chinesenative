@@ -17,8 +17,8 @@ window.LIVE_LESSON = {
   teams: true,
   preread: { min: 15, paras: [0, 29], tip: "读第 1–30 段，读到“死死地盯着德拉”就停；填好阅读单。" },
   secs: [
-    { name: "进入", s: 200 }, { name: "圈疑问", s: 300 }, { name: "怎样写穷", s: 540 },
-    { name: "怎样写爱", s: 540 }, { name: "吉姆", s: 180 }, { name: "预测", s: 420 }, { name: "收束", s: 220 }
+    { name: "进入", s: 180 }, { name: "圈疑问", s: 240 }, { name: "怎样写穷", s: 420 },
+    { name: "怎样写爱", s: 600 }, { name: "吉姆", s: 390 }, { name: "预测", s: 330 }, { name: "收束", s: 240 }
   ],
   core: "作者没有一句说“他们很穷”“她很爱他”，我们是怎么读出来的？",
   img: "../maiqi/img/",
@@ -60,22 +60,14 @@ window.LIVE_LESSON = {
       vis: { type: "wall", qid: "q1", text: "作者是怎样写“穷”的？（段号＋原文＋思路）", byTeam: true }, bg: "mq-window.webp",
       stu: { type: "input", qid: "q1", prompt: "找一处写“穷”的地方。", frame: "第＿段：“＿＿＿”。思路：＿＿＿＿", max: 80, paras: [0, 29] }, timer: { s: 120, tense: true } },
     { sec: 2, who: "qx", say: "我先说一处：第一段，“一元八角七”。可是这为什么就是穷呢？" },
-    { sec: 2, who: "hy", invite: { team: "alt", k: 1, of: 4 }, say: "说说你们队找到的：哪一段，思路是什么？", timer: { s: 40, tense: true } },
+    { sec: 2, who: "hy", invite: { team: "alt", k: 1, of: 2 }, say: "说说你们队找到的：哪一段，思路是什么？", timer: { s: 40, tense: true } },
     { sec: 2, who: "hy", say: "助教老师，请判断：这位同学的思路，说清楚了吗？请在屏幕上选。", judge: { auto: "q1", opts: [
       { label: "思路清楚（加1分）", pts: 1, say: "思路也说清楚了，再加一分！" },
       { label: "思路还不清（不加）", pts: 0, say: "思路还可以再说清楚一点：这一处为什么就是穷？" }] } },
-    { sec: 2, who: "hy", invite: { team: "alt", k: 2, of: 4 }, say: "该另一队了。哪一段，思路是什么？", timer: { s: 40, tense: true } },
+    { sec: 2, who: "hy", invite: { team: "alt", k: 2, of: 2 }, say: "该另一队了。哪一段，思路是什么？", timer: { s: 40, tense: true } },
     { sec: 2, who: "hy", say: "助教老师，请判断：思路说清楚了吗？", judge: { auto: "q1", opts: [
       { label: "思路清楚（加1分）", pts: 1, say: "说得好，再加一分！" },
       { label: "思路还不清（不加）", pts: 0, say: "为什么能看出穷，再想想。" }] } },
-    { sec: 2, who: "hy", invite: { team: "alt", k: 3, of: 4 }, say: "再来一处，不能和前面重复。哪一段，思路是什么？", timer: { s: 40, tense: true }, opt: { key: "p3", name: "写穷：第三、四位同学" } },
-    { sec: 2, who: "hy", say: "助教老师，请判断：思路说清楚了吗？", opt: { key: "p3", name: "写穷：第三、四位同学" }, judge: { auto: "q1", opts: [
-      { label: "思路清楚（加1分）", pts: 1, say: "又说清一处，再加一分！" },
-      { label: "思路还不清（不加）", pts: 0, say: "再想想，为什么这一处就是穷。" }] } },
-    { sec: 2, who: "hy", invite: { team: "alt", k: 4, of: 4 }, say: "最后一位：哪一段，思路是什么？", timer: { s: 40, tense: true }, opt: { key: "p3", name: "写穷：第三、四位同学" } },
-    { sec: 2, who: "hy", say: "助教老师，请判断：思路说清楚了吗？", opt: { key: "p3", name: "写穷：第三、四位同学" }, judge: { auto: "q1", opts: [
-      { label: "思路清楚（加1分）", pts: 1, say: "又说清一处，再加一分！" },
-      { label: "思路还不清（不加）", pts: 0, say: "再想想，为什么这一处就是穷。" }] } },
     { sec: 2, who: "hy", say: "大家找的，加上我找的，放在一起看：“一元八角七”，第一、八、二十六段，一共出现五次。", vis: { type: "know", k: "作者怎样写“穷”", lines: ["数字：一元八角七（第1、8、26段，共五次）、房租八美元一周、收入二十美元一周", "名字：“迪林厄姆”快缩成一个字母 D（第6段）", "环境：灰蒙蒙、灰白色——日子和心情都灰暗（第8段）"] } },
     { sec: 2, who: "hy", say: "连名字都在“缩水”；窗外三个“灰”，日子和心情都灰暗。作者为什么不直接说“他们很穷”？" },
     { sec: 2, who: "cg", say: "直接说多省事啊！" },
@@ -90,18 +82,20 @@ window.LIVE_LESSON = {
       vis: { type: "dist", qid: "q2", text: "“快给我钱，”德拉说。——该用什么语气？", quotes: true },
       stu: { type: "choicetext", qid: "q2", prompt: "德拉说“快给我钱”，该用什么语气？选一个，再写一句理由。", opts: ["急切、果断", "强忍着不舍", "平静、坚定", "其他"], frame: "理由：", max: 50, paras: [12, 19] }, timer: { s: 50, tense: true } },
     { sec: 3, who: "cg", say: "我觉得她应该舍不得，那可是长到膝盖的头发啊！" },
-    { sec: 3, who: "hy", invite: { from: "q2", team: "alt", k: 1, of: 2 }, say: "你选的是哪一种？读一读这句，再说理由。", timer: { s: 40, tense: true } },
+    { sec: 3, who: "hy", invite: { from: "q2", team: "alt", k: 1, of: 1 }, say: "你选的是哪一种？读一读这句，再说理由。", timer: { s: 40, tense: true } },
     { sec: 3, who: "hy", say: "助教老师，请判断：这位同学读出了语气，又说出了理由吗？", judge: { opts: [
       { label: "语气＋理由都有（2分）", pts: 2, say: "读出来了，理由也在原文里，加两分！" },
       { label: "只有一样（1分）", pts: 1, say: "加一分。语气和理由，最好两样都有。" },
       { label: "还没有（0分）", pts: 0, say: "再回到第十三段看看她。" }] } },
-    { sec: 3, who: "hy", invite: { from: "q2", team: "alt", k: 2, of: 2 }, say: "你选的不一样吗？读一读，说说理由。", timer: { s: 40, tense: true }, opt: { key: "q2b", name: "语气：再请一位同学" } },
-    { sec: 3, who: "hy", say: "助教老师，请判断。", opt: { key: "q2b", name: "语气：再请一位同学" }, judge: { opts: [
-      { label: "语气＋理由都有（2分）", pts: 2, say: "很好，加两分！" },
-      { label: "只有一样（1分）", pts: 1, say: "加一分。" },
-      { label: "还没有（0分）", pts: 0, say: "听听别人的理由。" }] } },
     { sec: 3, who: "hy", say: "卖之前，她在镜前站了一分钟，落了一两滴泪；卖的时候，一句也不多说。", vis: { type: "quote", lines: ["踌躇了一分钟……溅落了一两滴眼泪。", "“快给我钱，”德拉说。"] } },
     { sec: 3, who: "hy", say: "舍不得，可是已经决定了。作者没写“她很爱他”，只写她做了什么。", vis: { type: "know", k: "用动作写爱", lines: ["镜前一分钟、一两滴泪、“快给我钱”、找遍了各家商店买表链"] } },
+    { sec: 3, who: "hy", say: "德拉就在这间屋子里。你最想问她什么？每人在设备上写一个问题。",
+      vis: { type: "wall", qid: "askD", text: "你想问德拉什么？", copy: true },
+      stu: { type: "input", qid: "askD", prompt: "写一个你想问德拉的问题。", max: 40 }, timer: { s: 60, tense: true } },
+    { sec: 3, who: "cg", say: "我想问她：剪的时候，疼不疼啊？" },
+    { sec: 3, who: "hy", say: "助教老师，请切到“问一问”页面，选德拉。被点名的同学，大声念出你的问题，让德拉听见。",
+      stu: { type: "wait", prompt: "看投屏：德拉来回答大家的问题。被点名的同学，大声念出你写的问题。" },
+      hold: true, tip: "切到“问一问”页面，选德拉；点墙上的问题可以复制。请 2 位同学念问题，你粘贴或点“说”，再点“问”。问完切回来点“继续”。", holdSay: false },
 
     /* ───── 五、吉姆写了几笔 ───── */
     { sec: 4, who: "hy", say: "前半篇里，直接写吉姆本人的地方，你能找到几处？在设备上写段号。",
@@ -109,15 +103,20 @@ window.LIVE_LESSON = {
       stu: { type: "input", qid: "q3", prompt: "前半篇里，直接写吉姆本人的地方（他的名字、他的东西、他的样子），写出段号（写成：3、5）。", max: 40, paras: [0, 29] }, timer: { s: 45, tense: true } },
     { sec: 4, who: "hy", say: "写德拉，用了二十多段；写吉姆，只有几笔：名字、金表、旧皮带、回家时的样子。", vis: { type: "know", k: "德拉写得详，吉姆写得略", lines: ["吉姆：名片上的名字（5、6）、金表（12）、旧皮带（23）、回家时的样子（29、30）"] } },
     { sec: 4, who: "cg", say: "作者是不是忘了写吉姆？" },
-    { sec: 4, who: "hy", say: "好问题，先记下来，明天再回答。" },
+    { sec: 4, who: "hy", say: "这个问题，去问讲故事的人。你还想问他什么？每人写一个问题。",
+      vis: { type: "wall", qid: "askT", text: "你想问讲故事的人什么？", copy: true },
+      stu: { type: "input", qid: "askT", prompt: "写一个你想问“讲故事的人”的问题，比如他为什么这样写。", max: 40 }, timer: { s: 50, tense: true } },
+    { sec: 4, who: "hy", say: "助教老师，请切到“问一问”页面，选讲故事的人。被点名的同学，念出你的问题。",
+      stu: { type: "wait", prompt: "看投屏：讲故事的人来回答。被点名的同学，大声念出你写的问题。" },
+      hold: true, tip: "切到“问一问”页面，选讲故事的人；先问“作者是不是忘了写吉姆”，再请 1–2 位同学念问题。问完切回来点“继续”。", holdSay: false },
+    { sec: 4, who: "hy", say: "他留了一手，对吧？为什么这样写，明天读完全篇再回答。" },
 
     /* ───── 六、预测 ───── */
     { sec: 5, scene: { brief: true, shots: [{ para: 27, img: "mq-door.webp", line: "接着，她听见下面楼梯上响起了他的脚步声……" }, { para: 28, img: "mq-door.webp", line: "门开了，吉姆步入，随手关上了门。" }, { para: 29, img: "mq-door.webp", line: "他仅仅是面带这种神情死死地盯着德拉。" }] }, stu: { type: "wait", prompt: "看投屏：吉姆回来了。" } },
     { sec: 5, who: "hy", say: "在设备上写两句：他为什么这样盯着她？接下来会发生什么？两分钟。",
       vis: { type: "wall", qid: "pred", text: "他为什么这样盯着她？接下来会发生什么？" },
       stu: { type: "input", qid: "pred", prompt: "写两句：①他为什么这样盯着她？②接下来会发生什么？", max: 120, paras: [27, 29] }, timer: { s: 120, tense: true } },
-    { sec: 5, who: "hy", invite: { from: "pred", team: "alt", k: 1, of: 2 }, say: "读一读你的预测，说说你凭哪一句这样猜。", timer: { s: 40, tense: true } },
-    { sec: 5, who: "hy", invite: { from: "pred", team: "alt", k: 2, of: 2 }, say: "你猜的不一样吗？读一读，说说根据。", timer: { s: 40, tense: true }, opt: { key: "pr2", name: "预测：再请一位同学" } },
+    { sec: 5, who: "hy", invite: { from: "pred", team: "alt", k: 1, of: 1 }, say: "读一读你的预测，说说你凭哪一句这样猜。", timer: { s: 40, tense: true } },
     { sec: 5, who: "hy", say: "大家的预测，系统都存好了。明天，我们拿它和真正的结局对一对。", vis: { type: "big", text: "预测已保存。\n明天，和真正的结局对一对。" } },
 
     /* ───── 七、收束 ───── */
@@ -155,6 +154,8 @@ window.LIVE_LESSON = {
     q2: [["舍不得、发抖", "她前面哭了"], ["着急、干脆", "怕自己后悔"], ["着急、干脆", "已经决定了"]],
     q3: ["6、7、23、29", "12、23", "5、6、29、30"],
     pred: ["他生气她剪了头发。可能会吵架", "他太惊讶了。他可能也准备了礼物", "他不喜欢短发。德拉会哭"],
+    askD: ["你卖头发的时候后悔吗", "二十美元够买什么", "你为什么不先告诉吉姆"],
+    askT: ["你为什么不写吉姆在想什么", "为什么老是跳出来说话"],
     sum: ["我从一元八角七读出了穷", "从镜子前那一分钟读出了她舍不得", "从三个灰字读出了日子很灰暗"],
     dq: ["s0-2,s2-0", "s11-2,s2-0,s29-0", "s2-0,s20-1", "s5-1"]
   },

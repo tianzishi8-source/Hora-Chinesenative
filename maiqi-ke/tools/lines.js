@@ -25,6 +25,7 @@ L.steps.forEach(st => {
   [st, alt ? Object.assign({}, st, alt) : null].forEach(s => {
     if (!s) return;
     if (s.say) addStep(s.who || "hy", s.say, s.v);
+    if (s.holdSay) add("hy", s.holdSay);
     if (s.judge) s.judge.opts.forEach(o => addStep("hy", o.say));
   });
 });
