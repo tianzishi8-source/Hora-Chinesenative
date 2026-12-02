@@ -13,6 +13,7 @@
  *   mood：往心情条上加一项
  */
 window.LIVE_LESSON = {
+  stuUrl: "xiaoshitan-ke/xue.html", liveTitle: "《小石潭记》",
   id: "g8-xst-open",
   title: "小石潭记",
   author: "柳宗元",

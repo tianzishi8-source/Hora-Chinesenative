@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<script src="../sess-keep.js?v=11051500"></script>
 <title>麦琪的礼物 · 课堂（学生）</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css">
 <style>
@@ -43,19 +44,22 @@ a.path{display:inline-block;margin-top:14px;font-size:22px;padding:14px 24px;bor
 </style>
 </head>
 <body>
-<header><span id="me">小石潭记 · 课堂</span><span id="st">连接中…</span><button id="swap" style="display:none">换人</button></header>
+<header><span id="me">麦琪的礼物 · 课堂</span><span id="st">连接中…</span><button id="swap" style="display:none">换人</button></header>
 <main id="m"></main>
 <div class="cd" id="cd"></div>
 <div id="turn"><b>轮到你了！</b><p id="turnP"></p><small>请站起来，等助教老师示意后再说。</small></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../ketang/roster.js"></script>
-<script>document.write('<script src="lesson-' + (/[?&]d=2/.test(location.search) ? 2 : 1) + '.js?v=8"><\/script>');</script>
+<script>document.write('<script src="lesson-' + (/[?&]d=2/.test(location.search) ? 2 : 1) + '.js?v=9"><\/script>');</script>
 <script src="sync.js?v=1"></script>
 <script>
 (function () {
   var L = window.LIVE_LESSON, S = window.LIVE_SYNC, ROSTER = (window.PROJ_ROSTER || {})[L.klass] || [];
   var KEY = "hora-live-name-" + L.klass, me = null, sid = null, state = null, mine = {}, lastI = null, cdIv = null;
-  try { me = localStorage.getItem(KEY); } catch (e) {}
+  // 从弦歌首页进来：按签到账号记住“我是谁”，第一次选过名字以后不用再选
+  var HS = null; try { HS = JSON.parse(sessionStorage.getItem("hora-session") || "null"); } catch (e) {}
+  var MKEY = HS && HS.name ? "hora-live-map-" + HS.cls + "|" + HS.name : null, NMAP = (window.HORA_NAME_MAP || {})[HS && HS.cls] || {};
+  try { me = (HS && NMAP[HS.name]) || (MKEY && localStorage.getItem(MKEY)) || localStorage.getItem(KEY); } catch (e) {}
   var $ = function (s) { return document.querySelector(s); };
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
@@ -63,7 +67,7 @@ a.path{display:inline-block;margin-top:14px;font-size:22px;padding:14px 24px;bor
     $("#swap").style.display = "none";
     $("#m").innerHTML = "<h2>选你自己的名字：</h2><div class='names'>" + ROSTER.map(function (n) { return "<button>" + n + "</button>"; }).join("") + "</div>";
     Array.prototype.forEach.call(document.querySelectorAll(".names button"), function (b) {
-      b.onclick = function () { me = b.textContent; try { localStorage.setItem(KEY, me); } catch (e) {} start(); };
+      b.onclick = function () { me = b.textContent; try { localStorage.setItem(KEY, me); if (MKEY) localStorage.setItem(MKEY, me); } catch (e) {} start(); };
     });
   }
   function start() {

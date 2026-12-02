@@ -63,6 +63,7 @@
   <p class="sm">点名字可以换队（长歌队／清弦队）。没有设备的同学，点名字下的“没设备？”，标成纸上作答，也会被点名。</p>
   <p>请学生用自己的设备打开：<b id="stuUrl"></b>，选自己的名字进入。</p>
   <p class="sm">课前先在另一个标签页打开 <a href="https://claude.ai/artifact/5n1fVCwweMUvfbR1aH6mgJ" target="_blank" rel="noopener" style="color:#f0c374">“问一问”页面</a>（用你的 Claude 账号），问一个试试，允许它使用 Claude、朗读和麦克风。课上“问德拉”“问讲故事的人”时切过去。</p>
+  <p class="sm">学生不用另发链接：在弦歌签到的九年级同学，等你点了“课前阅读”“课前准备”或“开始上课”，屏幕上会弹出“老师开始上课了”，5 秒后自动进入课堂。只预览、不想推送时，用“预览审课”。</p>
   <div class="names" id="startNames"></div>
   <p id="startCount"></p>
   <div id="preBox" style="display:none"><div class="prepT">课前阅读　<b id="preCd"></b>　<button id="preLess" class="mini">－5分钟</button><button id="preMore" class="mini">＋5分钟</button></div><p id="preTip"></p><p id="preCnt" class="sm"></p></div>
@@ -73,10 +74,10 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../ketang/roster.js"></script>
-<script src="lesson-1.js?v=9"></script>
+<script src="lesson-1.js?v=10"></script>
 <script src="voice/index.js?v=5"></script>
 <script src="sync.js?v=1"></script>
-<script src="live.js?v=10"></script>
+<script src="live.js?v=11"></script>
 <script>document.getElementById("stuUrl").textContent = location.href.replace(/[^/]*$/, "") + "xue.html";</script>
 </body>
 </html>

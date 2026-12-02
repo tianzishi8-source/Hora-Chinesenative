@@ -58,6 +58,7 @@
   <h1>小石潭记</h1>
   <p>课堂版 · 主讲：徽音老师（AI）　助教：现场老师</p>
   <p>请学生用自己的设备打开：<b id="stuUrl"></b>，选自己的名字进入。</p>
+  <p class="sm">学生不用另发链接：在弦歌签到的八年级同学，等你点了“课前阅读”“课前准备”或“开始上课”，屏幕上会弹出“老师开始上课了”，5 秒后自动进入课堂。只预览、不想推送时，用“预览审课”。</p>
   <div class="names" id="startNames"></div>
   <p id="startCount"></p>
   <div id="prepBox" style="display:none"><div class="prepT">课前准备　<b id="prepCd">3:00</b></div><ol><li>拿出课本、笔记本和笔</li><li>用自己的设备打开课堂链接，选自己的名字</li></ol></div>
@@ -67,10 +68,10 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../ketang/roster.js"></script>
-<script src="lesson.js?v=9"></script>
+<script src="lesson.js?v=10"></script>
 <script src="voice/index.js?v=9"></script>
 <script src="sync.js?v=1"></script>
-<script src="live.js?v=9"></script>
+<script src="live.js?v=10"></script>
 <script>document.getElementById("stuUrl").textContent = location.href.replace(/index\.html.*$/, "").replace(/[?#].*$/, "") + "xue.html";</script>
 </body>
 </html>

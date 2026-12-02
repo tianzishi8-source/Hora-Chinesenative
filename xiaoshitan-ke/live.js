@@ -182,10 +182,12 @@
 
   /* ---------- 同步给学生 ---------- */
   var pushQ = null, lastState = {};
+  var liveOn = false, endedOn = false;   // 投屏点了课前阅读／课前准备／开始上课才算“正在上课”，弦歌首页据此把学生推进课堂
+  function goLive() { if (!PREVIEW) { liveOn = true; push(); } }
   function push(extra) {
     if (!sid) return;
     var st = steps[idx] || {};
-    lastState = Object.assign({ i: idx, sec: st.sec, stu: curStu, turn: null, left: null, at: Date.now() }, extra || {});
+    lastState = Object.assign({ live: liveOn, ended: endedOn, title: L.liveTitle || L.title, stuUrl: L.stuUrl || "", i: idx, sec: st.sec, stu: curStu, turn: null, left: null, at: Date.now() }, extra || {});
     clearTimeout(pushQ);
     pushQ = setTimeout(function () { S.setState(sid, idx, lastState); }, 60);
   }
@@ -308,6 +310,7 @@
     if (st.bg) setBg(st.bg);
     if (st.amb !== undefined) setAmb(st.amb);
     if (st.mood) { mood.push(st.mood); drawMood(); }
+    if (st.vis && st.vis.type === "end") endedOn = true;
     if (st.vis) drawVis(st.vis);
     if (st.stu) curStu = st.stu;
     drawTop(); push();
@@ -577,13 +580,13 @@
         push();
       }).catch(function (e) { console.warn(e); drawJoin(); });
     } else drawJoin();
-    $("#prepBtn").onclick = async function () {
+    $("#prepBtn").onclick = async function () { goLive();
       audioOut(); $("#prepBtn").style.display = "none"; $("#prepBox").style.display = "";
       var end = Date.now() + 180000;
       var iv = setInterval(function () { var l = Math.max(0, (end - Date.now()) / 1000); $("#prepCd").textContent = mmss(l); if (l <= 0) { clearInterval(iv); $("#prepCd").textContent = "准备好了，可以开始上课"; } }, 500);
       for (var k = 0; k < L.sys.prep.length; k++) { await speak("hy", L.sys.prep[k]); await wait(600); }
     };
-    $("#startBtn").onclick = function () {
+    $("#startBtn").onclick = function () { goLive();
       $("#start").style.display = "none";
       audioOut();
       t0 = Date.now(); run(0);
@@ -593,7 +596,7 @@
       var b = $("#resumeBtn"); b.style.display = "";
       b.textContent = "接着上：第 " + (sv.idx + 1) + " 步（" + L.secs[steps[sv.idx].sec].name + "）";
       b.onclick = function () {
-        $("#start").style.display = "none"; audioOut();
+        $("#start").style.display = "none"; audioOut(); goLive();
         t0 = sv.t0; mood = []; for (var j = 0; j < sv.idx; j++) if (steps[j].mood) mood.push(steps[j].mood); drawMood();
         (sv.inv || []).forEach(function (n) { invited[n] = 1; });
         run(sv.idx);

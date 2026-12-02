@@ -8,6 +8,7 @@
  *   scene.paras：情景里按段播放原文朗读，shots 用 para 指定在哪一段换画面
  */
 window.LIVE_LESSON = {
+  stuUrl: "maiqi-ke/xue.html", liveTitle: "《麦琪的礼物》第 1 天",
   id: "g9-maiqi-1",
   title: "麦琪的礼物",
   author: "欧·亨利",
