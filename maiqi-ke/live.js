@@ -245,7 +245,7 @@
   var curStu = { type: "wait", prompt: "等待上课。" };
 
   /* ---------- 选人 ---------- */
-  var MAXSPEAK = 2, absent = {};
+  var MAXSPEAK = 2, absent = {}, curAsk = null;
   // 本节开口次数最少的人里随机选一位
   function fewest(c) { var lo = Math.min.apply(null, c.map(function (n) { return invited[n] || 0; })); var f = c.filter(function (n) { return (invited[n] || 0) === lo; }); return f[Math.floor(Math.random() * f.length)]; }
   function pool() { var j = Object.keys(joined); Object.keys(paper).forEach(function (n) { if (j.indexOf(n) < 0) j.push(n); }); return j.length ? j : ROSTER.slice(); }
@@ -343,6 +343,11 @@
     return new Promise(function (r) { cur.release = function () { $("#waitBar").classList.remove("on"); r(); }; });
   }
 
+  function setAsk(st) {
+    curAsk = st.ask || null;
+    if ($("#askBig")) { if (st.ask) { $("#askBig").textContent = "打开“问一问” · " + (st.ask === "teller" ? "问讲故事的人" : "问德拉"); $("#askBig").classList.add("on"); } else $("#askBig").classList.remove("on"); }
+    if ($("#bAsk")) $("#bAsk").classList.toggle("glow", !!st.ask);
+  }
   async function run(i) {
     if (i < 0 || i >= steps.length) return;
     if (PREVIEW) return pv(i);
@@ -351,7 +356,7 @@
     stopTimer(); $("#invite").classList.remove("on"); $("#judge").classList.remove("on"); $("#tight").classList.remove("on");
     $("#ctrl").classList.remove("need"); $("#tip").classList.remove("on"); cur.release = null;
     document.body.classList.remove("scene", "sdim"); $("#cap").innerHTML = ""; $("#waitBar").classList.remove("on");
-    var st = steps[i];
+    var st = steps[i]; setAsk(st);
     try { localStorage.setItem(PKEY, JSON.stringify({ idx: i, t0: t0, at: Date.now(), inv: invited })); } catch (e) {}
     // 可跳过的步骤：按实际用时判断
     if (st.opt) {
@@ -548,6 +553,11 @@
     $("#bNext").onclick = release;
     $("#bPrev").onclick = prev;
     $("#bAdd").onclick = function () { addTime(30); };
+    // 问一问：在新标签页打开（同一个标签页重复使用），#della／#teller 直接选好人物
+    var ASKURL = "https://claude.ai/artifact/5n1fVCwweMUvfbR1aH6mgJ";
+    function openAsk(who) { var w = window.open(ASKURL + (who ? "#" + who : ""), "hora-wenwen"); if (!w) toast("浏览器拦住了新标签页：请允许弹出窗口，或手动打开“问一问”"); }
+    if ($("#bAsk")) $("#bAsk").onclick = function () { openAsk(curAsk); };
+    if ($("#askBig")) $("#askBig").onclick = function () { openAsk(curAsk); };
     if ($("#bS0")) { $("#bS0").onclick = function () { addScore(0, 1); }; $("#bS1").onclick = function () { addScore(1, 1); }; }
     $("#bPause").onclick = function () {
       if (!cur.audio) return;
@@ -642,6 +652,7 @@
     }
     if (st.doubtsTalk) { cast("hy"); sub("hy", "（按全班统计，讲疑问最多的前 " + st.doubtsTalk.n + " 句：备好讲解的由主讲讲，没备的请一位没圈这句的同学讲）"); }
     if (st.tip) { $("#tip").textContent = "助教老师：" + st.tip; $("#tip").classList.add("on"); }
+    setAsk(st);
     if (st.opt) { $("#tip").textContent = "可跳过：" + st.opt.name + "（时间紧时系统会建议跳过）"; $("#tip").classList.add("on"); }
     // 顶栏：按计划时间
     var sec = st.sec;

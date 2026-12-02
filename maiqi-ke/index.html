@@ -8,7 +8,7 @@ try { var _hs = sessionStorage.getItem("hora-session"), _ht = sessionStorage.get
 </script>
 <title>麦琪的礼物 · 第1天 · 课堂版（投屏）</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css">
-<link rel="stylesheet" href="live.css?v=3">
+<link rel="stylesheet" href="live.css?v=4">
 </head>
 <body>
 <div id="bg"></div><div id="bg2" style="opacity:0"></div><div id="veil"></div>
@@ -41,11 +41,13 @@ try { var _hs = sessionStorage.getItem("hora-session"), _ht = sessionStorage.get
   <button id="bJump">跳到环节</button>
   <button id="bS0">长歌队＋1</button>
   <button id="bS1">清弦队＋1</button>
+  <button id="bAsk" title="在新标签页打开“问一问”（用老师的 Claude 账号）">问一问</button>
   <button id="bSet">设置</button>
   <button id="bFull">全屏</button>
   <button id="bNext">继续 ▶</button>
 </div>
 <div id="toast"></div>
+<button id="askBig" type="button"></button>
 <div id="join">连接中…</div>
 
 <div class="dlg" id="jumpDlg"><h3>跳到哪个环节？</h3><div class="bt" id="jumpBt"></div></div>
@@ -77,10 +79,10 @@ try { var _hs = sessionStorage.getItem("hora-session"), _ht = sessionStorage.get
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../ketang/roster.js"></script>
-<script src="lesson-1.js?v=11"></script>
-<script src="voice/index.js?v=5"></script>
+<script src="lesson-1.js?v=13"></script>
+<script src="voice/index.js?v=6"></script>
 <script src="sync.js?v=2"></script>
-<script src="live.js?v=13"></script>
+<script src="live.js?v=15"></script>
 <script>document.getElementById("stuUrl").textContent = location.href.replace(/[^/]*$/, "") + "xue.html";</script>
 </body>
 </html>
