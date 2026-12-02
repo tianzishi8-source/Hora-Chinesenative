@@ -49,7 +49,7 @@ a.path{display:inline-block;margin-top:14px;font-size:22px;padding:14px 24px;bor
 <div id="turn"><b>轮到你了！</b><p id="turnP"></p><small>请站起来，等助教老师示意后再说。</small></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../ketang/roster.js"></script>
-<script>document.write('<script src="lesson-' + (/[?&]d=2/.test(location.search) ? 2 : 1) + '.js?v=7"><\/script>');</script>
+<script>document.write('<script src="lesson-' + (/[?&]d=2/.test(location.search) ? 2 : 1) + '.js?v=8"><\/script>');</script>
 <script src="sync.js?v=1"></script>
 <script>
 (function () {
@@ -79,7 +79,7 @@ a.path{display:inline-block;margin-top:14px;font-size:22px;padding:14px 24px;bor
       if (row.id !== sid) {
         sid = row.id; mine = {}; $("#st").textContent = "已连接";
         S.submit(sid, "_join", me, null, null).catch(function () {});
-        S.answers(sid).then(function (all) { (all || []).forEach(function (a) { if (a.student === me && a.qid !== "_join") mine[a.qid] = { c: a.choice, t: a.txt }; }); if (state) draw(state.stu || { type: "wait" }); }).catch(function () {});
+        S.answers(sid).then(function (all) { (all || []).forEach(function (a) { if (a.student === me && a.qid !== "_join") mine[a.qid] = { c: a.choice, t: a.txt }; }); if (sheetOn) { sheetOn = false; preSheet(); } else if (state) draw(state.stu || { type: "wait" }); }).catch(function () {});
         S.onSession(sid, function (r) { apply(r.state); });
         setInterval(function () { S.get(sid).then(function (r) { if (r) apply(r.state); }); S.latest(L.id).then(function (r2) { if (r2 && r2.id !== sid) location.reload(); }); }, 4000);
       }
@@ -87,8 +87,11 @@ a.path{display:inline-block;margin-top:14px;font-size:22px;padding:14px 24px;bor
     }).catch(function () { $("#st").textContent = "连接不上，稍后再试"; setTimeout(find, 5000); });
   }
 
+  // 还没开始上课：直接显示课前阅读单
+  function preSheet() { if (L.preread && L.preread.sheet && !sheetOn) { sheetOn = true; drawSheet({ type: "sheet", prompt: L.preread.tip, paras: L.preread.paras }); } }
+  var sheetOn = false;
   function apply(s) {
-    if (!s || s.i === undefined) return;
+    if (!s || s.i === undefined) { preSheet(); return; }
     var sameStep = state && state.i === s.i && JSON.stringify(state.stu) === JSON.stringify(s.stu);
     var oldAt = state && state.at;
     state = s;
@@ -98,7 +101,7 @@ a.path{display:inline-block;margin-top:14px;font-size:22px;padding:14px 24px;bor
     // 倒计时
     if (s.left != null && s.at !== oldAt) countdown(s.left, s.timerTense);
     if (s.left == null && !sameStep) countdown(0);
-    if (!sameStep) draw(s.stu || { type: "wait" });
+    if (!sameStep) { var u0 = s.stu || { type: "wait" }; if (u0.type === "wait" && s.i < 0 && L.preread && L.preread.sheet) { preSheet(); return; } sheetOn = u0.type === "sheet"; draw(u0); }
   }
   function countdown(left, tense) {
     clearInterval(cdIv); var el = $("#cd");
