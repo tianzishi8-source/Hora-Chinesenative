@@ -97,11 +97,11 @@
 
   /* ---------- 课堂状态 ---------- */
   var PKEY = "hora-live-progress-" + L.id;
-  var team = {}, score = [0, 0], lastTeam = -1, lastInvited = null, TKEY = "hora-live-teams-" + L.klass;
+  var team = {}, score = [0, 0], lastTeam = -1, lastInvited = null, TKEY = "hora-live-teams-" + L.klass + (L.teamPreset ? "-v2" : "");
   var TEAMN = L.teamNames || ["甲队", "乙队"], paper = {}, bonusDone = {};
   function initTeams() {
     var sv = null; try { sv = JSON.parse(localStorage.getItem(TKEY) || "null"); } catch (e) {}
-    ROSTER.forEach(function (n, i) { team[n] = sv && sv[n] !== undefined ? sv[n] : i % 2; });
+    ROSTER.forEach(function (n, i) { team[n] = sv && sv[n] !== undefined ? sv[n] : (L.teamPreset && L.teamPreset[n] !== undefined ? L.teamPreset[n] : i % 2); });
   }
   function saveTeams() { try { localStorage.setItem(TKEY, JSON.stringify(team)); } catch (e) {} }
   function drawScore() {

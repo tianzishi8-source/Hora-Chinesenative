@@ -124,10 +124,9 @@ window.HORA_LESSONS = [
     blurb: "一元八角七，第二天就是圣诞节。德拉卖了长发，吉姆推门进来，死死地盯着她……先听故事，再看两件礼物：作者为什么说这两个“傻孩子”最聪明？",
     open: 2, total: 2,
     /* 12-01：两天课堂版。第 1 天课堂版先上线；第 2 天课堂版做好后加入 */
-    chooseLead: "上课前先做“课前阅读单”；上课时老师开课，课堂会自动弹出来。",
+    chooseLead: "课前作业和课堂在同一个入口；老师开课时，课堂也会自动弹出来。",
     choose: [
-      { label: "第1天 · 课前阅读单（作业）", folder: "maiqi-ke/xue.html?pre=1", desc: "上课前在家做：读第 1–30 段，边读边点疑问句，再填三道题。" },
-      { label: "课堂第1天 · 学生", folder: "maiqi-ke/xue.html", desc: "上课时老师开课会自动弹出；没弹出来就点这里。" },
+      { label: "第1天 · 阅读单与课堂", folder: "maiqi-ke/xue.html", desc: "上课前：在这里做课前阅读单（读第 1–30 段，点疑问句，填三道题）。上课时：老师开课后，这里自动变成课堂。" },
       { teacher: true, label: "课堂第1天 · 投屏（老师用）", folder: "maiqi-ke/index.html", desc: "老师在投屏电脑上打开：课前阅读、分队、上课、预览审课。" },
       { label: "自学版", folder: "maiqi", desc: "课后自学与练习。" }
     ],

@@ -30,6 +30,11 @@
       var since = new Date(Date.now() - 3 * 3600 * 1000).toISOString();
       return client().from("live_sessions").select("*").eq("lesson", lesson).gte("updated_at", since).order("updated_at", { ascending: false }).limit(1).then(function (r) { return (r.data || [])[0] || null; });
     },
+    // 学生：找这门课正在上的课堂（老师点了课前阅读／课前准备／开始上课，还没下课）
+    latestLive: function (lesson) {
+      var since = new Date(Date.now() - 3 * 3600 * 1000).toISOString();
+      return client().from("live_sessions").select("*").eq("lesson", lesson).gte("updated_at", since).order("updated_at", { ascending: false }).limit(6).then(function (r) { return (r.data || []).filter(function (x) { return x.state && x.state.live && !x.state.ended; })[0] || null; });
+    },
     get: function (id) {
       return client().from("live_sessions").select("*").eq("id", id).limit(1).then(function (r) { return (r.data || [])[0] || null; });
     },

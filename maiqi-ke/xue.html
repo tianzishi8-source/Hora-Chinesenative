@@ -50,8 +50,8 @@ a.path{display:inline-block;margin-top:14px;font-size:22px;padding:14px 24px;bor
 <div id="turn"><b>轮到你了！</b><p id="turnP"></p><small>请站起来，等助教老师示意后再说。</small></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../ketang/roster.js"></script>
-<script>document.write('<script src="lesson-' + (/[?&]d=2/.test(location.search) ? 2 : 1) + '.js?v=10"><\/script>');</script>
-<script src="sync.js?v=1"></script>
+<script>document.write('<script src="lesson-' + (/[?&]d=2/.test(location.search) ? 2 : 1) + '.js?v=11"><\/script>');</script>
+<script src="sync.js?v=2"></script>
 <script>
 (function () {
   var L = window.LIVE_LESSON, S = window.LIVE_SYNC, ROSTER = (window.PROJ_ROSTER || {})[L.klass] || [];
@@ -75,13 +75,14 @@ a.path{display:inline-block;margin-top:14px;font-size:22px;padding:14px 24px;bor
   function loadPre(cb) {
     S.answers(PRESID).then(function (all) { (all || []).forEach(function (a) { if (a.student === me && !mine[a.qid]) mine[a.qid] = { c: a.choice, t: a.txt }; }); cb && cb(); }).catch(function () { cb && cb(); });
   }
+  function homework() {
+    if (sid === PRESID) return;
+    $("#me").textContent = me + " · 麦琪的礼物 · 课前阅读单"; $("#swap").style.display = "";
+    sid = PRESID; $("#st").textContent = "课前作业 · 老师开课后自动进入课堂";
+    loadPre(function () { sheetOn = false; preSheet(); });
+  }
   function start() {
-    if (PRE) {
-      $("#me").textContent = me + " · 麦琪的礼物 · 课前阅读单"; $("#swap").style.display = "";
-      sid = PRESID; $("#st").textContent = "课前作业";
-      loadPre(function () { sheetOn = false; preSheet(); });
-      return;
-    }
+    if (PRE) { homework(); return; }
     $("#me").textContent = me + " · 麦琪的礼物"; $("#swap").style.display = "";
     $("#m").innerHTML = "<div class='wait'>等老师开始上课……</div>";
     find();
@@ -89,14 +90,16 @@ a.path{display:inline-block;margin-top:14px;font-size:22px;padding:14px 24px;bor
   $("#swap").onclick = function () { pickName(); };
 
   function find() {
-    S.latest(L.id).then(function (row) {
-      if (!row) { $("#st").textContent = "还没找到课堂，稍等"; setTimeout(find, 4000); return; }
+    S.latestLive(L.id).then(function (row) {
+      // 老师还没开课：这里就是课前阅读单（作业）；老师一开课，自动变成课堂
+      if (!row) { homework(); setTimeout(find, 6000); return; }
+      if (sid === PRESID) { location.reload(); return; }
       if (row.id !== sid) {
         sid = row.id; mine = {}; $("#st").textContent = "已连接";
         S.submit(sid, "_join", me, null, null).catch(function () {});
         loadPre(); S.answers(sid).then(function (all) { (all || []).forEach(function (a) { if (a.student === me && a.qid !== "_join") mine[a.qid] = { c: a.choice, t: a.txt }; }); if (sheetOn) { sheetOn = false; preSheet(); } else if (state) draw(state.stu || { type: "wait" }); }).catch(function () {});
         S.onSession(sid, function (r) { apply(r.state); });
-        setInterval(function () { S.get(sid).then(function (r) { if (r) apply(r.state); }); S.latest(L.id).then(function (r2) { if (r2 && r2.id !== sid) location.reload(); }); }, 4000);
+        setInterval(function () { S.get(sid).then(function (r) { if (r) apply(r.state); }); S.latestLive(L.id).then(function (r2) { if (r2 && r2.id !== sid) location.reload(); }); }, 4000);
       }
       apply(row.state);
     }).catch(function () { $("#st").textContent = "连接不上，稍后再试"; setTimeout(find, 5000); });
