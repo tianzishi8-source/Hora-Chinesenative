@@ -410,6 +410,8 @@
     if (st.timer) {
       var how = await new Promise(function (r) {
         startTimer(st.timer.s, st.timer.tense, function () { r("time"); });
+        // 课前已经全交了（如阅读单），就不必等满
+        if (st.stu && st.stu.qid && !st.invite) { var nj = Object.keys(joined).length, gj = Object.keys(latestBy(st.stu.qid)).length; if (nj > 0 && gj >= nj && timer) { timer.end = Math.min(timer.end, Date.now() + 5000); } }
         if (st.hold) holdFor(st.tip).then(function () { r("click"); });
         else { cur.release = function () { r("click"); }; $("#ctrl").classList.remove("need"); }
       });
@@ -676,6 +678,7 @@
     if (answers.some(function (x) { return x.id === a.id; })) return;
     answers.push(a);
     if (a.qid === "_join") { joined[a.student] = 1; drawJoin(); return; }
+    if (a.qid === "rd1" || a.qid === "dq") drawPre();
     if (vis && (vis.type === "wall" || vis.type === "dist" || vis.type === "doubts") && vis.qid === a.qid) drawVis();
     var st = steps[idx];
     if (L.teams && st && st.stu && st.stu.qid === a.qid && !st.invite && !bonusDone[a.qid]) {
@@ -686,6 +689,11 @@
       var n = Object.keys(joined).length, got = Object.keys(latestBy(a.qid)).length;
       if (n > 0 && got >= n && timer.end - Date.now() > 4000) { timer.end = Date.now() + 3000; push({ left: 3, timerTense: timer.tense }); }
     }
+  }
+  function drawPre() {
+    var el = $("#preCnt"); if (!el) return;
+    var n = Math.max(Object.keys(joined).length, 1);
+    el.textContent = "阅读单已交 " + Object.keys(latestBy("rd1")).length + "／" + n + "　·　疑问已点 " + Object.keys(latestBy("dq")).length + "／" + n;
   }
   function drawJoin() {
     var n = Object.keys(joined).length;
@@ -725,7 +733,7 @@
         var end = Date.now() + L.preread.min * 60000;
         $("#preTip").textContent = L.preread.tip;
         $("#preMore").onclick = function () { end += 300000; }; $("#preLess").onclick = function () { end = Math.max(Date.now(), end - 300000); };
-        curStu = { type: "read", prompt: L.preread.tip, paras: L.preread.paras }; push();
+        curStu = L.preread.sheet ? { type: "sheet", prompt: L.preread.tip, paras: L.preread.paras } : { type: "read", prompt: L.preread.tip, paras: L.preread.paras }; push(); drawPre();
         var iv = setInterval(function () { var l = Math.max(0, (end - Date.now()) / 1000); $("#preCd").textContent = mmss(l); if (l <= 0) { clearInterval(iv); $("#preCd").textContent = "阅读时间到"; chime(); } }, 500);
         await speak("hy", L.sys.pre);
       };

@@ -15,7 +15,7 @@ window.LIVE_LESSON = {
   klass: "g9",
   total: 2400,
   teams: true,
-  preread: { min: 15, paras: [0, 29], tip: "读第 1–30 段，读到“死死地盯着德拉”就停；填好阅读单。" },
+  preread: { min: 15, paras: [0, 29], sheet: true, tip: "课前阅读：读第 1–30 段，读到“死死地盯着德拉”就停。边读边点疑问句，读完填下面的阅读单。" },
   secs: [
     { name: "进入", s: 180 }, { name: "圈疑问", s: 240 }, { name: "怎样写穷", s: 420 },
     { name: "怎样写爱", s: 600 }, { name: "吉姆", s: 390 }, { name: "预测", s: 330 }, { name: "收束", s: 240 }
@@ -39,9 +39,9 @@ window.LIVE_LESSON = {
     { sec: 0, who: "qx", say: "哼，清弦队可不会输。我们读得最细！" },
     { sec: 0, who: "hy", say: "规矩：段号原文对上，系统加一分；思路说清楚，再加一分；全队先交齐，也加一分。" },
     { sec: 0, scene: { brief: true, shots: [{ img: "mq-room.webp", line: "一元八角七。全都在这儿了。" }, { img: "mq-room.webp", line: "德拉反复数了三次，还是一元八角七，而第二天就是圣诞节了。" }] }, stu: { type: "wait", prompt: "看投屏。" } },
-    { sec: 0, who: "hy", say: "题目叫《麦琪的礼物》。阅读单第三题，你猜“礼物”会是什么？把你写的输进设备。",
+    { sec: 0, who: "hy", say: "题目叫《麦琪的礼物》。阅读单上，你们都猜了“礼物”会是什么。看看大家猜的！还没交的，现在交。",
       vis: { type: "wall", qid: "q0", text: "你猜，故事里的“礼物”会是什么？" },
-      stu: { type: "input", qid: "q0", prompt: "题目叫《麦琪的礼物》。你猜，故事里的“礼物”会是什么？（照阅读单第3题）", max: 40 }, timer: { s: 45, tense: true } },
+      stu: { type: "input", qid: "q0", prompt: "阅读单第 3 题：你猜，故事里的“礼物”会是什么？（课前交过的会显示在这里，可以改）", max: 40 }, timer: { s: 30, tense: true } },
     { sec: 0, who: "hy", invite: { from: "q0", k: 1, of: 1 }, say: "说说你为什么这样猜。", timer: { s: 30, tense: true } },
     { sec: 0, who: "hy", say: "这个问题，今天先不回答，留到明天。今天要想的是另一个问题。", vis: { type: "big", text: "作者没有一句说“他们很穷”“她很爱他”，\n我们是怎么读出来的？", core: true } },
 
@@ -49,10 +49,10 @@ window.LIVE_LESSON = {
     { sec: 1, who: "hy", say: "大家课前都读过了。先看几个容易读错的字，在课本上标上音。",
       vis: { type: "know", k: "容易读错的字", lines: ["掂（diān）斤播两　　抽噎（yē）", "思忖（cǔn）　　踌躇（chóu chú）", "一绺（liǔ）一绺　　瀑（pù）布", "鹌鹑（ān chún）　　毛骨悚（sǒng）然"] }, stu: { type: "wait", prompt: "在课本上给这几个字标音：掂（diān）、噎（yē）、忖（cǔn）、踌躇（chóu chú）、绺（liǔ）、瀑（pù）、鹌鹑（ān chún）、悚（sǒng）。" }, timer: { s: 40 } },
     { sec: 1, who: "qx", say: "掂斤播两的“掂”，我一直以为是惦记的“惦”！" },
-    { sec: 1, who: "hy", say: "阅读单上，你画了有疑问的句子。在设备上把它们点出来，最多三句。九十秒！",
+    { sec: 1, who: "hy", say: "课前你们已经点了有疑问的句子。看，全班疑问最多的是这几句。还没点的，现在点，最多三句！",
       vis: { type: "doubts", qid: "dq", text: "全班疑问最多的句子" },
       stu: { type: "doubts", qid: "dq", prompt: "点出你有疑问的句子（最多 3 句）：读不懂的，或想问“作者为什么这样写”的。", paras: [0, 29], max: 3 },
-      timer: { s: 90, tense: true } },
+      timer: { s: 45, tense: true } },
     { sec: 1, doubtsTalk: { qid: "dq", n: 3 } },
 
     /* ───── 三、怎样写“穷” ───── */

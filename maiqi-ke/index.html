@@ -65,7 +65,7 @@
   <p class="sm">课前先在另一个标签页打开 <a href="https://claude.ai/artifact/5n1fVCwweMUvfbR1aH6mgJ" target="_blank" rel="noopener" style="color:#f0c374">“问一问”页面</a>（用你的 Claude 账号），问一个试试，允许它使用 Claude、朗读和麦克风。课上“问德拉”“问讲故事的人”时切过去。</p>
   <div class="names" id="startNames"></div>
   <p id="startCount"></p>
-  <div id="preBox" style="display:none"><div class="prepT">课前阅读　<b id="preCd"></b>　<button id="preLess" class="mini">－5分钟</button><button id="preMore" class="mini">＋5分钟</button></div><p id="preTip"></p></div>
+  <div id="preBox" style="display:none"><div class="prepT">课前阅读　<b id="preCd"></b>　<button id="preLess" class="mini">－5分钟</button><button id="preMore" class="mini">＋5分钟</button></div><p id="preTip"></p><p id="preCnt" class="sm"></p></div>
   <div id="prepBox" style="display:none"><div class="prepT">课前准备　<b id="prepCd">3:00</b></div><ol><li>拿出课本、笔记本和笔</li><li>用自己的设备打开课堂链接，选自己的名字</li></ol></div>
   <div class="sbtns"><button id="preBtn" class="pvb" style="display:none">课前阅读（15 分钟）</button><button id="prepBtn" class="pvb">课前准备（3 分钟）</button><button id="startBtn">开始上课</button><button id="resumeBtn" style="display:none"></button><button id="pvBtn" class="pvb">预览审课（不计时）</button><button id="startSet" class="pvb">播放设置</button><button id="startFull" class="pvb">全屏</button></div>
   <small>上课中：空格键或“继续”＝下一步；鼠标移到右下角显示控制条。“全屏”按钮可以进入／退出全屏，Esc 也能退出。</small>
@@ -73,10 +73,10 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../ketang/roster.js"></script>
-<script src="lesson-1.js?v=8"></script>
+<script src="lesson-1.js?v=9"></script>
 <script src="voice/index.js?v=5"></script>
 <script src="sync.js?v=1"></script>
-<script src="live.js?v=9"></script>
+<script src="live.js?v=10"></script>
 <script>document.getElementById("stuUrl").textContent = location.href.replace(/[^/]*$/, "") + "xue.html";</script>
 </body>
 </html>
