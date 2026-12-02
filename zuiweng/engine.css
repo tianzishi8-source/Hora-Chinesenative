@@ -758,3 +758,6 @@ textarea.fixnote{width:100%;margin-top:6px}
 .wref{margin-top:10px;padding:10px 14px;border-left:3px solid var(--cool);background:var(--cool-soft);border-radius:0 10px 10px 0}
 .wref b{display:block;font-size:.85rem;color:var(--cool);margin-bottom:2px}
 .wref p{margin:0;font-family:var(--f-text);line-height:1.85}
+
+/* 12-02 老师：场景图的重点不要被左边原文纸挡住。宽屏时清楚的画只铺在右半边（和任务区对齐、居中裁），左半边垫同一张图的虚化版。 */
+@media (min-width:861px){#scenebg{left:50%;background-position:center}#scenebg::before{content:"";position:absolute;top:0;bottom:0;right:100%;width:100%;background-image:inherit;background-size:cover;background-position:center;filter:blur(26px) brightness(.92);transform:scale(1.08);transform-origin:right center}#scenebg::after{left:-100%}}
