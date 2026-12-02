@@ -50,7 +50,7 @@ a.path{display:inline-block;margin-top:14px;font-size:22px;padding:14px 24px;bor
 <div id="turn"><b>轮到你了！</b><p id="turnP"></p><small>请站起来，等助教老师示意后再说。</small></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../ketang/roster.js"></script>
-<script>document.write('<script src="lesson-' + (/[?&]d=2/.test(location.search) ? 2 : 1) + '.js?v=9"><\/script>');</script>
+<script>document.write('<script src="lesson-' + (/[?&]d=2/.test(location.search) ? 2 : 1) + '.js?v=10"><\/script>');</script>
 <script src="sync.js?v=1"></script>
 <script>
 (function () {
@@ -70,7 +70,18 @@ a.path{display:inline-block;margin-top:14px;font-size:22px;padding:14px 24px;bor
       b.onclick = function () { me = b.textContent; try { localStorage.setItem(KEY, me); if (MKEY) localStorage.setItem(MKEY, me); } catch (e) {} start(); };
     });
   }
+  // 课前作业：从弦歌打开“课前阅读单”（?pre=1），不用等老师开投屏；答案存进这门课固定的“课前作业”，上课时投屏会读到
+  var PRE = /[?&]pre=1/.test(location.search), PRESID = "pre-" + L.id;
+  function loadPre(cb) {
+    S.answers(PRESID).then(function (all) { (all || []).forEach(function (a) { if (a.student === me && !mine[a.qid]) mine[a.qid] = { c: a.choice, t: a.txt }; }); cb && cb(); }).catch(function () { cb && cb(); });
+  }
   function start() {
+    if (PRE) {
+      $("#me").textContent = me + " · 麦琪的礼物 · 课前阅读单"; $("#swap").style.display = "";
+      sid = PRESID; $("#st").textContent = "课前作业";
+      loadPre(function () { sheetOn = false; preSheet(); });
+      return;
+    }
     $("#me").textContent = me + " · 麦琪的礼物"; $("#swap").style.display = "";
     $("#m").innerHTML = "<div class='wait'>等老师开始上课……</div>";
     find();
@@ -83,7 +94,7 @@ a.path{display:inline-block;margin-top:14px;font-size:22px;padding:14px 24px;bor
       if (row.id !== sid) {
         sid = row.id; mine = {}; $("#st").textContent = "已连接";
         S.submit(sid, "_join", me, null, null).catch(function () {});
-        S.answers(sid).then(function (all) { (all || []).forEach(function (a) { if (a.student === me && a.qid !== "_join") mine[a.qid] = { c: a.choice, t: a.txt }; }); if (sheetOn) { sheetOn = false; preSheet(); } else if (state) draw(state.stu || { type: "wait" }); }).catch(function () {});
+        loadPre(); S.answers(sid).then(function (all) { (all || []).forEach(function (a) { if (a.student === me && a.qid !== "_join") mine[a.qid] = { c: a.choice, t: a.txt }; }); if (sheetOn) { sheetOn = false; preSheet(); } else if (state) draw(state.stu || { type: "wait" }); }).catch(function () {});
         S.onSession(sid, function (r) { apply(r.state); });
         setInterval(function () { S.get(sid).then(function (r) { if (r) apply(r.state); }); S.latest(L.id).then(function (r2) { if (r2 && r2.id !== sid) location.reload(); }); }, 4000);
       }
@@ -188,7 +199,7 @@ a.path{display:inline-block;margin-top:14px;font-size:22px;padding:14px 24px;bor
       "<div class='sheetq'><b>1.</b> 德拉有" + inp("a1", r1[0], "什么宝贝") + "，吉姆有" + inp("a2", r1[1], "什么宝贝") + "；德拉卖了" + inp("a3", r1[2], "") + "，买了" + inp("a4", r1[3], "") + "。</div>" +
       "<div class='sheetq'><b>2.</b> 看课本注释：麦琪是谁？" + inp("a5", r2, "写一句") + "</div>" +
       "<div class='sheetq'><b>3.</b> 题目叫《麦琪的礼物》，你猜故事里的“礼物”会是什么？<textarea id='a6' rows='2' maxlength='40'>" + esc(r3) + "</textarea></div>" +
-      "<button class='go' id='goS'>提交阅读单</button><div class='ok' id='ok'>" + (mine.rd1 ? "阅读单已提交 ✓（可以改了再提交）" : "") + "</div></div>";
+      "<button class='go' id='goS'>提交阅读单</button><div class='ok' id='ok'>" + (mine.rd1 ? "阅读单已提交 ✓（可以改了再提交）" : "") + "</div>" + (PRE ? "<p class='sheetq' style='color:#7a6a55;font-size:16px'>交了就行，上课时老师的屏幕会直接用你的答案。</p>" : "") + "</div>";
     $("#m").innerHTML = h;
     Array.prototype.forEach.call(document.querySelectorAll(".st"), function (sp) {
       sp.onclick = function () {

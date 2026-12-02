@@ -725,7 +725,11 @@
       S.create(L.id, L.klass).then(function (id) {
         sid = id; drawJoin();
         S.onAnswer(id, onAns);
+        // 课前作业（学生在家做的阅读单）也读进来，排在课堂作答前面
+        var preLoad = function () { S.answers("pre-" + L.id).then(function (all) { all.forEach(function (x) { onAns(Object.assign({}, x, { id: "p" + x.id })); }); }).catch(function () {}); };
+        preLoad();
         setInterval(function () { S.answers(sid).then(function (all) { all.forEach(onAns); }); }, 5000);
+        setInterval(preLoad, 20000);
         push();
       }).catch(function (e) { console.warn(e); drawJoin(); });
     } else drawJoin();

@@ -40,7 +40,7 @@
     if (l.choose && !folder) return choose(l);   // 老师也选：课堂版（预览＋全班作答）或自学版
     put("hora-lastLesson", l.id);
     if (SITE.preview) return toast("这是预览：上线后，这里会打开《" + l.title + "》");
-    var f = folder || l.folder; location.href = /\.html?$/.test(f) ? f : f.replace(/\/?$/, "/") + (teacher ? "#teacher" : "");
+    var f = folder || l.folder; location.href = /\.html?(\?|#|$)/.test(f) ? f : f.replace(/\/?$/, "/") + (teacher ? "#teacher" : "");
   }
   /* 一篇课文有两个版本时（lessons.js 里的 choose），先让学生选 */
   function choose(l) {
