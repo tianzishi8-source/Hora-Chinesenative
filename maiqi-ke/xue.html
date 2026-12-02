@@ -44,7 +44,7 @@ a.path{display:inline-block;margin-top:14px;font-size:22px;padding:14px 24px;bor
 <div id="turn"><b>轮到你了！</b><p id="turnP"></p><small>请站起来，等助教老师示意后再说。</small></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../ketang/roster.js"></script>
-<script>document.write('<script src="lesson-' + (/[?&]d=2/.test(location.search) ? 2 : 1) + '.js?v=4"><\/script>');</script>
+<script>document.write('<script src="lesson-' + (/[?&]d=2/.test(location.search) ? 2 : 1) + '.js?v=5"><\/script>');</script>
 <script src="sync.js?v=1"></script>
 <script>
 (function () {
@@ -86,7 +86,7 @@ a.path{display:inline-block;margin-top:14px;font-size:22px;padding:14px 24px;bor
     var sameStep = state && state.i === s.i && JSON.stringify(state.stu) === JSON.stringify(s.stu);
     var oldAt = state && state.at;
     state = s;
-    if (s.teams && s.teams[me] !== undefined) $("#me").textContent = me + " · " + (s.teams[me] ? "乙队" : "甲队") + (s.score ? "（" + s.score[0] + ":" + s.score[1] + "）" : "");
+    if (s.teams && s.teams[me] !== undefined) $("#me").textContent = me + " · " + ((window.LIVE_LESSON && LIVE_LESSON.teamNames) || ["甲队", "乙队"])[s.teams[me] ? 1 : 0] + (s.score ? "（" + s.score[0] + ":" + s.score[1] + "）" : "");
     // 点名
     if (s.turn === me) { $("#turnP").textContent = s.turnPrompt || ""; $("#turn").classList.add("on"); } else $("#turn").classList.remove("on");
     // 倒计时

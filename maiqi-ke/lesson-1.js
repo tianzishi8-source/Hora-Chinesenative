@@ -34,8 +34,11 @@ window.LIVE_LESSON = {
   steps: [
     /* ───── 一、进入（问①只提出） ───── */
     { sec: 0, who: "hy", say: "同学们好！我是主讲老师徽音。今天我们读《麦琪的礼物》的前半篇。", vis: { type: "title" }, bg: "mq-cover.webp", stu: { type: "wait", prompt: "看投屏。" } },
-    { sec: 0, who: "hy", say: "今天两队比赛：段号和原文对得上，系统自动加一分；思路说清楚，再加一分。" },
-    { sec: 0, scene: { paras: [0, 0], shots: [{ para: 0, img: "mq-room.webp", line: "一元八角七。全都在这儿了……而第二天就是圣诞节了。" }] }, stu: { type: "read", prompt: "听：故事的开头。", paras: [0] } },
+    { sec: 0, who: "hy", say: "今天两队比赛：长歌带长歌队，清弦带清弦队。看屏幕上面的比分。", vis: { type: "score" } },
+    { sec: 0, who: "cg", say: "长歌队的，跟我冲！这节课，比分我们包了！" },
+    { sec: 0, who: "qx", say: "哼，清弦队可不会输。我们读得最细！" },
+    { sec: 0, who: "hy", say: "规矩：段号原文对上，系统加一分；思路说清楚，再加一分；全队先交齐，也加一分。" },
+    { sec: 0, scene: { brief: true, shots: [{ img: "mq-room.webp", line: "一元八角七。全都在这儿了。" }, { img: "mq-room.webp", line: "德拉反复数了三次，还是一元八角七，而第二天就是圣诞节了。" }] }, stu: { type: "wait", prompt: "看投屏。" } },
     { sec: 0, who: "hy", say: "题目叫《麦琪的礼物》。阅读单第三题，你猜“礼物”会是什么？把你写的输进设备。",
       vis: { type: "wall", qid: "q0", text: "你猜，故事里的“礼物”会是什么？" },
       stu: { type: "input", qid: "q0", prompt: "题目叫《麦琪的礼物》。你猜，故事里的“礼物”会是什么？（照阅读单第3题）", max: 40 }, timer: { s: 45, tense: true } },
@@ -43,6 +46,9 @@ window.LIVE_LESSON = {
     { sec: 0, who: "hy", say: "这个问题，今天先不回答，留到明天。今天要想的是另一个问题。", vis: { type: "big", text: "作者没有一句说“他们很穷”“她很爱他”，\n我们是怎么读出来的？", core: true } },
 
     /* ───── 二、圈疑问 ───── */
+    { sec: 1, who: "hy", say: "大家课前都读过了。先看几个容易读错的字，在课本上标上音。",
+      vis: { type: "know", k: "容易读错的字", lines: ["掂（diān）斤播两　　抽噎（yē）", "思忖（cǔn）　　踌躇（chóu chú）", "一绺（liǔ）一绺　　瀑（pù）布", "鹌鹑（ān chún）　　毛骨悚（sǒng）然"] }, stu: { type: "wait", prompt: "在课本上给这几个字标音：掂（diān）、噎（yē）、忖（cǔn）、踌躇（chóu chú）、绺（liǔ）、瀑（pù）、鹌鹑（ān chún）、悚（sǒng）。" }, timer: { s: 40 } },
+    { sec: 1, who: "qx", say: "掂斤播两的“掂”，我一直以为是惦记的“惦”！" },
     { sec: 1, who: "hy", say: "阅读单上，你画了有疑问的句子。在设备上把它们点出来，最多三句。九十秒！",
       vis: { type: "doubts", qid: "dq", text: "全班疑问最多的句子" },
       stu: { type: "doubts", qid: "dq", prompt: "点出你有疑问的句子（最多 3 句）：读不懂的，或想问“作者为什么这样写”的。", paras: [0, 29], max: 3 },
@@ -76,7 +82,7 @@ window.LIVE_LESSON = {
     { sec: 2, who: "hy", say: "直接说，读者只是知道；从数字、名字、环境里读出来，读者才感到。这就是作者的写法。", vis: { type: "know", k: "不直接说，让读者自己感到", lines: ["用数字、名字，还有灰暗的环境，写出“穷”"] } },
 
     /* ───── 四、怎样写德拉的爱 ───── */
-    { sec: 3, scene: { paras: [10, 12], shots: [{ para: 10, img: "mq-mirror.webp", line: "突然，她从窗口旋风般地转过身来，站在壁镜前面。" }, { para: 11, img: "mq-mirror.webp", line: "一件是吉姆的金表……另一件则是德拉的秀发。" }, { para: 12, img: "mq-mirror.webp", line: "踌躇了一分钟，一动不动地立在那儿，破旧的红地毯上溅落了一两滴眼泪。" }] }, stu: { type: "read", prompt: "听：镜子前的德拉。", paras: [10, 12] } },
+    { sec: 3, scene: { brief: true, shots: [{ para: 10, img: "mq-mirror.webp", line: "突然，她从窗口旋风般地转过身来，站在壁镜前面。" }, { para: 11, img: "mq-mirror.webp", line: "一件是吉姆的金表……另一件则是德拉的秀发。" }, { para: 12, img: "mq-mirror.webp", line: "踌躇了一分钟，一动不动地立在那儿，破旧的红地毯上溅落了一两滴眼泪。" }] }, stu: { type: "wait", prompt: "看投屏：镜子前的德拉。" } },
     { sec: 3, who: "hy", say: "读出语气。第十六到二十段：女生读德拉的话，男生读夫人的话，旁白请助教老师读。开始！",
       vis: { type: "roles", lines: [["德拉", "“你要买我的头发吗？”"], ["旁白", "德拉问。"], ["夫人", "“我买头发，”"], ["旁白", "夫人说。"], ["夫人", "“揭掉帽子，让我看看发样。”"], ["旁白", "那褐色的瀑布泼撒了下来。"], ["夫人", "“二十美元，”"], ["旁白", "夫人一边说，一边内行似地抓起头发。"], ["德拉", "“快给我钱，”"], ["旁白", "德拉说。"]] }, bg: "mq-street.webp",
       stu: { type: "read", prompt: "分角色朗读：女生读德拉的话，男生读夫人的话，旁白由助教老师读。", paras: [15, 19] }, hold: true, tip: "全班读完，点“继续”。" },
@@ -106,7 +112,7 @@ window.LIVE_LESSON = {
     { sec: 4, who: "hy", say: "好问题，先记下来，明天再回答。" },
 
     /* ───── 六、预测 ───── */
-    { sec: 5, scene: { paras: [27, 29], shots: [{ para: 27, img: "mq-door.webp", line: "接着，她听见下面楼梯上响起了他的脚步声……" }, { para: 28, img: "mq-door.webp", line: "门开了，吉姆步入，随手关上了门。" }, { para: 29, img: "mq-door.webp", line: "他仅仅是面带这种神情死死地盯着德拉。" }] }, stu: { type: "read", prompt: "听：吉姆回来了。", paras: [27, 29] } },
+    { sec: 5, scene: { brief: true, shots: [{ para: 27, img: "mq-door.webp", line: "接着，她听见下面楼梯上响起了他的脚步声……" }, { para: 28, img: "mq-door.webp", line: "门开了，吉姆步入，随手关上了门。" }, { para: 29, img: "mq-door.webp", line: "他仅仅是面带这种神情死死地盯着德拉。" }] }, stu: { type: "wait", prompt: "看投屏：吉姆回来了。" } },
     { sec: 5, who: "hy", say: "在设备上写两句：他为什么这样盯着她？接下来会发生什么？两分钟。",
       vis: { type: "wall", qid: "pred", text: "他为什么这样盯着她？接下来会发生什么？" },
       stu: { type: "input", qid: "pred", prompt: "写两句：①他为什么这样盯着她？②接下来会发生什么？", max: 120, paras: [27, 29] }, timer: { s: 120, tense: true } },
@@ -128,8 +134,8 @@ window.LIVE_LESSON = {
   doubts: {
     pre: "这一句，",
     nobody: "大家都没有疑问，我们往下走。",
-    peer: "请助教老师邀请{name}同学，说说你怎么读懂这一句的。",
-    peerPre: "请助教老师邀请",
+    peer: "{name}同学，说说你怎么读懂这一句的。",
+    peerPre: "",
     peerSuf: "同学，说说你怎么读懂这一句的。",
     prepared: [
       { match: "尤以抽噎占统治地位", say: ["作者站出来感叹：日子里，难过的时候最多。", "这是作者在用幽默的口气说苦。"] },
@@ -152,8 +158,13 @@ window.LIVE_LESSON = {
     sum: ["我从一元八角七读出了穷", "从镜子前那一分钟读出了她舍不得", "从三个灰字读出了日子很灰暗"],
     dq: ["s0-2,s2-0", "s11-2,s2-0,s29-0", "s2-0,s20-1", "s5-1"]
   },
+  teamNames: ["长歌队", "清弦队"],
+  cheer: [
+    { who: "cg", go: ["长歌队加分！漂亮！", "好样的，这一分拿得稳！", "长歌队，再来一个！"], chase: ["别慌，长歌队追上去！", "落后一点没关系，下一题拿回来！"], lead: "长歌队领先啦！" },
+    { who: "qx", go: ["清弦队加分！读得真细！", "这一分，清弦队收下啦！", "清弦队，保持住！"], chase: ["清弦队，咬住比分！", "还差一点，下一题追回来！"], lead: "清弦队反超啦！" }
+  ],
   sys: {
-    invitePre: "请助教老师邀请",
+    invitePre: "",
     inviteSuf: "同学，",
     prep: ["同学们好，还有三分钟上课。", "请助教老师提醒大家：拿出课本、阅读单和笔。", "再用自己的设备打开课堂链接，选自己的名字。"],
     paperDone: "时间到。助教老师，请看看大家是否都完成了；都完成了，请点继续。",

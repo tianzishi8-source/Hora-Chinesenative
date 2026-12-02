@@ -226,3 +226,10 @@ body:not(.scene) #cap{display:none}
 #start .mini{font-size:1vw;padding:.3vh .6vw;margin-left:.4vw;border-radius:.4vh;border:1px solid rgba(255,255,255,.4);background:none;color:#f2ead8}
 #preBox{text-align:center}#preBox .prepT{font-size:2.4vw}#preBox .prepT b{color:#f2c76e}#preBox p{font-size:1.6vw;margin-top:1vh}
 #c-hy{left:-6vw}
+/* 12-02：队伍进度、加分提示、没设备的同学 */
+.count .tc0 { color: #b5651d; } .count .tc1 { color: #3d6e8f; }
+#toast { position: fixed; left: 50%; top: 12vh; transform: translateX(-50%); background: #fff8e6; color: #8a4b0f; border: 3px solid #e0a44a; border-radius: 1.2vw; padding: .8vw 2vw; font-size: 2.4vw; font-weight: 700; opacity: 0; pointer-events: none; z-index: 60; }
+#toast.on { animation: toastIn 2.6s ease forwards; }
+@keyframes toastIn { 0% { opacity: 0; transform: translate(-50%, -1vw) scale(.9); } 12% { opacity: 1; transform: translate(-50%, 0) scale(1.06); } 20% { transform: translate(-50%, 0) scale(1); } 80% { opacity: 1; } 100% { opacity: 0; } }
+#startNames span u { display: block; font-size: .75em; text-decoration: none; color: #999; margin-top: .2em; cursor: pointer; }
+#startNames span u.on { color: #b5651d; font-weight: 700; }

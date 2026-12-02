@@ -32,6 +32,7 @@ ROSTER.forEach(n => add("hy", L.sys.invitePre + n + L.sys.inviteSuf));
 add("hy", L.sys.tight); add("hy", L.sys.paperDone); add("hy", L.sys.holdRead);
 (L.sys.prep || []).forEach(t => add("hy", t));
 if (L.sys.pre) add("hy", L.sys.pre);
+if (L.cheer) L.cheer.forEach(c => c.go.concat(c.chase, [c.lead]).forEach(t => add(c.who, t)));
 if (L.sys.auto) Object.keys(L.sys.auto).forEach(k => add("hy", L.sys.auto[k]));
 if (L.doubts) { add("hy", L.doubts.nobody); L.doubts.prepared.forEach(d => d.say.forEach(t => add("hy", t))); ROSTER.forEach(n => add("hy", L.doubts.peerPre + n + L.doubts.peerSuf)); }
 const long = out.filter(x => x.shown.length > 56);
