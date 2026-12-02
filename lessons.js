@@ -42,7 +42,7 @@ window.HORA_LESSONS = [
     chooseLead: "上课时选“课堂”；课后选“自学版”。",
     choose: [
       { label: "课堂 · 学生", folder: "xiaoshitan-ke/xue.html", desc: "上课时用：选自己的名字，跟着投屏作答。" },
-      { label: "课堂 · 投屏（老师用）", folder: "xiaoshitan-ke/index.html", desc: "老师在投屏电脑上打开：课前准备、上课、预览审课。" },
+      { teacher: true, label: "课堂 · 投屏（老师用）", folder: "xiaoshitan-ke/index.html", desc: "老师在投屏电脑上打开：课前准备、上课、预览审课。" },
       { label: "自学版", folder: "xiaoshitan", desc: "课后自学三天：读懂、背诵、练习题都在这里。" }
     ],
     pic: "xiaoshitan/img/xst-pond.webp?v=2", picAlt: "示意画：竹林环绕的一个清澈小潭" },
@@ -128,7 +128,7 @@ window.HORA_LESSONS = [
     choose: [
       { label: "第1天 · 课前阅读单（作业）", folder: "maiqi-ke/xue.html?pre=1", desc: "上课前在家做：读第 1–30 段，边读边点疑问句，再填三道题。" },
       { label: "课堂第1天 · 学生", folder: "maiqi-ke/xue.html", desc: "上课时老师开课会自动弹出；没弹出来就点这里。" },
-      { label: "课堂第1天 · 投屏（老师用）", folder: "maiqi-ke/index.html", desc: "老师在投屏电脑上打开：课前阅读、分队、上课、预览审课。" },
+      { teacher: true, label: "课堂第1天 · 投屏（老师用）", folder: "maiqi-ke/index.html", desc: "老师在投屏电脑上打开：课前阅读、分队、上课、预览审课。" },
       { label: "自学版", folder: "maiqi", desc: "课后自学与练习。" }
     ],
     pic: "maiqi/img/mq-cover.webp?v=2", picAlt: "示意画：圣诞前夜，煤气灯亮着的旧公寓小窗，篱笆上一只灰白色的猫" }

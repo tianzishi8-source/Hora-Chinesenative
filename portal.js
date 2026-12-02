@@ -50,7 +50,7 @@
       document.head.appendChild(st); }
     var o = document.createElement("div"); o.className = "ov";
     o.innerHTML = '<div class="tie choose" role="dialog" aria-label="选一个版本"><button class="x" type="button" aria-label="关上">×</button><h3>《' + esc(l.title) + '》</h3><p>' + esc(l.chooseLead || "选一个版本：") + '</p><div class="opts2">' +
-      l.choose.map(function (c, i) { return '<button type="button" class="op" data-c="' + i + '"><b>' + esc(c.label) + '</b><span>' + esc(c.desc || "") + '</span></button>'; }).join("") + '</div></div>';
+      l.choose.map(function (c, i) { if (c.teacher && !teacher) return ""; return '<button type="button" class="op" data-c="' + i + '"><b>' + esc(c.label) + '</b><span>' + esc(c.desc || "") + '</span></button>'; }).join("") + '</div></div>';
     sheet.append(o);
     function close() { o.remove(); }
     o.querySelector(".x").addEventListener("click", close); o.addEventListener("click", function (e) { if (e.target === o) close(); });

@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* 投屏页只给老师：学生签到弦歌后误点进来，不让开课（开课会把全班推进课堂） */
+try { var _hs = sessionStorage.getItem("hora-session"), _ht = sessionStorage.getItem("hora-teacher"); if (_hs && !_ht) { document.addEventListener("DOMContentLoaded", function () { document.body.innerHTML = '<div style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#1f2a2e;color:#f6ecd8;font:600 24px/1.6 sans-serif;text-align:center;padding:30px">这是老师的投屏页。<br>同学请回弦歌，点“课堂 · 学生”。</div>'; }); } } catch (e) {}
+</script>
 <title>麦琪的礼物 · 第1天 · 课堂版（投屏）</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css">
 <link rel="stylesheet" href="live.css?v=3">
