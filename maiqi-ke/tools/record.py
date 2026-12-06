@@ -25,6 +25,8 @@ VOICES = {
     "qx":  ("zh-CN-XiaoyiNeural", "+6%", "+12Hz"),    # 清弦：晓伊·活泼
     "hy":  ("zh-CN-XiaoxiaoNeural", "+4%", "+2Hz"),   # 徽音老师：晓晓（11-02：语速、音调提回来，更有精神）
     "ou":  ("zh-CN-YunjianNeural", "-10%", "-8Hz"),   # 欧阳修：同 zuiweng-ke/conf.js（爽朗、从容）
+    "della": ("zh-TW-HsiaoChenNeural", "+0%", "+0Hz"),   # 德拉：年轻女子，温柔（12-06 老师：人物不能和别人同一个声音）
+    "teller": ("zh-CN-YunjianNeural", "-8%", "-6Hz"),  # 讲故事的人：中年男子，爽朗、有点卖关子
 }
 # 录完统一响度（-14 LUFS，和视频平台差不多响），教室里听得清；页面里还会再加增益和压缩
 LOUD = "loudnorm=I=-14:TP=-1.0:LRA=7"
