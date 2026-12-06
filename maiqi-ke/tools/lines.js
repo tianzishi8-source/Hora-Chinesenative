@@ -26,7 +26,7 @@ L.steps.forEach(st => {
     if (!s) return;
     if (s.say) addStep(s.who || "hy", s.say, s.v);
     if (s.holdSay) add("hy", s.holdSay);
-    if (s.judge) s.judge.opts.forEach(o => addStep("hy", o.say));
+    if (s.judge) s.judge.opts.forEach(o => addStep(o.who || "hy", o.say));
     if (s.vis && s.vis.type === "ask") s.vis.qs.forEach(q => { add("hy", "有同学问" + L.cast[q.who].name + "：" + q.q); q.a.forEach(t => add(q.who, t)); });
   });
 });

@@ -50,10 +50,10 @@
   function flap(who, on) {   // 说话时张嘴、闭嘴交替
     clearInterval(flapIv); flapIv = null;
     var c = L.cast[who], el = document.querySelector("#c-" + who + " img");
-    if (!c || !c.talk || !el || !el.dataset.base) return;
+    if (!c || !el || !el.dataset.base || !el.dataset.talk) return;
     if (!on) { el.src = el.dataset.base; return; }
     var open = false;
-    flapIv = setInterval(function () { open = !open && Math.random() > 0.15; el.src = open ? c.talk : el.dataset.base; }, 150);
+    flapIv = setInterval(function () { open = !open && Math.random() > 0.15; el.src = open ? el.dataset.talk : el.dataset.base; }, 150);
   }
   function speak(who, text) {
     var k = key(who, text);
@@ -189,11 +189,12 @@
     else if (v.type === "end") h = '<div class="pane end">下 课</div>';
     else if (v.type === "note") h = '<div class="pane"><div class="note"><b>✎ ' + esc(v.k || "写到课本上") + "</b>" + v.lines.map(function (x) { return "<span>" + esc(x) + "</span>"; }).join("") + "</div></div>";
     else if (v.type === "ask") h = '<div class="pane board askb"><div class="qhead">' + esc(v.text) + '</div><div class="askq">' + v.qs.map(function (q, k) {
-      return '<button type="button" data-k="' + k + '" class="' + (askDone[k] ? "done" : "") + '"><span class="fc" style="background-image:url(' + esc(L.cast[q.who].face || L.cast[q.who].img[0]) + ')"></span><span><i>问' + esc(L.cast[q.who].name) + "</i>" + esc(q.q) + (q.from ? "<em>" + esc(q.from) + "</em>" : "") + "</span></button>"; }).join("") + "</div></div>";
+      return '<button type="button" data-k="' + k + '" class="' + (askDone[k] ? "done" : "") + '"><span class="fc" style="background-image:url(' + esc(L.cast[q.who].face || L.cast[q.who].img[0]) + ')">' + esc(L.cast[q.who].name.slice(0, 1)) + '</span><span><i>问' + esc(L.cast[q.who].name) + "</i>" + esc(q.q) + (q.from ? "<em>" + esc(q.from) + "</em>" : "") + "</span></button>"; }).join("") + "</div></div>";
     else if (v.type === "stars") h = '<div class="pane board starsb"><div class="qhead">' + esc(v.text) + '</div><div class="starl">' + (stars.length ? stars.map(function (x) { return "<div><b>" + esc(x.name) + "</b>" + esc(x.why) + "</div>"; }).join("") : "<div>今天，大家都开口了。</div>") + "</div></div>";
     $("#stage").innerHTML = h;
     if (v.type === "ask") Array.prototype.forEach.call(document.querySelectorAll("#stage .askq button"), function (b) { b.onclick = function () { playAsk(v, +b.dataset.k, b); }; });
     document.body.classList.toggle("textv", v.type === "text");
+    document.body.classList.toggle("askon", v.type === "ask");
     var pane = $("#stage .text");
     if (pane) { var fs = 2.4, sg = $("#stage"); pane.style.fontSize = fs + "vw"; while ((pane.scrollHeight > sg.clientHeight || pane.scrollWidth > sg.clientWidth + 2) && fs > 1.1) { fs -= 0.05; pane.style.fontSize = fs + "vw"; } }
     fitBoard();
@@ -229,7 +230,8 @@
   function cast(who) {
     Object.keys(L.cast).forEach(function (w) {
       var el = $("#c-" + w); if (!el) return;
-      el.className = "who " + (w === who ? "talk" : (w === "hy" ? "idle" : "gone"));
+      // hostHide（情景课）：主讲不说话时退出画面，让故事里的人占住舞台
+      el.className = "who " + (w === who ? "talk" : (w === "hy" && !L.hostHide ? "idle" : "gone"));
     });
   }
   /* 问人物：在课件里点问题卡，人物用自己的声音回答（回答事先写好、录好） */
@@ -454,7 +456,7 @@
       var before = score[0] - score[1], tm = lastInvited && team[lastInvited] !== undefined ? (team[lastInvited] ? 1 : 0) : -1;
       if (o.pts && tm >= 0) addScore(tm, o.pts);
       if (o.star && lastInvited) showStar(lastInvited, o.star);
-      sub("hy", o.say); await speak("hy", o.say); if (!alive(tk)) return;
+      var ow = o.who || "hy"; cast(ow); sub(ow, o.say); await speak(ow, o.say); if (!alive(tk)) return;
       if (L.cheer && tm >= 0 && (o.pts || st.judge.auto)) { await cheer(tm, before, tk); if (!alive(tk)) return; }
     }
     // 等全班读：先由主讲老师请助教老师读完点继续
@@ -771,9 +773,15 @@
     Object.keys(L.cast).forEach(function (w) {
       var el = $("#c-" + w + " img"); if (!el) return;
       var list = L.cast[w].img.slice();
-      function tryNext() { if (!list.length) return; var u = list.shift(); el.src = u; el.dataset.base = (L.cast[w].talk && list.length < L.cast[w].img.length) ? u : ""; }
+      var cw = L.cast[w];
+      // talks：和 img 一一对应的张嘴图（哪张立绘载入成功，就用哪张的张嘴图）；只写 talk 时所有立绘共用
+      function tryNext() {
+        if (!list.length) { el.style.visibility = "hidden"; return; }
+        var k = cw.img.length - list.length, u = list.shift(), t = cw.talks ? cw.talks[k] : cw.talk;
+        el.src = u; el.dataset.base = t ? u : ""; el.dataset.talk = t || "";
+        if (t) { var pre = new Image(); pre.onerror = function () { if (el.dataset.talk === t) { el.dataset.talk = ""; el.dataset.base = ""; } }; pre.src = t; }
+      }
       el.onerror = tryNext; el.onload = function () { el.onerror = null; el.onload = null; }; tryNext();
-      if (L.cast[w].talk) { var pre = new Image(); pre.src = L.cast[w].talk; }
     });
   }
   function init() {

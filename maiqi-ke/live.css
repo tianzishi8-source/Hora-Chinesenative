@@ -278,3 +278,7 @@ body:not(.scene) #cap{display:none}
 .askq button .fc{width:4.6vw;height:4.6vw;flex:none;border-radius:50%;background-color:#e9dfc9;background-size:300%;background-position:50% 3%;background-repeat:no-repeat}
 .trialtag{background:#e0a44a;color:#1f2a2e;border-radius:6px;padding:2px 10px;margin-right:12px;font-weight:700}
 #bExit{background:#f6e3df!important;border-color:#b23a2a!important;color:#b23a2a!important}
+#c-jim{right:-2vw}
+.askq button .fc{font-size:0}
+body.askon #waitBar{display:none}
+.askb{margin-top:0}.askq{gap:1vh .8vw}.askq button{padding:.8vh .9vw}

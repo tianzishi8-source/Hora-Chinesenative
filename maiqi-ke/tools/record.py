@@ -27,6 +27,7 @@ VOICES = {
     "ou":  ("zh-CN-YunjianNeural", "-10%", "-8Hz"),   # 欧阳修：同 zuiweng-ke/conf.js（爽朗、从容）
     "della": ("zh-TW-HsiaoChenNeural", "+0%", "+0Hz"),   # 德拉：年轻女子，温柔（12-06 老师：人物不能和别人同一个声音）
     "teller": ("zh-CN-YunjianNeural", "-8%", "-6Hz"),  # 讲故事的人：中年男子，爽朗、有点卖关子
+    "jim": ("zh-CN-YunyangNeural", "-6%", "+2Hz"),     # 吉姆：二十二岁，瘦削、严肃，说话不多
 }
 # 录完统一响度（-14 LUFS，和视频平台差不多响），教室里听得清；页面里还会再加增益和压缩
 LOUD = "loudnorm=I=-14:TP=-1.0:LRA=7"
