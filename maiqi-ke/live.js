@@ -170,7 +170,7 @@
       var mm = latestBy(v.qid), st = stepOf(v.qid), opts = (st && st.stu && st.stu.opts) || [], cnt = {}, tot = 0, c0 = {};
       Object.keys(mm).forEach(function (k) { var c = mm[k].choice; cnt[c] = (cnt[c] || 0) + 1; tot++; });
       if (v.cmp) { var m0 = latestBy(v.cmp); Object.keys(m0).forEach(function (k) { c0[m0[k].choice] = (c0[m0[k].choice] || 0) + 1; }); }
-      h = '<div class="pane board"><div class="qhead">' + esc(v.text) + '</div><div class="dist' + (v.ans ? " quiz" : "") + '">' + opts.map(function (o) {
+      h = '<div class="pane board"><div class="qhead">' + esc(v.text) + '</div><div class="dist' + (v.ans || opts.some(function (o) { return o.length > 8; }) ? " quiz" : "") + '">' + opts.map(function (o) {
         var n = cnt[o] || 0; return '<div class="bar' + (v.ans ? (o === v.ans ? " ans" : " no") : "") + '"><span class="lb">' + esc(o) + '</span><span class="tr"><span class="fl" style="width:' + (tot ? n / tot * 100 : 0) + '%"></span></span><span class="n">' + n + (v.ans && o === v.ans ? " ✓" : "") + "</span>" + (v.cmp ? '<span class="was">开头 ' + (c0[o] || 0) + "</span>" : "") + "</div>";
       }).join("") + "</div>";
       if (v.quotes) h += '<div class="quotes">' + Object.keys(mm).filter(function (k) { return mm[k].txt; }).slice(0, 6).map(function (k) { return "<div>“" + esc(mm[k].txt) + "”</div>"; }).join("") + "</div>";
