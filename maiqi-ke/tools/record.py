@@ -22,10 +22,10 @@ PROXY = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
 VOICES = {
     "fan": ("zh-CN-YunyangNeural", "-14%", "-6Hz"),   # 范仲淹：云扬·沉稳
     "cg":  ("zh-CN-YunxiNeural", "+6%", "-2Hz"),      # 长歌：云希（11-02 课堂反馈“太柔太平”：调快、调亮）
-    "qx":  ("zh-CN-XiaoyiNeural", "+6%", "+12Hz"),    # 清弦：晓伊·活泼
+    "qx":  ("zh-CN-XiaoxiaoNeural", "+10%", "+18Hz"), # 清弦：12-06 晚起改晓晓调高调快（晓伊让给德拉；中文女声只有这两个）
     "hy":  ("zh-CN-XiaoxiaoNeural", "+4%", "+2Hz"),   # 徽音老师：晓晓（11-02：语速、音调提回来，更有精神）
     "ou":  ("zh-CN-YunjianNeural", "-10%", "-8Hz"),   # 欧阳修：同 zuiweng-ke/conf.js（爽朗、从容）
-    "della": ("zh-TW-HsiaoChenNeural", "+0%", "+0Hz"),   # 德拉：年轻女子，温柔（12-06 老师：人物不能和别人同一个声音）
+    "della": ("zh-CN-XiaoyiNeural", "-8%", "-4Hz"),   # 德拉：晓伊放慢、压低（12-06 晚老师：台湾晓臻像机器、有台湾腔）
     "teller": ("zh-CN-YunjianNeural", "-8%", "-6Hz"),  # 讲故事的人：中年男子，爽朗、有点卖关子
     "jim": ("zh-CN-YunyangNeural", "-6%", "+2Hz"),     # 吉姆：二十二岁，瘦削、严肃，说话不多
 }

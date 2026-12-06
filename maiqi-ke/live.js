@@ -366,14 +366,48 @@
       speak("hy", L.sys.tight);
     });
   }
+  /* 系统先看被点名同学写在设备上的答案，给出建议（12-06 老师：助教要边听边判、还要熟悉原文，太难）。
+     判断规则写在课件里：opts[].when = { choice: 选项, quote: true（能在原文里找到这句）, kw: [[任一词], [任一词]…]（每组至少出现一个）}。
+     第一个条件全满足的选项就是建议；助教可以点别的；15 秒不点就按建议。 */
+  var PLAIN = null;
+  function inText(txt, rg) {
+    if (!txt) return false;
+    if (!rg && checkQuote(txt) === "ok") return true;
+    var PL = rg ? L.paras.slice(rg[0], rg[1] + 1).join("|").replace(/[\s“”"'‘’「」：:，,。.、！？!?；;（）()…—\-]/g, "") : (PLAIN = PLAIN || L.paras.join("|").replace(/[\s“”"'‘’「」：:，,。.、！？!?；;（）()…—\-]/g, ""));
+    var q = String(txt).replace(/第?\s*\d+\s*段?/g, "").replace(/[\s“”"'‘’「」：:，,。.、！？!?；;（）()…—\-＿_]/g, "");
+    for (var i = 0; i + 5 <= q.length; i++) if (PL.indexOf(q.substr(i, 5)) >= 0) return true;
+    return false;
+  }
+  function suggestOf(J, a) {
+    if (!a) return -1;
+    var t = String(a.txt || ""), c = a.choice || "";
+    for (var i = 0; i < J.opts.length; i++) {
+      var w = J.opts[i].when; if (!w) continue;
+      if (w.choice && c !== w.choice) continue;
+      if (w.quote && !inText(t, w.paras)) continue;
+      // explain：只看引号外、段号外学生自己写的话（至少 4 个字），关键词也只在这里找
+      var tt = w.explain ? t.replace(/[“"「][^”"」]*[”"」]/g, "").replace(/第?\s*\d+\s*段/g, "").replace(/[\s：:，,。.、！？!?；;＿_]/g, "") : t;
+      if (w.explain && tt.length < 4) continue;
+      if (w.kw && !w.kw.every(function (g) { return g.some(function (k) { return tt.indexOf(k) >= 0; }); })) continue;
+      return i;
+    }
+    for (var j = 0; j < J.opts.length; j++) if (J.opts[j].fallback) return j;
+    return -1;
+  }
   function judge(st) {
     return new Promise(function (res) {
-      var d = $("#judge"); $("#judgeQ").textContent = st.say;
-      $("#judgeBt").innerHTML = st.judge.opts.map(function (o, i) { return '<button data-i="' + i + '">' + esc(o.label) + "</button>"; }).join("");
+      var J = st.judge, d = $("#judge"); $("#judgeQ").textContent = st.say;
+      var a = J.qid && lastInvited ? latestBy(J.qid)[lastInvited] : null, sg = suggestOf(J, a);
+      var info = $("#judgeInfo"); if (!info) { info = document.createElement("div"); info.id = "judgeInfo"; d.insertBefore(info, $("#judgeBt")); }
+      info.innerHTML = J.qid ? (a ? '<div class="ja"><b>' + esc(lastInvited) + " 写的：</b>" + (a.choice ? "【" + esc(a.choice) + "】" : "") + esc(a.txt || "") + "</div>" : '<div class="ja none">这位同学没有在设备上交答案，请按他说的判断。</div>') + (J.ref ? '<div class="jr">参考：' + esc(J.ref) + "</div>" : "") : "";
+      $("#judgeBt").innerHTML = J.opts.map(function (o, i) { return '<button data-i="' + i + '" class="' + (i === sg ? "sug" : "alt") + '">' + (i === sg ? "✓ 系统建议：" : "") + esc(o.label) + "</button>"; }).join("");
+      var cdEl = $("#judgeCd"); if (!cdEl) { cdEl = document.createElement("div"); cdEl.id = "judgeCd"; cdEl.className = "cd"; d.appendChild(cdEl); }
+      cdEl.textContent = "";
       d.classList.add("on");
-      Array.prototype.forEach.call($("#judgeBt").querySelectorAll("button"), function (b) {
-        b.onclick = function () { d.classList.remove("on"); res(st.judge.opts[+b.dataset.i]); };
-      });
+      var done = false, iv = null;
+      function fin(i) { if (done) return; done = true; clearInterval(iv); d.classList.remove("on"); res(J.opts[i]); }
+      Array.prototype.forEach.call($("#judgeBt").querySelectorAll("button"), function (b) { b.onclick = function () { fin(+b.dataset.i); }; });
+      if (sg >= 0 && !PREVIEW) { var left = 15; cdEl.textContent = left + " 秒后按系统建议"; iv = setInterval(function () { left--; cdEl.textContent = left + " 秒后按系统建议"; if (left <= 0) fin(sg); }, 1000); }
     });
   }
 
