@@ -294,3 +294,10 @@ body:not(.scene) #cap{display:none}
 .cards:not(.wide) .card{min-width:12vw}
 .cards:not(.wide) .card b{font-size:3.4vw}
 .cards:not(.wide) .card i{font-size:1.6vw}
+/* 12-06 老师：画面凌乱——伴学立绘压在题卡上。题卡收到中间偏左（右边让给伴学），人物略缩小 */
+#stage{left:21vw;right:29vw}
+.who{height:88vh;bottom:-15vh}
+#c-qx,#c-cg{right:-5vw}
+body.textv #stage{left:9vw;right:9vw}
+body.preview #stage,body.preview.textv #stage{right:33vw}
+.big{font-size:3.6vw}
