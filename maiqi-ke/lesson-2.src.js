@@ -47,7 +47,7 @@ window.LIVE_LESSON = {
     { sec: 0, who: "teller", say: "上回，好几位朋友问德拉：值得吗？这个问题，今晚你们自己去看。" },
     { sec: 0, who: "teller", say: "还有一个问题：这个故事，为什么叫《麦琪的礼物》？听完，你们来告诉我。", vis: { type: "big", text: "为什么叫《麦琪的礼物》？", small: "今天听完，你来回答", core: true } },
     { sec: 0, who: "teller", say: "今晚，你们就是德拉家隔壁的邻居。门开着一条缝，进去吧。" },
-    { sec: 0, scene: { brief: true, shots: [
+    { sec: 0, scene: { brief: true, voice: "teller", shots: [
       { img: "mq-door.webp", line: "门开了，吉姆步入，随手关上了门。" },
       { img: "mq-door.webp", line: "他仅仅是面带这种神情死死地盯着德拉。" }] }, stu: { type: "wait", prompt: "看投屏：你是德拉家隔壁的邻居。" } },
 
@@ -66,7 +66,7 @@ window.LIVE_LESSON = {
       vis: { type: "dist", qid: "v0", text: "吉姆这会儿，是什么心情？" },
       stu: { type: "choice", qid: "v0", prompt: "你是邻居，你怎么看：吉姆这会儿，是什么心情？", opts: ["生气了", "吓了一跳", "心里有一件别的事", "说不清"] }, timer: { s: 25, tense: true } },
     { sec: 1, who: "teller", say: "先别急着下结论。看看他从大衣口袋里，掏出了什么。" },
-    { sec: 1, scene: { brief: true, shots: [
+    { sec: 1, scene: { brief: true, voice: "teller", shots: [
       { img: "mq-gifts.webp", line: "吉姆从大衣口袋里掏出一个小包，扔在桌上。" },
       { img: "mq-gifts.webp", line: "白皙的手指灵巧地解开绳子，打开纸包。" },
       { img: "mq-gifts.webp", line: "……可惜那有资格佩戴这垂涎已久的装饰品的美丽长发已无影无踪了。" }] }, stu: { type: "wait", prompt: "看投屏：纸包打开了。" } },
@@ -137,7 +137,7 @@ window.LIVE_LESSON = {
     { sec: 3, who: "teller", say: "说他们最聪明，换了一种算账法：两个人，都把自己最宝贵的东西，给了对方。" },
     { sec: 3, who: "teller", say: "梳子和表链用不上了，可他们都知道了：对方把自己，看得比宝贝还重。" },
     { sec: 3, who: "teller", say: "故事里说的“麦琪”，就是最早送圣诞礼物的聪明人。", vis: { type: "big", text: "麦琪", small: "《圣经》里，从东方来给初生的耶稣送礼物的博士" } },
-    { sec: 3, scene: { brief: true, shots: [
+    { sec: 3, scene: { brief: true, voice: "teller", shots: [
       { img: "mq-magi.webp", line: "麦琪：从东方来的博士，给刚出生的耶稣送来礼物。" },
       { img: "mq-magi.webp", line: "“……揭开宝盒，拿黄金、乳香、没药为礼物献给他。”（马太福音 2:11，和合本）" }] }, stu: { type: "wait", prompt: "看投屏：麦琪是谁。" } },
     { sec: 3, who: "teller", say: "所以我说，这两个傻孩子，才是最聪明的送礼人。题目的意思，最后请你们来说。", bg: "mq-gifts.webp" },

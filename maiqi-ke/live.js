@@ -498,7 +498,13 @@
     cast(null); sub(null); $("#stage").innerHTML = ""; vis = null;
     if (sc.amb) setAmb(sc.amb);
     if (sc.brief) {
-      for (var bq = 0; bq < sc.shots.length; bq++) { sceneShot(sc, bq); await wait(Math.max(3500, sc.shots[bq].line.length * 230)); if (!alive(tk)) return; }
+      for (var bq = 0; bq < sc.shots.length; bq++) {
+        sceneShot(sc, bq);
+        // voice：情景字幕由这个人物朗读（12-06 老师：只有字幕不读出来很奇怪）
+        if (sc.voice) { await speak(sc.voice, sc.shots[bq].line); if (!alive(tk)) return; await wait(500); }
+        else await wait(Math.max(3500, sc.shots[bq].line.length * 230));
+        if (!alive(tk)) return;
+      }
       await wait(600);
       document.body.classList.remove("scene", "sdim"); $("#cap").innerHTML = "";
       return;

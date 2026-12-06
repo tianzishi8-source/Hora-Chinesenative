@@ -282,3 +282,5 @@ body:not(.scene) #cap{display:none}
 .askq button .fc{font-size:0}
 body.askon #waitBar{display:none}
 .askb{margin-top:0}.askq{gap:1vh .8vw}.askq button{padding:.8vh .9vw}
+/* 12-06 老师：主讲、伴学是全身像，故事人物是膝上像，大小不一样“蹦来蹦去”。主讲、伴学同步放大到膝上像的样子 */
+#c-hy img,#c-qx img,#c-cg img{transform:scale(1.3);transform-origin:50% 0}
