@@ -54,7 +54,7 @@ window.LIVE_LESSON = {
     { sec: 1, who: "qx", say: "结局谁也没想到……可前面真的一点影子都没有吗？我得翻回去找找。" },
     { sec: 1, who: "hy", say: "在第一到三十七段里，找一处伏笔。写段号、原文，再写它埋下了什么。",
       vis: { type: "wall", qid: "f1", text: "找一处伏笔：段号＋原文＋它埋下了什么" },
-      stu: { type: "input", qid: "f1", prompt: "在第 1–37 段里找一处为结局埋下的伏笔。", frame: "第＿段：“＿＿＿”。它埋下了：＿＿＿＿", max: 80, paras: [0, 36] }, timer: { s: 120, tense: true } },
+      stu: { type: "input", qid: "f1", min: 12, prompt: "在第 1–37 段里找一处为结局埋下的伏笔。", frame: "第＿段：“＿＿＿”。它埋下了：＿＿＿＿", max: 80, paras: [0, 36] }, timer: { s: 120, tense: true } },
     { sec: 1, who: "hy", invite: { from: "f1", k: 1, of: 2 }, say: "读你找的那一句，说说它埋下了什么。", timer: { s: 40, tense: true } },
     { sec: 1, who: "hy", say: "助教老师，请判断：这位同学找到了原文，也说清它埋下了什么吗？", judge: { opts: [
       { label: "都有（表扬）", star: "找到伏笔，说清了埋下什么", say: "原文找准了，埋下了什么也说清了。好！" },
@@ -79,13 +79,13 @@ window.LIVE_LESSON = {
 
     /* ───── 三、傻还是聪明（全课主体） ───── */
     { sec: 2, who: "hy", say: "现在回到开头的问题。看最后一段，作者自己是怎么说的。", bg: "mq-teller.webp",
-      vis: { type: "quote", lines: ["……住公寓套间的两个傻孩子……", "他们极不明智地为了对方而牺牲了他们家最最宝贵的东西。", "……在一切馈赠礼品的人当中，那两个人是最聪明的。"] }, stu: { type: "read", prompt: "读第 49 段。", paras: [48, 48] } },
+      vis: { type: "quote", lines: ["……住公寓套间的两个傻孩子……", "他们极不明智地为了对方而牺牲了他们家最最宝贵的东西。", "……在一切馈赠礼品的人当中，那两个人是最聪明的。"] }, stu: { type: "read", prompt: "翻开课本，读第 49 段（最后一段）。", paras: [48, 48] } },
     { sec: 2, who: "hy", say: "怪了：一会儿说傻孩子、极不明智，一会儿又说最聪明。作者自相矛盾了吗？" },
     { sec: 2, who: "qx", say: "我站“傻”这边：先问一句对方想要什么，不就两全其美了？" },
     { sec: 2, who: "cg", say: "可是先问了，还算惊喜吗？我有点站“聪明”这边。" },
     { sec: 2, who: "hy", say: "你呢？选一个，再写出你的依据：第几段，哪一句。",
       vis: { type: "dist", qid: "v1", text: "他们是傻，还是聪明？依据是哪一句？", quotes: true },
-      stu: { type: "choicetext", qid: "v1", prompt: "他们是傻，还是聪明？选一个，再写出原文依据。", opts: ["傻", "聪明", "又傻又聪明"], frame: "依据：第＿段，“＿＿＿”", max: 80, paras: [36, 48] }, timer: { s: 90, tense: true } },
+      stu: { type: "choicetext", qid: "v1", min: 8, prompt: "他们是傻，还是聪明？选一个，再写出原文依据。", opts: ["傻", "聪明", "又傻又聪明"], frame: "依据：第＿段，“＿＿＿”", max: 80, paras: [36, 48] }, timer: { s: 90, tense: true } },
     { sec: 2, who: "hy", say: "同桌两个人，说给对方听：你选什么，凭的是哪一句。每个人都要开口！",
       vis: { type: "big", text: "同桌互说　1 分钟", small: "我选＿＿，因为第＿段写了“＿＿”" },
       stu: { type: "wait", prompt: "同桌互说：你选什么，凭的是哪一句。每个人都要开口。" }, timer: { s: 60 } },
@@ -114,7 +114,7 @@ window.LIVE_LESSON = {
     /* ───── 四、略写吉姆（第三个考点）＋问人物（课件里点卡片，人物作答） ───── */
     { sec: 3, who: "hy", say: "第三件事。德拉卖头发，作者写了好几段；吉姆卖表，一个字也没写。为什么？", bg: "mq-room.webp",
       vis: { type: "wall", qid: "j1", text: "德拉卖头发写了好几段，吉姆卖表一个字没写。为什么？" },
-      stu: { type: "input", qid: "j1", prompt: "德拉卖头发，作者写了好几段；吉姆卖表，一个字也没写。为什么？写一句。", max: 60 }, timer: { s: 60, tense: true } },
+      stu: { type: "input", qid: "j1", min: 8, prompt: "德拉卖头发，作者写了好几段；吉姆卖表，一个字也没写。为什么？写一句。", max: 60 }, timer: { s: 60, tense: true } },
     { sec: 3, who: "hy", invite: { from: "j1", k: 1, of: 1 }, say: "念一念你写的，说说你的理由。", timer: { s: 35, tense: true } },
     { sec: 3, who: "hy", say: "助教老师，请判断：这位同学说到“结局”了吗？", judge: { opts: [
       { label: "说到了（表扬）", star: "看出了略写吉姆的用意", say: "说到点子上了：这一半藏起来，是为了结局。" },
@@ -124,6 +124,9 @@ window.LIVE_LESSON = {
     { sec: 3, who: "hy", say: "详写德拉，略写吉姆。这一条，写在第四十八段旁边。",
       vis: { type: "note", lines: ["第48段旁：详写德拉，略写吉姆——藏起吉姆卖表，结局才出人意料"] },
       stu: { type: "wait", prompt: "写在第48段旁：详写德拉，略写吉姆——藏起吉姆卖表，结局才出人意料。" }, timer: { s: 40 }, paper: true },
+    { sec: 3, who: "hy", say: "先说说怎么提问。上节课很多人问“你为什么这样写”，这样问，问不出东西。",
+      vis: { type: "big", text: "好问题：指着原文的一处", small: "✗ 你为什么这样写？\n✓ 为什么卖头发写了好几段，卖表一个字也没写？\n✓ 第12段写两件宝贝，是不是早就在为结局铺路？" }, stu: { type: "wait", prompt: "好问题：指着原文里具体的一处。先找到那一句，再问为什么。" } },
+    { sec: 3, who: "hy", say: "“为什么写吉姆这么少”，就是好问题：它指着原文里具体的一处。提问前，先找到那一句。" },
     { sec: 3, who: "hy", say: "上节课，你们给德拉和讲故事的人留了不少问题。今天，请他们亲自回答。",
       vis: { type: "ask", text: "上节课大家的问题 · 点一张", qs: [
         { who: "della", q: "值得吗？你后悔卖掉头发吗？", from: "上节课四位同学问", a: [

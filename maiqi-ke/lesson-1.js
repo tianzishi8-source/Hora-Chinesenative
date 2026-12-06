@@ -42,7 +42,7 @@ window.LIVE_LESSON = {
     { sec: 0, scene: { brief: true, shots: [{ img: "mq-room.webp", line: "一元八角七。全都在这儿了。" }, { img: "mq-room.webp", line: "德拉反复数了三次，还是一元八角七，而第二天就是圣诞节了。" }] }, stu: { type: "wait", prompt: "看投屏。" } },
     { sec: 0, who: "hy", say: "题目叫《麦琪的礼物》。阅读单上，你们都猜了“礼物”会是什么。看看大家猜的！还没交的，现在交。",
       vis: { type: "wall", qid: "q0", text: "你猜，故事里的“礼物”会是什么？" },
-      stu: { type: "input", qid: "q0", prompt: "阅读单第 3 题：你猜，故事里的“礼物”会是什么？（课前交过的会显示在这里，可以改）", max: 40 }, timer: { s: 30, tense: true } },
+      stu: { type: "input", qid: "q0", min: 1, prompt: "阅读单第 3 题：你猜，故事里的“礼物”会是什么？（课前交过的会显示在这里，可以改）", max: 40 }, timer: { s: 30, tense: true } },
     { sec: 0, who: "hy", invite: { from: "q0", k: 1, of: 1 }, say: "说说你为什么这样猜。", timer: { s: 30, tense: true } },
     { sec: 0, who: "hy", say: "这个问题，今天先不回答，留到明天。今天要想的是另一个问题。", vis: { type: "big", text: "作者没有一句说“他们很穷”“她很爱他”，\n我们是怎么读出来的？", core: true } },
 
@@ -101,7 +101,7 @@ window.LIVE_LESSON = {
     /* ───── 五、吉姆写了几笔 ───── */
     { sec: 4, who: "hy", say: "前半篇里，直接写吉姆本人的地方，你能找到几处？在设备上写段号。",
       vis: { type: "wall", qid: "q3", text: "前半篇直接写吉姆本人的地方：第几段？" },
-      stu: { type: "input", qid: "q3", prompt: "前半篇里，直接写吉姆本人的地方（他的名字、他的东西、他的样子），写出段号（写成：3、5）。", max: 40, paras: [0, 29] }, timer: { s: 45, tense: true } },
+      stu: { type: "input", qid: "q3", min: 1, prompt: "前半篇里，直接写吉姆本人的地方（他的名字、他的东西、他的样子），写出段号（写成：3、5）。", max: 40, paras: [0, 29] }, timer: { s: 45, tense: true } },
     { sec: 4, who: "hy", say: "写德拉，用了二十多段；写吉姆，只有几笔：名字、金表、旧皮带、回家时的样子。", vis: { type: "know", k: "德拉写得详，吉姆写得略", lines: ["吉姆：名片上的名字（5、6）、金表（12）、旧皮带（23）、回家时的样子（29、30）"] } },
     { sec: 4, who: "cg", say: "作者是不是忘了写吉姆？" },
     { sec: 4, who: "hy", say: "这个问题，去问讲故事的人。你还想问他什么？每人写一个问题。",
