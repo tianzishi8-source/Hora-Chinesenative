@@ -41,6 +41,7 @@ textarea,input[type=text]{width:100%;font-family:inherit;font-size:22px;padding:
 #turn b{font-size:44px;margin-bottom:16px}#turn p{font-size:24px;line-height:1.6;max-width:600px}#turn small{margin-top:24px;font-size:16px;opacity:.8}
 .wait{font-size:22px;color:var(--ink2);text-align:center;margin-top:30vh}
 a.path{display:inline-block;margin-top:14px;font-size:22px;padding:14px 24px;border-radius:10px;background:var(--jade);color:#fff;text-decoration:none}
+.book{margin-top:14px;font-size:18px;color:#7a5a2e;background:#fff6e2;border:1px dashed #d9b77a;border-radius:10px;padding:8px 12px;display:inline-block}
 </style>
 </head>
 <body>
@@ -50,7 +51,7 @@ a.path{display:inline-block;margin-top:14px;font-size:22px;padding:14px 24px;bor
 <div id="turn"><b>轮到你了！</b><p id="turnP"></p><small>请站起来，等助教老师示意后再说。</small></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../ketang/roster.js"></script>
-<script>document.write('<script src="lesson-' + (/[?&]d=2/.test(location.search) ? 2 : 1) + '.js?v=11"><\/script>');</script>
+<script>document.write('<script src="lesson-' + (/[?&]d=2/.test(location.search) ? 2 : 1) + '.js?v=13"><\/script>');</script>
 <script src="sync.js?v=2"></script>
 <script>
 (function () {
@@ -76,6 +77,7 @@ a.path{display:inline-block;margin-top:14px;font-size:22px;padding:14px 24px;bor
     S.answers(PRESID).then(function (all) { (all || []).forEach(function (a) { if (a.student === me && !mine[a.qid]) mine[a.qid] = { c: a.choice, t: a.txt }; }); cb && cb(); }).catch(function () { cb && cb(); });
   }
   function homework() {
+    if (!L.preread) { $("#me").textContent = me + " · " + (L.liveTitle || L.title); $("#swap").style.display = ""; $("#m").innerHTML = "<div class='wait'>等老师开始上课……</div>"; return; }
     if (sid === PRESID) return;
     $("#me").textContent = me + " · 黄生借书说 · 课前阅读单"; $("#swap").style.display = "";
     sid = PRESID; $("#st").textContent = "课前作业 · 老师开课后自动进入课堂";
@@ -83,7 +85,7 @@ a.path{display:inline-block;margin-top:14px;font-size:22px;padding:14px 24px;bor
   }
   function start() {
     if (PRE) { homework(); return; }
-    $("#me").textContent = me + " · 黄生借书说"; $("#swap").style.display = "";
+    $("#me").textContent = me + " · " + (L.liveTitle || "黄生借书说"); $("#swap").style.display = "";
     $("#m").innerHTML = "<div class='wait'>等老师开始上课……</div>";
     find();
   }
@@ -136,11 +138,21 @@ a.path{display:inline-block;margin-top:14px;font-size:22px;padding:14px 24px;bor
     for (var i = a; i <= b; i++) h += "<p><span class='pn'>" + (i + 1) + "</span>" + L.paras[i] + "</p>";
     return "<div class='paras'>" + h + "</div>";
   }
+  // 12-06 老师：设备上不放课文，学生看纸质课本；这里只提示看哪几段
+  function book(r) { if (!r) return ""; var a = r[0] + 1, b = r[r.length - 1] + 1; return "<div class='book'>📖 看课本：第 " + (a === b ? a : a + "–" + b) + " 段</div>"; }
+  // 不许只交标点、乱打：去掉标点和空格后，至少 min 个字（默认 6；答案本来就短的题，课件里把 min 设小）
+  function tooShort(u, t) {
+    var need = u.min != null ? u.min : 6, c = t.replace(/[\s\p{P}\p{S}＿_]/gu, "");
+    if (c.length < need) return "写得太少了：至少写 " + need + " 个字（标点不算）。";
+    var d = {}; for (var i = 0; i < c.length; i++) d[c[i]] = 1;
+    if (need >= 4 && Object.keys(d).length < 3) return "认真写一句完整的话。";
+    return "";
+  }
   function draw(u) {
     var h = "";
     if (u.type === "wait") h = "<div class='prompt'>" + esc(u.prompt || "看投屏。") + "</div>";
-    else if (u.type === "read") h = "<div class='prompt'>" + esc(u.prompt) + "</div>" + paras(u.paras);
-    else if (u.type === "timer") h = "<div class='prompt'>" + esc(u.prompt) + "</div>" + (u.paras ? paras(u.paras) : "");
+    else if (u.type === "read") h = "<div class='prompt'>" + esc(u.prompt) + "</div>" + book(u.paras);
+    else if (u.type === "timer") h = "<div class='prompt'>" + esc(u.prompt) + "</div>" + book(u.paras);
     else if (u.type === "doubts") {
       var picked = (mine[u.qid] && mine[u.qid].t || "").split(",").filter(Boolean);
       var SS = window.LIVE_SENT(L, u.paras[0], u.paras[1]), lastP = -1;
@@ -169,7 +181,7 @@ a.path{display:inline-block;margin-top:14px;font-size:22px;padding:14px 24px;bor
         h += "<textarea id='tx' rows='2' maxlength='" + (u.max || 60) + "'>" + esc(done && done.t || "") + "</textarea><button class='go' id='go'>提交</button>";
       }
       h += "<div class='ok' id='ok'>" + (done ? "已提交 ✓ 可以改了再提交" : "") + "</div>";
-      if (u.paras) h += "<div style='margin-top:18px'>" + paras(u.paras) + "</div>";
+      h += book(u.paras);
     }
     $("#m").innerHTML = h;
     var choice = mine[u.qid] && mine[u.qid].c || null;
@@ -184,6 +196,7 @@ a.path{display:inline-block;margin-top:14px;font-size:22px;padding:14px 24px;bor
       var t = $("#tx").value.trim();
       if (u.type === "choicetext" && !choice) { $("#ok").textContent = "先选一个原因。"; return; }
       if (!t) { $("#ok").textContent = "先写一句。"; return; }
+      var bad = tooShort(u, t); if (bad) { $("#ok").textContent = bad; return; }
       send(u.qid, choice, t);
     };
   }

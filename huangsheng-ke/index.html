@@ -8,7 +8,7 @@ try { var _hs = sessionStorage.getItem("hora-session"), _ht = sessionStorage.get
 </script>
 <title>黄生借书说 · 课堂版（投屏）</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css">
-<link rel="stylesheet" href="live.css?v=1">
+<link rel="stylesheet" href="live.css?v=6">
 </head>
 <body>
 <div id="bg"></div><div id="bg2" style="opacity:0"></div><div id="veil"></div>
@@ -20,6 +20,7 @@ try { var _hs = sessionStorage.getItem("hora-session"), _ht = sessionStorage.get
 <div class="who gone" id="c-hy"><img alt=""></div>
 <div class="who gone" id="c-qx"><img alt=""></div>
 <div class="who gone" id="c-cg"><img alt=""></div>
+<div id="star"></div>
 
 <div id="invite">请 <b id="inviteName"></b> 同学<span id="inviteInfo"></span><button id="reroll" title="这位同学不在，才换一位">不在？换一位</button></div>
 <div id="tense"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="47"/></svg><b>0</b><span>秒</span></div>
@@ -39,14 +40,13 @@ try { var _hs = sessionStorage.getItem("hora-session"), _ht = sessionStorage.get
   <button id="bPause">暂停</button>
   <button id="bAdd">＋30秒</button>
   <button id="bJump">跳到环节</button>
-  <button id="bS0">长歌队＋1</button>
-  <button id="bS1">清弦队＋1</button>
+  <span id="cnt" title="只有助教老师看得到"></span>
   <button id="bSet">设置</button>
   <button id="bFull">全屏</button>
+  <button id="bExit" title="结束这节课，回到开始页">退出</button>
   <button id="bNext">继续 ▶</button>
 </div>
 <div id="toast"></div>
-<button id="askBig" type="button"></button>
 <div id="join">连接中…</div>
 
 <div class="dlg" id="jumpDlg"><h3>跳到哪个环节？</h3><div class="bt" id="jumpBt"></div></div>
@@ -64,23 +64,24 @@ try { var _hs = sessionStorage.getItem("hora-session"), _ht = sessionStorage.get
 <div id="start">
   <h1>黄生借书说</h1>
   <p>课堂版 · 主讲：徽音老师（AI）　助教：现场老师</p>
-  <p class="sm">点名字可以换队（长歌队／清弦队）。没有设备的同学，点名字下的“没设备？”，标成纸上作答，也会被点名。</p>
-  <p>请学生用自己的设备打开：<b id="stuUrl"></b>，选自己的名字进入。</p>
-  <p class="sm">学生不用另发链接：在弦歌签到的八年级同学，等你点了“课前阅读”“课前准备”或“开始上课”，屏幕上会弹出“老师开始上课了”，5 秒后自动进入课堂。只预览、不想推送时，用“预览审课”。</p>
+  <p class="sm">今天不分队、不计队分：回答有原文依据的同学，名字会亮出来表扬。没有设备的同学，点名字下的“没设备？”，标成纸上作答，也会被点名。</p>
+  <p class="sm">“问袁枚”就在课件里：到那一步，屏幕上出现问题卡，点一张，袁枚用自己的声音回答，不用切页面。“交了几人”只显示在右下角控制条上，学生看不到。</p>
+  <p class="sm">学生不用另发链接：在弦歌签到的八年级同学，等你点了“课前阅读”“课前准备”或“开始上课”，屏幕上会弹出“老师开始上课了”，5 秒后自动进入课堂。只预览、不想推送时，用“预览审课”或“试课”。</p>
+  <p class="sm" style="opacity:.7">备用：学生也可以在弦歌点《黄生借书说》→“课堂 · 学生”。<b id="stuUrl" style="display:none"></b></p>
   <div class="names" id="startNames"></div>
   <p id="startCount"></p>
   <div id="preBox" style="display:none"><div class="prepT">课前阅读　<b id="preCd"></b>　<button id="preLess" class="mini">－5分钟</button><button id="preMore" class="mini">＋5分钟</button></div><p id="preTip"></p><p id="preCnt" class="sm"></p></div>
-  <div id="prepBox" style="display:none"><div class="prepT">课前准备　<b id="prepCd">3:00</b></div><ol><li>拿出课本、笔记本和笔</li><li>用自己的设备打开课堂链接，选自己的名字</li></ol></div>
-  <div class="sbtns"><button id="preBtn" class="pvb" style="display:none">课前阅读（15 分钟）</button><button id="prepBtn" class="pvb">课前准备（3 分钟）</button><button id="startBtn">开始上课</button><button id="resumeBtn" style="display:none"></button><button id="pvBtn" class="pvb">预览审课（不计时）</button><button id="startSet" class="pvb">播放设置</button><button id="startFull" class="pvb">全屏</button></div>
-  <small>上课中：空格键或“继续”＝下一步；鼠标移到右下角显示控制条。“全屏”按钮可以进入／退出全屏，Esc 也能退出。</small>
+  <div id="prepBox" style="display:none"><div class="prepT">课前准备　<b id="prepCd">3:00</b></div><ol><li>拿出课本、笔记本和笔</li><li>打开弦歌、签到，会自动进入课堂</li></ol></div>
+  <div class="sbtns"><button id="preBtn" class="pvb" style="display:none">课前阅读（15 分钟）</button><button id="prepBtn" class="pvb">课前准备（3 分钟）</button><button id="startBtn">开始上课</button><button id="resumeBtn" style="display:none"></button><button id="trialBtn" class="pvb" title="照常上一遍，有声音、有计时，但不会把学生推进课堂">试课（不推送学生）</button><button id="pvBtn" class="pvb">预览审课（不计时）</button><button id="startExit" class="pvb" style="display:none">不上了，结束课堂</button><button id="startSet" class="pvb">播放设置</button><button id="startFull" class="pvb">全屏</button></div>
+  <small>上课中：空格键或“继续”＝下一步；右下角“退出”＝结束这节课、回到开始页；鼠标移到右下角显示控制条。“全屏”按钮可以进入／退出全屏，Esc 也能退出。</small>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../ketang/roster.js"></script>
-<script src="lesson-1.js?v=1"></script>
-<script src="voice/index.js?v=1"></script>
-<script src="sync.js?v=1"></script>
-<script src="live.js?v=1"></script>
+<script src="lesson-1.js?v=4"></script>
+<script src="voice/index.js?v=7"></script>
+<script src="sync.js?v=2"></script>
+<script src="live.js?v=18"></script>
 <script>document.getElementById("stuUrl").textContent = location.href.replace(/[^/]*$/, "") + "xue.html";</script>
 </body>
 </html>

@@ -128,7 +128,7 @@
   function drawTop() {
     var sec = idx >= 0 ? steps[idx].sec : 0;
     $("#prog").innerHTML = L.secs.map(function (x, i) { return '<span class="' + (i < sec ? "done" : i === sec ? "on" : "") + '">' + x.name + "</span>"; }).join("");
-    $("#clock").innerHTML = "已上 <b>" + mmss(now()) + "</b> ／ " + mmss(L.total);
+    $("#clock").innerHTML = (TRIAL ? '<span class="trialtag">试课 · 不推送学生</span>' : "") + "已上 <b>" + mmss(now()) + "</b> ／ " + mmss(L.total);
     var left = secEnd[sec] - now();
     $("#seccd").className = left < 0 ? "over" : "";
     $("#seccd").innerHTML = (left < 0 ? "本环节超时 <b>" + mmss(-left) + "</b>" : "本环节还剩 <b>" + mmss(left) + "</b>");
@@ -155,7 +155,7 @@
     else if (v.type === "cards") h = '<div class="pane cards' + (v.big ? " wide" : "") + '">' + v.cards.map(function (c, k) { return '<div class="card' + (v.on === k ? (v.bad ? " on bad" : " on") : "") + '"><b>' + c[0] + "</b><i>" + c[1] + "</i></div>"; }).join("") + "</div>";
     else if (v.type === "text") h = '<div class="pane text' + (v.hl ? "" : " all") + '">' + L.paras.map(function (p, i) { return '<p class="' + (v.hl && v.hl.indexOf(i) >= 0 ? "on" : "") + (v.now === i ? " now" : "") + '">' + p + "</p>"; }).join("") + "</div>";
     else if (v.type === "quote") h = '<div class="pane quote">' + v.lines.map(function (x) { return "<div>" + esc(x) + "</div>"; }).join("") + "</div>";
-    else if (v.type === "know") h = '<div class="pane"><div class="know"><b>' + esc(v.k) + "</b>" + v.lines.map(function (x) { return "<span>" + esc(x) + "</span>"; }).join("") + "</div></div>";
+    else if (v.type === "know") h = '<div class="pane"><div class="know' + (v.compact ? " compact" : "") + '"><b>' + esc(v.k) + "</b>" + v.lines.map(function (x) { return "<span>" + esc(x) + "</span>"; }).join("") + "</div></div>";
     else if (v.type === "img") h = '<div class="pane imgbox"><img src="' + L.img + v.img + '">' + (v.cap ? '<div class="cap">' + esc(v.cap) + "</div>" : "") + "</div>";
     else if (v.type === "wall") {
       var m = latestBy(v.qid), ks = Object.keys(m);
@@ -167,10 +167,11 @@
       }
       h = '<div class="pane board"><div class="qhead">' + esc(v.text) + (v.copy ? '<small class="cphint">点一条可以复制</small>' : "") + '</div><div class="wall' + (v.copy ? " cp" : "") + '">' + ks.map(function (k) { return "<div>" + esc(m[k].txt || m[k].choice) + "</div>"; }).join("") + '</div><div class="count">' + teamCount(v.qid, ks.length) + "</div></div>";
     } else if (v.type === "dist") {
-      var mm = latestBy(v.qid), st = stepOf(v.qid), opts = (st && st.stu && st.stu.opts) || [], cnt = {}, tot = 0;
+      var mm = latestBy(v.qid), st = stepOf(v.qid), opts = (st && st.stu && st.stu.opts) || [], cnt = {}, tot = 0, c0 = {};
       Object.keys(mm).forEach(function (k) { var c = mm[k].choice; cnt[c] = (cnt[c] || 0) + 1; tot++; });
-      h = '<div class="pane board"><div class="qhead">' + esc(v.text) + '</div><div class="dist">' + opts.map(function (o) {
-        var n = cnt[o] || 0; return '<div class="bar"><span class="lb">' + esc(o) + '</span><span class="tr"><span class="fl" style="width:' + (tot ? n / tot * 100 : 0) + '%"></span></span><span class="n">' + n + "</span></div>";
+      if (v.cmp) { var m0 = latestBy(v.cmp); Object.keys(m0).forEach(function (k) { c0[m0[k].choice] = (c0[m0[k].choice] || 0) + 1; }); }
+      h = '<div class="pane board"><div class="qhead">' + esc(v.text) + '</div><div class="dist' + (v.ans ? " quiz" : "") + '">' + opts.map(function (o) {
+        var n = cnt[o] || 0; return '<div class="bar' + (v.ans ? (o === v.ans ? " ans" : " no") : "") + '"><span class="lb">' + esc(o) + '</span><span class="tr"><span class="fl" style="width:' + (tot ? n / tot * 100 : 0) + '%"></span></span><span class="n">' + n + (v.ans && o === v.ans ? " ✓" : "") + "</span>" + (v.cmp ? '<span class="was">开头 ' + (c0[o] || 0) + "</span>" : "") + "</div>";
       }).join("") + "</div>";
       if (v.quotes) h += '<div class="quotes">' + Object.keys(mm).filter(function (k) { return mm[k].txt; }).slice(0, 6).map(function (k) { return "<div>“" + esc(mm[k].txt) + "”</div>"; }).join("") + "</div>";
       h += '<div class="count">' + teamCount(v.qid, tot) + "</div></div>";
@@ -198,7 +199,12 @@
     else if (v.type === "list") h = '<div class="pane list">' + v.items.slice(0, v.n).map(function (x, i) { return "<div><b>" + (i + 1) + "</b>" + esc(x) + "</div>"; }).join("") + "</div>";
     else if (v.type === "path") h = '<div class="pane path">' + v.items.map(function (x, i) { return (i ? "<i>→</i>" : "") + "<div>" + esc(x) + "</div>"; }).join("") + "</div>";
     else if (v.type === "end") h = '<div class="pane end">下 课</div>';
+    else if (v.type === "note") h = '<div class="pane"><div class="note"><b>✎ ' + esc(v.k || "写到课本上") + "</b>" + v.lines.map(function (x) { return "<span>" + esc(x) + "</span>"; }).join("") + "</div></div>";
+    else if (v.type === "ask") h = '<div class="pane board askb"><div class="qhead">' + esc(v.text) + '</div><div class="askq">' + v.qs.map(function (q, k) {
+      return '<button type="button" data-k="' + k + '" class="' + (askDone[k] ? "done" : "") + '"><span class="fc" style="background-image:url(' + esc(L.cast[q.who].face || L.cast[q.who].img[0]) + ')"></span><span><i>问' + esc(L.cast[q.who].name) + "</i>" + esc(q.q) + (q.from ? "<em>" + esc(q.from) + "</em>" : "") + "</span></button>"; }).join("") + "</div></div>";
+    else if (v.type === "stars") h = '<div class="pane board starsb"><div class="qhead">' + esc(v.text) + '</div><div class="starl">' + (stars.length ? stars.map(function (x) { return "<div><b>" + esc(x.name) + "</b>" + esc(x.why) + "</div>"; }).join("") : "<div>今天，大家都开口了。</div>") + "</div></div>";
     $("#stage").innerHTML = h;
+    if (v.type === "ask") Array.prototype.forEach.call(document.querySelectorAll("#stage .askq button"), function (b) { b.onclick = function () { playAsk(v, +b.dataset.k, b); }; });
     document.body.classList.toggle("textv", v.type === "text");
     var pane = $("#stage .text");
     if (pane) { var fs = 2.4, sg = $("#stage"); pane.style.fontSize = fs + "vw"; while ((pane.scrollHeight > sg.clientHeight || pane.scrollWidth > sg.clientWidth + 2) && fs > 1.1) { fs -= 0.05; pane.style.fontSize = fs + "vw"; } }
@@ -217,6 +223,7 @@
     return Object.keys(c).map(function (id) { return { id: id, n: c[id], s: SENTBY[id], who: who[id] }; }).sort(function (a, b) { return b.n - a.n || (a.s.p - b.s.p); });
   }
   function teamCount(qid, tot) {
+    if (L.hideCount) { var ce = $("#cnt"); if (ce) ce.textContent = "已交 " + tot + "／" + Math.max(Object.keys(joined).length, tot); return ""; }
     if (!L.teams) return "已提交 " + tot + " ／ " + Math.max(Object.keys(joined).length, tot);
     var m = latestBy(qid), c = [0, 0], n = [0, 0];
     Object.keys(joined).forEach(function (k) { var t = team[k] ? 1 : 0; n[t]++; if (m[k]) c[t]++; });
@@ -232,10 +239,34 @@
     $("#mood").innerHTML = '<div class="hd">他的心情</div>' + mood.map(function (m) { return '<div class="' + (/凄|寒/.test(m) ? "cold" : "") + '">' + m + "</div>"; }).join("");
   }
   function cast(who) {
-    ["hy", "qx", "cg"].forEach(function (w) {
+    Object.keys(L.cast).forEach(function (w) {
       var el = $("#c-" + w); if (!el) return;
-      el.className = "who " + (w === who ? "talk" : (w === "hy" ? "idle" : (who === "qx" || who === "cg" ? "gone" : "gone")));
+      el.className = "who " + (w === who ? "talk" : (w === "hy" ? "idle" : "gone"));
     });
+  }
+  /* 问人物：在课件里点问题卡，人物用自己的声音回答（回答事先写好、录好） */
+  var askDone = {}, askBusy = false, stars = [];
+  async function playAsk(v, k, btn) {
+    if (askBusy) return; askBusy = true;
+    var q = v.qs[k], tk = cur.token;
+    Array.prototype.forEach.call(document.querySelectorAll("#stage .askq button"), function (b) { b.classList.toggle("now", b === btn); });
+    $("#stage").classList.add("asking");
+    cast(null); sub("hy", "有同学问" + L.cast[q.who].name + "：" + q.q);
+    for (var i = 0; i < q.a.length; i++) {
+      cast(q.who); sub(q.who, q.a[i]);
+      if (PREVIEW && !SET.pvVoice) await wait(900); else await speak(q.who, q.a[i]);
+      if (tk !== cur.token) break;
+      await wait(350);
+    }
+    askDone[k] = 1; askBusy = false; $("#stage").classList.remove("asking");
+    if (btn) { btn.classList.remove("now"); btn.classList.add("done"); }
+    if (tk === cur.token) { cast(null); sub(null); }
+  }
+  function showStar(name, why) {
+    stars.push({ name: name, why: why });
+    var el = $("#star"); if (!el) return;
+    el.innerHTML = "<small>好答案</small><b>" + esc(name) + "</b><span>" + esc(why) + "</span>";
+    el.classList.remove("on"); void el.offsetWidth; el.classList.add("on"); chime();
   }
   function sub(who, text) {
     if (!who || !text) { $("#sub").className = "empty"; return; }
@@ -246,7 +277,18 @@
   /* ---------- 同步给学生 ---------- */
   var pushQ = null, lastState = {};
   var liveOn = false, endedOn = false;   // 投屏点了课前阅读／课前准备／开始上课才算“正在上课”，弦歌首页据此把学生推进课堂
-  function goLive() { if (!PREVIEW) { liveOn = true; push(); } }
+  var TRIAL = false;   // 试课：照常走完全课，但不推送给学生（弦歌不会弹“老师开始上课了”）
+  function goLive() { if (!PREVIEW && !TRIAL) { liveOn = true; push(); } var x = $("#startExit"); if (x) x.style.display = ""; }
+  // 退出：结束这节课堂（学生那边不再被推进课堂），回到开始页
+  function exitLesson() {
+    var msg = TRIAL || PREVIEW || !liveOn ? "退出，回到开始页？" : "结束这节课并退出？\n学生那边会停止推送；下次打开可以“接着上”。";
+    if (!window.confirm(msg)) return;
+    cur.token++; stopTimer(); try { cur.audio && cur.audio.pause(); } catch (e) {}
+    var was = liveOn; liveOn = false; endedOn = true;
+    var done = function () { location.href = location.pathname; };
+    if (sid && was) { clearTimeout(pushQ); lastState = Object.assign({}, lastState, { live: false, ended: true, at: Date.now() }); S.setState(sid, idx, lastState).then(done, done); setTimeout(done, 2500); }
+    else done();
+  }
   function push(extra) {
     if (!sid) return;
     var st = steps[idx] || {};
@@ -369,7 +411,8 @@
     $("#ctrl").classList.remove("need"); $("#tip").classList.remove("on"); cur.release = null;
     document.body.classList.remove("scene", "sdim"); $("#cap").innerHTML = ""; $("#waitBar").classList.remove("on");
     var st = steps[i]; setAsk(st);
-    try { localStorage.setItem(PKEY, JSON.stringify({ idx: i, t0: t0, at: Date.now(), inv: invited })); } catch (e) {}
+    if (st.ifStars && !stars.length) return next();
+    if (!TRIAL) try { localStorage.setItem(PKEY, JSON.stringify({ idx: i, t0: t0, at: Date.now(), inv: invited })); } catch (e) {}
     // 可跳过的步骤：按实际用时判断
     if (st.opt) {
       if (skipped[st.opt.key]) { return next(); }
@@ -422,6 +465,7 @@
       var o = await jp; if (!alive(tk)) return;
       var before = score[0] - score[1], tm = lastInvited && team[lastInvited] !== undefined ? (team[lastInvited] ? 1 : 0) : -1;
       if (o.pts && tm >= 0) addScore(tm, o.pts);
+      if (o.star && lastInvited) showStar(lastInvited, o.star);
       sub("hy", o.say); await speak("hy", o.say); if (!alive(tk)) return;
       if (L.cheer && tm >= 0 && (o.pts || st.judge.auto)) { await cheer(tm, before, tk); if (!alive(tk)) return; }
     }
@@ -563,6 +607,8 @@
   function release() { if (PREVIEW) { if (idx < steps.length - 1) pv(idx + 1); return; } if (cur.release) { var r = cur.release; cur.release = null; stopTimer(); r(); } else next(); }
   function bindCtrl() {
     $("#bNext").onclick = release;
+    if ($("#bExit")) $("#bExit").onclick = exitLesson;
+    if ($("#startExit")) $("#startExit").onclick = exitLesson;
     $("#bPrev").onclick = prev;
     $("#bAdd").onclick = function () { addTime(30); };
     // 问一问：在新标签页打开（同一个标签页重复使用），#della／#teller 直接选好人物
@@ -635,7 +681,7 @@
     idx = i; var st = steps[i]; cur.token++;
     if (cur.audio) { try { cur.audio.pause(); } catch (e) {} }
     stopTimer(); ["#invite", "#judge", "#tight"].forEach(function (s) { $(s).classList.remove("on"); }); $("#tip").classList.remove("on");
-    setBg(pvLast(i, function (s) { return s.bg; }) || L.bg0 || "xst-path.webp");
+    setBg(pvLast(i, function (s) { return s.bg; }) || L.startBg || "xst-path.webp");
     mood = []; for (var j = 0; j <= i; j++) if (steps[j].mood) mood.push(steps[j].mood); drawMood();
     var v = pvLast(i, function (s) { return s.read ? { type: "text", hl: null } : (s.scene ? { type: "none" } : s.vis); }) || { type: "title" };
     drawVis(v);
@@ -726,16 +772,17 @@
     $("#join").textContent = (sid ? "课堂已连接" : "未连接") + " · 已进入 " + n + "／" + ROSTER.length;
     $("#join").className = sid ? "" : "bad";
     $("#startNames").innerHTML = ROSTER.map(function (r) { return '<span data-n="' + r + '" class="' + (joined[r] ? "in" : "") + (L.teams ? " tm" + team[r] : "") + '">' + r + (L.teams ? "<i>" + TEAMN[team[r] ? 1 : 0] + "</i>" : "") + '<u class="' + (paper[r] ? "on" : "") + '" title="没有设备，在纸上作答，也会被点名">' + (joined[r] ? "" : paper[r] ? "纸上作答" : "没设备？") + "</u></span>"; }).join("");
-    if (L.teams) Array.prototype.forEach.call(document.querySelectorAll("#startNames span"), function (sp) {
-      sp.onclick = function (e) { var n = sp.dataset.n; if (e.target.tagName === "U") { if (paper[n]) delete paper[n]; else paper[n] = 1; drawJoin(); return; } team[n] = team[n] ? 0 : 1; saveTeams(); drawJoin(); drawScore(); push(); };
+    Array.prototype.forEach.call(document.querySelectorAll("#startNames span"), function (sp) {
+      sp.onclick = function (e) { var n = sp.dataset.n; if (e.target.tagName === "U") { if (paper[n]) delete paper[n]; else paper[n] = 1; drawJoin(); return; } if (!L.teams) return; team[n] = team[n] ? 0 : 1; saveTeams(); drawJoin(); drawScore(); push(); };
     });
     $("#startCount").textContent = "学生已进入 " + n + "／" + ROSTER.length;
   }
 
   /* ---------- 开始 ---------- */
   function preload() {
-    ["hy", "qx", "cg"].forEach(function (w) {
-      var el = $("#c-" + w + " img"), list = L.cast[w].img.slice();
+    Object.keys(L.cast).forEach(function (w) {
+      var el = $("#c-" + w + " img"); if (!el) return;
+      var list = L.cast[w].img.slice();
       function tryNext() { if (!list.length) return; var u = list.shift(); el.src = u; el.dataset.base = (L.cast[w].talk && list.length < L.cast[w].img.length) ? u : ""; }
       el.onerror = tryNext; el.onload = function () { el.onerror = null; el.onload = null; }; tryNext();
       if (L.cast[w].talk) { var pre = new Image(); pre.src = L.cast[w].talk; }
@@ -743,7 +790,7 @@
   }
   function init() {
     initTeams(); drawScore();
-    preload(); bindCtrl(); bindSet(); $("#pvBtn").onclick = startPreview; drawVis({ type: "title" }); setBg(L.bg0 || L.bg0 || "xst-path.webp"); cast(null); sub(null); drawTop();
+    preload(); bindCtrl(); bindSet(); $("#pvBtn").onclick = startPreview; drawVis({ type: "title" }); setBg(L.startBg || L.startBg || "xst-path.webp"); cast(null); sub(null); drawTop();
     if (S && S.ok()) {
       S.create(L.id, L.klass).then(function (id) {
         sid = id; drawJoin();
@@ -773,6 +820,11 @@
       var end = Date.now() + 180000;
       var iv = setInterval(function () { var l = Math.max(0, (end - Date.now()) / 1000); $("#prepCd").textContent = mmss(l); if (l <= 0) { clearInterval(iv); $("#prepCd").textContent = "准备好了，可以开始上课"; } }, 500);
       for (var k = 0; k < L.sys.prep.length; k++) { await speak("hy", L.sys.prep[k]); await wait(600); }
+    };
+    if ($("#trialBtn")) $("#trialBtn").onclick = function () {
+      TRIAL = true; document.body.classList.add("trial");
+      $("#start").style.display = "none"; audioOut();
+      t0 = Date.now(); run(0);
     };
     $("#startBtn").onclick = function () { goLive();
       $("#start").style.display = "none";
