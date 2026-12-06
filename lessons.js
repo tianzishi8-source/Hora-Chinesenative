@@ -56,6 +56,26 @@ window.HORA_LESSONS = [
     open: 1, total: 1, unit: "课时",
     /* 11-23 老师定：12/7 一节，课本十三则课上读九则（都要背），其余四则课后读懂 */
     pic: "kongmeng/img/scene-yard.webp", picAlt: "示意画：院中设席读书" },
+  { id: "g8-huangsheng-ke", folder: "huangsheng-ke", grade: 8, title: "黄生借书说", author: "袁枚",
+    blurb: "你就是来随园借书的黄生。袁枚把书交给你，开口就说：“书非借不能读也。”这话怪在哪里？他是怎么一步一步说通的？",
+    open: 1, total: 1, unit: "课时",
+    /* 12-06：一节课堂投屏（例课）。课后作业在“期末复习”第 1 天 */
+    chooseLead: "上课时选“课堂”；课后去“期末复习”第 1 天。",
+    choose: [
+      { label: "课堂 · 学生", folder: "huangsheng-ke/xue.html", desc: "上课时用：选自己的名字，跟着投屏作答。" },
+      { teacher: true, label: "课堂 · 投屏（老师用）", folder: "huangsheng-ke/index.html", desc: "老师在投屏电脑上打开：课前准备、上课、预览审课。" },
+      { label: "课后：期末复习", folder: "fuxi8", desc: "第 1 天：《黄生借书说》理解题，还有选做的可辩问题和仿写。" }
+    ],
+    pic: "huangsheng-ke/img/hs-garden.webp", picAlt: "示意画：院中竹席上摊着书" },
+  { id: "g8-yuanye", folder: "yuanye", grade: 8, title: "原野放歌", author: "古诗四首",
+    blurb: "第五单元的四首诗：《敕勒歌》《使至塞上》《凉州词》《从军行》。天地这么大，人在里面是什么感觉？守在玉门关外的人，心里是豪迈还是悲愤？每天一首，读懂、背下、默写。",
+    open: 4, total: 4,
+    /* 12-06 老师定：第 2、3 节做成自学；第 1、2 天＝敕勒歌、使至塞上，第 3、4 天＝凉州词、从军行 */
+    pic: "yuanye/img/sz-desert.webp", picAlt: "示意画：大漠上一缕直烟，长河上一轮落日" },
+  { id: "g8-fuxi", folder: "fuxi8", grade: 8, title: "期末复习", author: "12 月 14 日",
+    blurb: "四天：①《黄生借书说》理解题 ②五首古诗默写 ③文言字词（小石潭记、孔孟九则）④考试范围。错题进错题本，随时回来刷。",
+    open: 4, total: 4,
+    pic: "fuxi8/img/fx-desk.webp", picAlt: "示意画：书房窗前的书桌" },
   { id: "g8-zhizhu", folder: "zhizhu", grade: 8, title: "蜘蛛", author: "哥尔斯密",
     blurb: "墙角的蜘蛛小八不服气：两百多年前那个英国人写的，哪句是看见的，哪句是猜的？你来当核查员。最后回头看上个单元的蚂蚁。",
     open: 3, total: 3,

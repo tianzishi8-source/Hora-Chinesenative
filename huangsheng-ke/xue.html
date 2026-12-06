@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<script src="../sess-keep.js?v=11051500"></script>
+<title>黄生借书说 · 课堂（学生）</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css">
+<style>
+:root{--ink:#2b3a35;--ink2:#5d6e67;--jade:#3f7a6a;--jade2:#2f5f52;--paper:#f6f1e4;--red:#b23a2a;--kai:"LXGW WenKai","STKaiti","KaiTi","Kaiti SC","Noto Serif SC",serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--kai);background:var(--paper) url(../xiaoshitan/img/paper.webp);color:var(--ink);min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:var(--jade2);color:#f2ead8;font-size:16px}
+header button{background:none;border:1px solid rgba(255,255,255,.4);color:#f2ead8;border-radius:6px;padding:3px 10px;font-family:inherit}
+#st{font-size:13px;opacity:.85}
+main{max-width:760px;margin:0 auto;padding:22px 18px 60px}
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:16px}
+.names button,.opt{font-family:inherit;font-size:22px;padding:14px;border-radius:10px;border:2px solid var(--jade);background:#fffdf6;color:var(--ink)}
+h2{font-size:24px;line-height:1.5;margin-bottom:14px}
+.prompt{font-size:26px;line-height:1.55;font-weight:700;margin-bottom:16px}
+.frame{font-size:17px;color:var(--ink2);margin-bottom:8px}
+textarea,input[type=text]{width:100%;font-family:inherit;font-size:22px;padding:12px;border-radius:10px;border:2px solid #c9c2ad;background:#fffdf6}
+.go{margin-top:12px;font-family:inherit;font-size:22px;padding:12px 26px;border-radius:10px;border:none;background:var(--jade);color:#fff}
+.opts{display:flex;flex-direction:column;gap:12px;margin-bottom:14px}
+.opt.on{background:var(--jade);color:#fff}
+.ok{color:var(--jade);font-size:18px;margin-top:10px}
+.paras p{font-size:21px;line-height:1.9;margin-bottom:8px}
+.pn{display:inline-block;min-width:28px;font-size:13px;color:#fff;background:#3f7a6a;border-radius:4px;text-align:center;margin-right:8px;vertical-align:middle}
+.sents p{font-size:20px;line-height:2;margin-bottom:10px}
+.st{cursor:pointer;border-radius:4px;padding:1px 0}
+.st.on{background:#f2c76e;box-shadow:0 0 0 2px #f2c76e}
+.sheet{margin-top:26px;padding:18px;border-radius:14px;background:#fff7e3;border:2px solid #ead9b0}
+.sheet h3{font-size:22px;margin-bottom:12px}
+.sheetq{font-size:19px;line-height:2.1;margin-bottom:12px}
+.sheetq input[type=text]{display:inline-block;width:auto;min-width:6em;max-width:12em;font-size:19px;padding:4px 8px;margin:0 4px}
+.sheetq textarea{margin-top:6px}
+.cd{position:fixed;right:14px;bottom:14px;background:var(--jade2);color:#fff;border-radius:50%;width:84px;height:84px;display:none;align-items:center;justify-content:center;font-size:34px;font-variant-numeric:tabular-nums;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.cd.on{display:flex}.cd.hot{background:var(--red);animation:t .5s infinite}@keyframes t{50%{transform:scale(1.08)}}
+#turn{position:fixed;inset:0;background:rgba(47,95,82,.96);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:9}
+#turn.on{display:flex}
+#turn b{font-size:44px;margin-bottom:16px}#turn p{font-size:24px;line-height:1.6;max-width:600px}#turn small{margin-top:24px;font-size:16px;opacity:.8}
+.wait{font-size:22px;color:var(--ink2);text-align:center;margin-top:30vh}
+a.path{display:inline-block;margin-top:14px;font-size:22px;padding:14px 24px;border-radius:10px;background:var(--jade);color:#fff;text-decoration:none}
+</style>
+</head>
+<body>
+<header><span id="me">黄生借书说 · 课堂</span><span id="st">连接中…</span><button id="swap" style="display:none">换人</button></header>
+<main id="m"></main>
+<div class="cd" id="cd"></div>
+<div id="turn"><b>轮到你了！</b><p id="turnP"></p><small>请站起来，等助教老师示意后再说。</small></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../ketang/roster.js"></script>
+<script>document.write('<script src="lesson-' + (/[?&]d=2/.test(location.search) ? 2 : 1) + '.js?v=11"><\/script>');</script>
+<script src="sync.js?v=2"></script>
+<script>
+(function () {
+  var L = window.LIVE_LESSON, S = window.LIVE_SYNC, ROSTER = (window.PROJ_ROSTER || {})[L.klass] || [];
+  var KEY = "hora-live-name-" + L.klass, me = null, sid = null, state = null, mine = {}, lastI = null, cdIv = null;
+  // 从弦歌首页进来：按签到账号记住“我是谁”，第一次选过名字以后不用再选
+  var HS = null; try { HS = JSON.parse(sessionStorage.getItem("hora-session") || "null"); } catch (e) {}
+  var MKEY = HS && HS.name ? "hora-live-map-" + HS.cls + "|" + HS.name : null, NMAP = (window.HORA_NAME_MAP || {})[HS && HS.cls] || {};
+  try { me = (HS && NMAP[HS.name]) || (MKEY && localStorage.getItem(MKEY)) || localStorage.getItem(KEY); } catch (e) {}
+  var $ = function (s) { return document.querySelector(s); };
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  function pickName() {
+    $("#swap").style.display = "none";
+    $("#m").innerHTML = "<h2>选你自己的名字：</h2><div class='names'>" + ROSTER.map(function (n) { return "<button>" + n + "</button>"; }).join("") + "</div>";
+    Array.prototype.forEach.call(document.querySelectorAll(".names button"), function (b) {
+      b.onclick = function () { me = b.textContent; try { localStorage.setItem(KEY, me); if (MKEY) localStorage.setItem(MKEY, me); } catch (e) {} start(); };
+    });
+  }
+  // 课前作业：从弦歌打开“课前阅读单”（?pre=1），不用等老师开投屏；答案存进这门课固定的“课前作业”，上课时投屏会读到
+  var PRE = /[?&]pre=1/.test(location.search), PRESID = "pre-" + L.id;
+  function loadPre(cb) {
+    S.answers(PRESID).then(function (all) { (all || []).forEach(function (a) { if (a.student === me && !mine[a.qid]) mine[a.qid] = { c: a.choice, t: a.txt }; }); cb && cb(); }).catch(function () { cb && cb(); });
+  }
+  function homework() {
+    if (sid === PRESID) return;
+    $("#me").textContent = me + " · 黄生借书说 · 课前阅读单"; $("#swap").style.display = "";
+    sid = PRESID; $("#st").textContent = "课前作业 · 老师开课后自动进入课堂";
+    loadPre(function () { sheetOn = false; preSheet(); });
+  }
+  function start() {
+    if (PRE) { homework(); return; }
+    $("#me").textContent = me + " · 黄生借书说"; $("#swap").style.display = "";
+    $("#m").innerHTML = "<div class='wait'>等老师开始上课……</div>";
+    find();
+  }
+  $("#swap").onclick = function () { pickName(); };
+
+  function find() {
+    S.latestLive(L.id).then(function (row) {
+      // 老师还没开课：这里就是课前阅读单（作业）；老师一开课，自动变成课堂
+      if (!row) { homework(); setTimeout(find, 6000); return; }
+      if (sid === PRESID) { location.reload(); return; }
+      if (row.id !== sid) {
+        sid = row.id; mine = {}; $("#st").textContent = "已连接";
+        S.submit(sid, "_join", me, null, null).catch(function () {});
+        loadPre(); S.answers(sid).then(function (all) { (all || []).forEach(function (a) { if (a.student === me && a.qid !== "_join") mine[a.qid] = { c: a.choice, t: a.txt }; }); if (sheetOn) { sheetOn = false; preSheet(); } else if (state) draw(state.stu || { type: "wait" }); }).catch(function () {});
+        S.onSession(sid, function (r) { apply(r.state); });
+        setInterval(function () { S.get(sid).then(function (r) { if (r) apply(r.state); }); S.latestLive(L.id).then(function (r2) { if (r2 && r2.id !== sid) location.reload(); }); }, 4000);
+      }
+      apply(row.state);
+    }).catch(function () { $("#st").textContent = "连接不上，稍后再试"; setTimeout(find, 5000); });
+  }
+
+  // 还没开始上课：直接显示课前阅读单
+  function preSheet() { if (L.preread && L.preread.sheet && !sheetOn) { sheetOn = true; drawSheet({ type: "sheet", prompt: L.preread.tip, paras: L.preread.paras }); } }
+  var sheetOn = false;
+  function apply(s) {
+    if (!s || s.i === undefined) { preSheet(); return; }
+    var sameStep = state && state.i === s.i && JSON.stringify(state.stu) === JSON.stringify(s.stu);
+    var oldAt = state && state.at;
+    state = s;
+    if (s.teams && s.teams[me] !== undefined) $("#me").textContent = me + " · " + ((window.LIVE_LESSON && LIVE_LESSON.teamNames) || ["甲队", "乙队"])[s.teams[me] ? 1 : 0] + (s.score ? "（" + s.score[0] + ":" + s.score[1] + "）" : "");
+    // 点名
+    if (s.turn === me) { $("#turnP").textContent = s.turnPrompt || ""; $("#turn").classList.add("on"); } else $("#turn").classList.remove("on");
+    // 倒计时
+    if (s.left != null && s.at !== oldAt) countdown(s.left, s.timerTense);
+    if (s.left == null && !sameStep) countdown(0);
+    if (!sameStep) { var u0 = s.stu || { type: "wait" }; if (u0.type === "wait" && s.i < 0 && L.preread && L.preread.sheet) { preSheet(); return; } sheetOn = u0.type === "sheet"; draw(u0); }
+  }
+  function countdown(left, tense) {
+    clearInterval(cdIv); var el = $("#cd");
+    if (!left) { el.classList.remove("on", "hot"); return; }
+    var end = Date.now() + left * 1000; el.classList.add("on"); el.textContent = Math.ceil(left);
+    cdIv = setInterval(function () {
+      var l = Math.ceil((end - Date.now()) / 1000);
+      if (l <= 0) { clearInterval(cdIv); el.classList.remove("on", "hot"); return; }
+      el.textContent = l; el.classList.toggle("hot", !!tense && l <= 10);
+    }, 200);
+  }
+  function paras(r) {
+    var a = r ? r[0] : 0, b = r ? r[r.length - 1] : L.paras.length - 1, h = "";
+    for (var i = a; i <= b; i++) h += "<p><span class='pn'>" + (i + 1) + "</span>" + L.paras[i] + "</p>";
+    return "<div class='paras'>" + h + "</div>";
+  }
+  function draw(u) {
+    var h = "";
+    if (u.type === "wait") h = "<div class='prompt'>" + esc(u.prompt || "看投屏。") + "</div>";
+    else if (u.type === "read") h = "<div class='prompt'>" + esc(u.prompt) + "</div>" + paras(u.paras);
+    else if (u.type === "timer") h = "<div class='prompt'>" + esc(u.prompt) + "</div>" + (u.paras ? paras(u.paras) : "");
+    else if (u.type === "doubts") {
+      var picked = (mine[u.qid] && mine[u.qid].t || "").split(",").filter(Boolean);
+      var SS = window.LIVE_SENT(L, u.paras[0], u.paras[1]), lastP = -1;
+      h = "<div class='prompt'>" + esc(u.prompt) + "</div><div class='ok' id='ok'>" + (mine[u.qid] ? "已提交 ✓ 可以改了再提交" : "已选 0／" + u.max) + "</div><div class='sents'>";
+      SS.forEach(function (x) { if (x.p !== lastP) { h += (lastP >= 0 ? "</p>" : "") + "<p><span class='pn'>" + (x.p + 1) + "</span>"; lastP = x.p; } h += "<span class='st" + (picked.indexOf(x.id) >= 0 ? " on" : "") + "' data-id='" + x.id + "'>" + esc(x.text) + "</span>"; });
+      h += "</p></div><button class='go' id='goD'>提交</button>";
+      $("#m").innerHTML = h;
+      Array.prototype.forEach.call(document.querySelectorAll(".st"), function (sp) {
+        sp.onclick = function () {
+          var id = sp.dataset.id, k = picked.indexOf(id);
+          if (k >= 0) picked.splice(k, 1); else { if (picked.length >= u.max) { $("#ok").textContent = "最多选 " + u.max + " 句，先点掉一句。"; return; } picked.push(id); }
+          sp.classList.toggle("on", k < 0); $("#ok").textContent = "已选 " + picked.length + "／" + u.max;
+        };
+      });
+      $("#goD").onclick = function () { if (!picked.length) { $("#ok").textContent = "没有疑问也可以，直接等待就行。"; return; } send(u.qid, null, picked.join(",")); };
+      return;
+    }
+    else if (u.type === "sheet") { drawSheet(u); return; }
+    else if (u.type === "path") h = "<div class='prompt'>" + esc(u.prompt) + "</div><a class='path' href='" + u.href + "'>去自学版 →</a>";
+    else if (u.type === "input" || u.type === "choice" || u.type === "choicetext") {
+      var done = mine[u.qid];
+      h = "<div class='prompt'>" + esc(u.prompt) + "</div>";
+      if (u.opts) h += "<div class='opts'>" + u.opts.map(function (o) { return "<button class='opt" + (done && done.c === o ? " on" : "") + "'>" + esc(o) + "</button>"; }).join("") + "</div>";
+      if (u.type !== "choice") {
+        if (u.frame) h += "<div class='frame'>" + esc(u.frame) + "</div>";
+        h += "<textarea id='tx' rows='2' maxlength='" + (u.max || 60) + "'>" + esc(done && done.t || "") + "</textarea><button class='go' id='go'>提交</button>";
+      }
+      h += "<div class='ok' id='ok'>" + (done ? "已提交 ✓ 可以改了再提交" : "") + "</div>";
+      if (u.paras) h += "<div style='margin-top:18px'>" + paras(u.paras) + "</div>";
+    }
+    $("#m").innerHTML = h;
+    var choice = mine[u.qid] && mine[u.qid].c || null;
+    Array.prototype.forEach.call(document.querySelectorAll(".opt"), function (b) {
+      b.onclick = function () {
+        choice = b.textContent;
+        Array.prototype.forEach.call(document.querySelectorAll(".opt"), function (x) { x.classList.toggle("on", x === b); });
+        if (u.type === "choice") send(u.qid, choice, null);
+      };
+    });
+    if ($("#go")) $("#go").onclick = function () {
+      var t = $("#tx").value.trim();
+      if (u.type === "choicetext" && !choice) { $("#ok").textContent = "先选一个原因。"; return; }
+      if (!t) { $("#ok").textContent = "先写一句。"; return; }
+      send(u.qid, choice, t);
+    };
+  }
+  // 课前阅读单：边读边点疑问句，读完填三题
+  function drawSheet(u) {
+    var picked = (mine.dq && mine.dq.t || "").split(",").filter(Boolean);
+    var SS = window.LIVE_SENT(L, u.paras[0], u.paras[1]), lastP = -1;
+    var r1 = (mine.rd1 && mine.rd1.t || "").split("｜"), r2 = mine.rd2 && mine.rd2.t || "", r3 = mine.q0 && mine.q0.t || "";
+    function inp(id, v, ph) { return "<input type='text' id='" + id + "' maxlength='20' placeholder='" + ph + "' value='" + esc(v || "") + "'>"; }
+    var h = "<div class='prompt'>" + esc(u.prompt) + "</div>" +
+      "<div class='sheetq'><b>一边读，一边点出你有疑问的句子</b>（读不懂的，或想问“作者为什么这样写”的），最多 3 句。再点一下可以取消。</div>" +
+      "<div class='ok' id='okD'>" + (mine.dq ? "疑问已提交 ✓（可以改了再提交）" : "已选 " + picked.length + "／3") + "</div><div class='sents'>";
+    SS.forEach(function (x) { if (x.p !== lastP) { h += (lastP >= 0 ? "</p>" : "") + "<p><span class='pn'>" + (x.p + 1) + "</span>"; lastP = x.p; } h += "<span class='st" + (picked.indexOf(x.id) >= 0 ? " on" : "") + "' data-id='" + x.id + "'>" + esc(x.text) + "</span>"; });
+    h += "</p></div><button class='go' id='goD'>提交疑问</button>" +
+      "<div class='sheet'><h3>读完，填阅读单</h3>" +
+      "<div class='sheetq'><b>1.</b> 德拉有" + inp("a1", r1[0], "什么宝贝") + "，吉姆有" + inp("a2", r1[1], "什么宝贝") + "；德拉卖了" + inp("a3", r1[2], "") + "，买了" + inp("a4", r1[3], "") + "。</div>" +
+      "<div class='sheetq'><b>2.</b> 看课本注释：麦琪是谁？" + inp("a5", r2, "写一句") + "</div>" +
+      "<div class='sheetq'><b>3.</b> 题目叫《黄生借书说》，你猜故事里的“礼物”会是什么？<textarea id='a6' rows='2' maxlength='40'>" + esc(r3) + "</textarea></div>" +
+      "<button class='go' id='goS'>提交阅读单</button><div class='ok' id='ok'>" + (mine.rd1 ? "阅读单已提交 ✓（可以改了再提交）" : "") + "</div>" + (PRE ? "<p class='sheetq' style='color:#7a6a55;font-size:16px'>交了就行，上课时老师的屏幕会直接用你的答案。</p>" : "") + "</div>";
+    $("#m").innerHTML = h;
+    Array.prototype.forEach.call(document.querySelectorAll(".st"), function (sp) {
+      sp.onclick = function () {
+        var id = sp.dataset.id, k = picked.indexOf(id);
+        if (k >= 0) picked.splice(k, 1); else { if (picked.length >= 3) { $("#okD").textContent = "最多 3 句，先点掉一句。"; return; } picked.push(id); }
+        sp.classList.toggle("on", k < 0); $("#okD").textContent = "已选 " + picked.length + "／3，记得点“提交疑问”";
+      };
+    });
+    $("#goD").onclick = function () {
+      if (!picked.length) { $("#okD").textContent = "还没点句子。没有疑问也可以。"; return; }
+      if (!sid) { $("#okD").textContent = "还没连上课堂。"; return; }
+      $("#okD").textContent = "提交中…";
+      S.submit(sid, "dq", me, null, picked.join(",")).then(function () { mine.dq = { t: picked.join(",") }; $("#okD").textContent = "疑问已提交 ✓（可以改了再提交）"; }).catch(function () { $("#okD").textContent = "没交上，再点一次。"; });
+    };
+    $("#goS").onclick = function () {
+      var v = ["a1", "a2", "a3", "a4", "a5", "a6"].map(function (id) { return $("#" + id).value.trim(); });
+      if (!v[0] || !v[2] || !v[5]) { $("#ok").textContent = "第 1 题和第 3 题先填上。"; return; }
+      if (!sid) { $("#ok").textContent = "还没连上课堂。"; return; }
+      $("#ok").textContent = "提交中…";
+      Promise.all([S.submit(sid, "rd1", me, null, v.slice(0, 4).join("｜")), S.submit(sid, "rd2", me, null, v[4]), S.submit(sid, "q0", me, null, v[5])]).then(function () {
+        mine.rd1 = { t: v.slice(0, 4).join("｜") }; mine.rd2 = { t: v[4] }; mine.q0 = { t: v[5] };
+        $("#ok").textContent = "阅读单已提交 ✓（可以改了再提交）";
+      }).catch(function () { $("#ok").textContent = "没交上，再点一次。"; });
+    };
+  }
+  function send(qid, c, t) {
+    if (!sid) { $("#ok").textContent = "还没连上课堂。"; return; }
+    $("#ok").textContent = "提交中…";
+    S.submit(sid, qid, me, c, t).then(function () { mine[qid] = { c: c, t: t }; $("#ok").textContent = "已提交 ✓ 可以改了再提交"; })
+      .catch(function () { $("#ok").textContent = "没交上，再点一次。"; });
+  }
+  if (me && ROSTER.indexOf(me) >= 0) start(); else pickName();
+})();
+</script>
+</body>
+</html>
