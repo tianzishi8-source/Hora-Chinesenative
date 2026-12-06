@@ -128,7 +128,7 @@
   function drawTop() {
     var sec = idx >= 0 ? steps[idx].sec : 0;
     $("#prog").innerHTML = L.secs.map(function (x, i) { return '<span class="' + (i < sec ? "done" : i === sec ? "on" : "") + '">' + x.name + "</span>"; }).join("");
-    $("#clock").innerHTML = "已上 <b>" + mmss(now()) + "</b> ／ " + mmss(L.total);
+    $("#clock").innerHTML = (TRIAL ? '<span class="trialtag">试课 · 不推送学生</span>' : "") + "已上 <b>" + mmss(now()) + "</b> ／ " + mmss(L.total);
     var left = secEnd[sec] - now();
     $("#seccd").className = left < 0 ? "over" : "";
     $("#seccd").innerHTML = (left < 0 ? "本环节超时 <b>" + mmss(-left) + "</b>" : "本环节还剩 <b>" + mmss(left) + "</b>");
@@ -265,7 +265,18 @@
   /* ---------- 同步给学生 ---------- */
   var pushQ = null, lastState = {};
   var liveOn = false, endedOn = false;   // 投屏点了课前阅读／课前准备／开始上课才算“正在上课”，弦歌首页据此把学生推进课堂
-  function goLive() { if (!PREVIEW) { liveOn = true; push(); } }
+  var TRIAL = false;   // 试课：照常走完全课，但不推送给学生（弦歌不会弹“老师开始上课了”）
+  function goLive() { if (!PREVIEW && !TRIAL) { liveOn = true; push(); } var x = $("#startExit"); if (x) x.style.display = ""; }
+  // 退出：结束这节课堂（学生那边不再被推进课堂），回到开始页
+  function exitLesson() {
+    var msg = TRIAL || PREVIEW || !liveOn ? "退出，回到开始页？" : "结束这节课并退出？\n学生那边会停止推送；下次打开可以“接着上”。";
+    if (!window.confirm(msg)) return;
+    cur.token++; stopTimer(); try { cur.audio && cur.audio.pause(); } catch (e) {}
+    var was = liveOn; liveOn = false; endedOn = true;
+    var done = function () { location.href = location.pathname; };
+    if (sid && was) { clearTimeout(pushQ); lastState = Object.assign({}, lastState, { live: false, ended: true, at: Date.now() }); S.setState(sid, idx, lastState).then(done, done); setTimeout(done, 2500); }
+    else done();
+  }
   function push(extra) {
     if (!sid) return;
     var st = steps[idx] || {};
@@ -389,7 +400,7 @@
     document.body.classList.remove("scene", "sdim"); $("#cap").innerHTML = ""; $("#waitBar").classList.remove("on");
     var st = steps[i]; setAsk(st);
     if (st.ifStars && !stars.length) return next();
-    try { localStorage.setItem(PKEY, JSON.stringify({ idx: i, t0: t0, at: Date.now(), inv: invited })); } catch (e) {}
+    if (!TRIAL) try { localStorage.setItem(PKEY, JSON.stringify({ idx: i, t0: t0, at: Date.now(), inv: invited })); } catch (e) {}
     // 可跳过的步骤：按实际用时判断
     if (st.opt) {
       if (skipped[st.opt.key]) { return next(); }
@@ -584,6 +595,8 @@
   function release() { if (PREVIEW) { if (idx < steps.length - 1) pv(idx + 1); return; } if (cur.release) { var r = cur.release; cur.release = null; stopTimer(); r(); } else next(); }
   function bindCtrl() {
     $("#bNext").onclick = release;
+    if ($("#bExit")) $("#bExit").onclick = exitLesson;
+    if ($("#startExit")) $("#startExit").onclick = exitLesson;
     $("#bPrev").onclick = prev;
     $("#bAdd").onclick = function () { addTime(30); };
     // 问一问：在新标签页打开（同一个标签页重复使用），#della／#teller 直接选好人物
@@ -795,6 +808,11 @@
       var end = Date.now() + 180000;
       var iv = setInterval(function () { var l = Math.max(0, (end - Date.now()) / 1000); $("#prepCd").textContent = mmss(l); if (l <= 0) { clearInterval(iv); $("#prepCd").textContent = "准备好了，可以开始上课"; } }, 500);
       for (var k = 0; k < L.sys.prep.length; k++) { await speak("hy", L.sys.prep[k]); await wait(600); }
+    };
+    if ($("#trialBtn")) $("#trialBtn").onclick = function () {
+      TRIAL = true; document.body.classList.add("trial");
+      $("#start").style.display = "none"; audioOut();
+      t0 = Date.now(); run(0);
     };
     $("#startBtn").onclick = function () { goLive();
       $("#start").style.display = "none";

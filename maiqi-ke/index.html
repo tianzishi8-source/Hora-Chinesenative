@@ -8,7 +8,7 @@ try { var _hs = sessionStorage.getItem("hora-session"), _ht = sessionStorage.get
 </script>
 <title>麦琪的礼物 · 第1天 · 课堂版（投屏）</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css">
-<link rel="stylesheet" href="live.css?v=4">
+<link rel="stylesheet" href="live.css?v=6">
 </head>
 <body>
 <div id="bg"></div><div id="bg2" style="opacity:0"></div><div id="veil"></div>
@@ -44,6 +44,7 @@ try { var _hs = sessionStorage.getItem("hora-session"), _ht = sessionStorage.get
   <button id="bAsk" title="在新标签页打开“问一问”（用老师的 Claude 账号）">问一问</button>
   <button id="bSet">设置</button>
   <button id="bFull">全屏</button>
+  <button id="bExit" title="结束这节课，回到开始页">退出</button>
   <button id="bNext">继续 ▶</button>
 </div>
 <div id="toast"></div>
@@ -73,8 +74,8 @@ try { var _hs = sessionStorage.getItem("hora-session"), _ht = sessionStorage.get
   <p id="startCount"></p>
   <div id="preBox" style="display:none"><div class="prepT">课前阅读　<b id="preCd"></b>　<button id="preLess" class="mini">－5分钟</button><button id="preMore" class="mini">＋5分钟</button></div><p id="preTip"></p><p id="preCnt" class="sm"></p></div>
   <div id="prepBox" style="display:none"><div class="prepT">课前准备　<b id="prepCd">3:00</b></div><ol><li>拿出课本、笔记本和笔</li><li>用自己的设备打开课堂链接，选自己的名字</li></ol></div>
-  <div class="sbtns"><button id="preBtn" class="pvb" style="display:none">课前阅读（15 分钟）</button><button id="prepBtn" class="pvb">课前准备（3 分钟）</button><button id="startBtn">开始上课</button><button id="resumeBtn" style="display:none"></button><button id="pvBtn" class="pvb">预览审课（不计时）</button><button id="startSet" class="pvb">播放设置</button><button id="startFull" class="pvb">全屏</button></div>
-  <small>上课中：空格键或“继续”＝下一步；鼠标移到右下角显示控制条。“全屏”按钮可以进入／退出全屏，Esc 也能退出。</small>
+  <div class="sbtns"><button id="preBtn" class="pvb" style="display:none">课前阅读（15 分钟）</button><button id="prepBtn" class="pvb">课前准备（3 分钟）</button><button id="startBtn">开始上课</button><button id="resumeBtn" style="display:none"></button><button id="trialBtn" class="pvb" title="照常上一遍，有声音、有计时，但不会把学生推进课堂">试课（不推送学生）</button><button id="pvBtn" class="pvb">预览审课（不计时）</button><button id="startExit" class="pvb" style="display:none">不上了，结束课堂</button><button id="startSet" class="pvb">播放设置</button><button id="startFull" class="pvb">全屏</button></div>
+  <small>上课中：空格键或“继续”＝下一步；右下角“退出”＝结束这节课、回到开始页；鼠标移到右下角显示控制条。“全屏”按钮可以进入／退出全屏，Esc 也能退出。</small>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -82,7 +83,7 @@ try { var _hs = sessionStorage.getItem("hora-session"), _ht = sessionStorage.get
 <script src="lesson-1.js?v=13"></script>
 <script src="voice/index.js?v=6"></script>
 <script src="sync.js?v=2"></script>
-<script src="live.js?v=15"></script>
+<script src="live.js?v=17"></script>
 <script>document.getElementById("stuUrl").textContent = location.href.replace(/[^/]*$/, "") + "xue.html";</script>
 </body>
 </html>
