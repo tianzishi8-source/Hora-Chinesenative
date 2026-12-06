@@ -278,6 +278,31 @@ body:not(.scene) #cap{display:none}
 .askq button .fc{width:4.6vw;height:4.6vw;flex:none;border-radius:50%;background-color:#e9dfc9;background-size:300%;background-position:50% 3%;background-repeat:no-repeat}
 .trialtag{background:#e0a44a;color:#1f2a2e;border-radius:6px;padding:2px 10px;margin-right:12px;font-weight:700}
 #bExit{background:#f6e3df!important;border-color:#b23a2a!important;color:#b23a2a!important}
+#c-jim{right:-2vw}
+.askq button .fc{font-size:0}
+body.askon #waitBar{display:none}
+.askb{margin-top:0}.askq{gap:1vh .8vw}.askq button{padding:.8vh .9vw}
+/* 12-06 老师：主讲、伴学是全身像，故事人物是膝上像，大小不一样“蹦来蹦去”。主讲、伴学同步放大到膝上像的样子 */
+#c-hy img,#c-qx img,#c-cg img{transform:scale(1.3);transform-origin:50% 0}
+/* 12-06 晚：主讲、伴学再放大一点；人物放在文字框后面，不再挡字 */
+#c-hy img,#c-qx img,#c-cg img{transform:scale(1.5);transform-origin:50% 0}
+/* 12-06 深夜：人物又回到文字框上层（框挡人物不好看）；改成文字框往中间收、人物往两边让，互不遮挡 */
+.who{z-index:7}
+#stage{z-index:5;left:25vw;right:25vw}
+#sub{left:25vw;right:25vw}
+#c-hy{left:-11vw}
+#c-qx,#c-cg,#c-della,#c-teller,#c-jim{right:-6vw}
+#judgeInfo{max-width:62vw;margin:0 auto 1.6vh;text-align:left}
+#judgeInfo .ja{font-size:1.9vw;line-height:1.5;background:#fff8e6;border:.25vh solid #e0a44a;border-radius:1vh;padding:1vh 1.2vw}
+#judgeInfo .ja.none{font-size:1.4vw;color:var(--ink2)}
+#judgeInfo .jr{font-size:1.3vw;color:var(--ink2);margin-top:.8vh}
+.dist.quiz{max-width:48vw;gap:1.1vh}
+.dist.quiz .bar{font-size:1.5vw}
+.dist.quiz .bar .lb{width:27vw;font-size:1.35vw;line-height:1.3;text-align:left}
+.dist.quiz .bar .tr{height:3.4vh}
+.dist.quiz .bar .n{width:3vw}
+.dist.quiz{max-width:50vw}
+.dist.quiz .bar .lb{width:31vw;font-size:1.6vw}
 
 /* 黄生借书说：论证链、两栏对照、两字字音卡 */
 .chain .chn{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:10px}
@@ -294,10 +319,5 @@ body:not(.scene) #cap{display:none}
 .cards:not(.wide) .card{min-width:12vw}
 .cards:not(.wide) .card b{font-size:3.4vw}
 .cards:not(.wide) .card i{font-size:1.6vw}
-/* 12-06 老师：画面凌乱——伴学立绘压在题卡上。题卡收到中间偏左（右边让给伴学），人物略缩小 */
-#stage{left:21vw;right:29vw}
-.who{height:88vh;bottom:-15vh}
-#c-qx,#c-cg{right:-5vw}
-body.textv #stage{left:9vw;right:9vw}
-body.preview #stage,body.preview.textv #stage{right:33vw}
-.big{font-size:3.6vw}
+/* 袁枚：膝上立绘，站右边（和故事人物一样） */
+#c-ym{right:-6vw}

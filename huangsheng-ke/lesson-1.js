@@ -18,7 +18,7 @@ window.LIVE_LESSON = {
   total: 2400,
   teams: false,
   hideCount: true,
-  startBg: "hs-garden.webp",
+  startBg: "hs-garden.webp?v=2",
   secs: [
     { name: "到随园", s: 120 }, { name: "读他的信", s: 360 }, { name: "他怎么说通", s: 780 },
     { name: "他自己", s: 360 }, { name: "幸与不幸", s: 360 }, { name: "问袁枚", s: 180 }, { name: "小测", s: 240 }
@@ -31,7 +31,7 @@ window.LIVE_LESSON = {
     hy: { name: "徽音老师", img: ["../chars/teacher_outfit_ancient.webp", "../chars/teacher_outfit_daily.webp"], talk: "../chars/teacher_outfit_ancient_talk.webp" },
     qx: { name: "清弦", img: ["../chars/qingxian_outfit_ancient_idle.webp", "../chars/qingxian_outfit_ancient.webp"], talk: "../chars/qingxian_outfit_ancient_talk.webp" },
     cg: { name: "长歌", img: ["../chars/changge_outfit_ancient.webp"], talk: "../chars/changge_outfit_ancient_talk.webp" },
-    ym: { name: "袁枚（随园主人）", img: [], face: "img/ym-face.webp?v=2" }
+    ym: { name: "袁枚（随园主人）", img: ["../chars/yuanmei_outfit_qing_idle.webp?v=1"], talk: "../chars/yuanmei_outfit_qing_talk.webp?v=1", face: "../chars/yuanmei_outfit_qing_idle.webp?v=1" }
   },
   paras: [
     "黄生允修借书。随园主人授以书，而告之曰：",
@@ -43,14 +43,14 @@ window.LIVE_LESSON = {
   voiceFix: [["强假", "抢假"], ["惴惴", "坠坠"], ["庋藏", "鬼藏"], ["姑俟", "姑四"], ["辄省记", "哲醒记"], ["素蟫", "素银"], ["夫人之物", "扶人之物"], ["余幼好书", "余幼耗书"], ["往借不与", "往借不语"], ["书为然", "书维然"], ["为可惜", "维可惜"], ["为一说", "维一说"], ["长歌", "常歌"], ["七略", "七掠"], ["卷轴", "倦轴"], ["类予", "类鱼"], ["予之", "鱼之"], ["遇予", "遇鱼"], ["塞屋", "色屋"], ["其切如是", "其窃如是"], ["少时", "绍时"]],
   steps: [
     /* ───── 一、到随园（场景是想象的） ───── */
-    { sec: 0, who: "hy", say: "同学们好！今天这节课，我们不坐在教室里。我们去两百多年前的南京。", vis: { type: "title" }, bg: "hs-garden.webp", stu: { type: "wait", prompt: "看投屏。拿出课本，翻到《黄生借书说》，再拿一支笔。" } },
+    { sec: 0, who: "hy", say: "同学们好！今天这节课，我们不坐在教室里。我们去两百多年前的南京。", vis: { type: "title" }, bg: "hs-garden.webp?v=2", stu: { type: "wait", prompt: "看投屏。拿出课本，翻到《黄生借书说》，再拿一支笔。" } },
     { sec: 0, who: "hy", say: "下面的场景是想象的。你们每一个人，都是一个家里很穷、爱读书的年轻人：黄允修，黄生。", vis: { type: "big", text: "你，就是黄生。", small: "清代 · 南京小仓山下的随园（场景是想象的）" } },
     { sec: 0, who: "qx", say: "黄生，听说随园主人袁先生的书，堆满了好几间屋子。你真敢上门开口借？" },
     { sec: 0, who: "cg", say: "敢！我们陪你去。走，敲门！" },
     { sec: 0, scene: { brief: true, shots: [
-      { img: "hs-garden.webp", line: "黄生允修借书。" },
-      { img: "hs-study.webp", line: "随园主人授以书，而告之曰：" }] }, stu: { type: "wait", prompt: "看投屏：你走进了随园。" } },
-    { sec: 0, who: "ym", say: "书，拿去吧。不过，我先说一句：书非借不能读也。", vis: { type: "big", text: "书非借不能读也。", core: true }, bg: "hs-hand.webp" },
+      { img: "hs-garden.webp?v=2", line: "黄生允修借书。" },
+      { img: "hs-study.webp?v=2", line: "随园主人授以书，而告之曰：" }] }, stu: { type: "wait", prompt: "看投屏：你走进了随园。" } },
+    { sec: 0, who: "ym", say: "书，拿去吧。不过，我先说一句：书非借不能读也。", vis: { type: "big", text: "书非借不能读也。", core: true }, bg: "hs-hand.webp?v=2" },
     { sec: 0, who: "cg", say: "啊？书不是借来的，就读不好？那我家买的书，岂不是白买了？" },
     { sec: 0, who: "hy", say: "长歌不服气。你呢？在设备上选：借来的书和自己买的书，你哪一种读得更认真？",
       vis: { type: "dist", qid: "q0", text: "借来的书，和自己买的书，你哪一种读得更认真？" },
@@ -58,7 +58,7 @@ window.LIVE_LESSON = {
     { sec: 0, who: "hy", say: "先记住你选的。袁先生好像早料到你不服，他把一张写满字的纸，和书一起放进你手里。", vis: { type: "dist", qid: "q0", text: "你的第一感觉" }, wait: 1 },
 
     /* ───── 二、读他的信：先认字，再听他念 ───── */
-    { sec: 1, who: "qx", say: "纸上写着：黄生借书说。这是写给你的！可有几个字，我不认得……", vis: { type: "big", text: "黄生借书说", small: "袁先生写给你的一篇“说”" }, bg: "hs-study.webp", stu: { type: "wait", prompt: "看投屏，跟着读字音。" } },
+    { sec: 1, who: "qx", say: "纸上写着：黄生借书说。这是写给你的！可有几个字，我不认得……", vis: { type: "big", text: "黄生借书说", small: "袁先生写给你的一篇“说”" }, bg: "hs-study.webp?v=2", stu: { type: "wait", prompt: "看投屏，跟着读字音。" } },
     { sec: 1, who: "hy", say: "要读懂袁先生的信，先把这几个字认准。我读一个，大家跟一个。",
       vis: { type: "cards", cards: [["强假", "qiǎng jiǎ"], ["惴惴", "zhuì zhuì"], ["庋藏", "guǐ cáng"], ["俟", "sì"], ["辄", "zhé"], ["省记", "xǐng jì"], ["蟫", "yín"], ["吝", "lìn"]] } },
     { sec: 1, who: "hy", say: "强假，qiǎng jiǎ。惴惴，zhuì zhuì。庋藏，guǐ cáng。俟，sì。", v: "强假，抢假。惴惴，坠坠。庋藏，鬼藏。俟，四。", vis: { type: "cards", cards: [["强假", "qiǎng jiǎ"], ["惴惴", "zhuì zhuì"], ["庋藏", "guǐ cáng"], ["俟", "sì"], ["辄", "zhé"], ["省记", "xǐng jì"], ["蟫", "yín"], ["吝", "lìn"]], on: 0 }, wait: 4 },
@@ -73,74 +73,76 @@ window.LIVE_LESSON = {
 
     /* ───── 三、他怎么说通：先自己排，再听他一层层讲 ───── */
     { sec: 2, who: "hy", say: "回到长歌不服的那句话：书非借不能读也。这话，怪在哪里？在设备上写一句。",
-      vis: { type: "wall", qid: "q1", text: "“书非借不能读也”——这句话怪在哪里？" }, bg: "hs-hand.webp",
+      vis: { type: "wall", qid: "q1", text: "“书非借不能读也”——这句话怪在哪里？" }, bg: "hs-hand.webp?v=2",
       stu: { type: "input", qid: "q1", min: 8, prompt: "“书非借不能读也”——这句话怪在哪里？写一句。", frame: "一般人觉得＿＿＿，他却说＿＿＿。", max: 50 }, timer: { s: 60, tense: true } },
     { sec: 2, who: "hy", invite: { from: "q1", k: 1, of: 1 }, say: "念一念你写的。", timer: { s: 30, tense: true } },
-    { sec: 2, who: "hy", say: "助教老师，请判断：这位同学说出“一般人怎么想、他怎么说”了吗？", judge: { opts: [
-      { label: "两边都说出了（表扬）", star: "说清了这句话怪在哪里", say: "两边都说出来了。说得好！" },
-      { label: "只说了一边", say: "再补一边：一般人是怎么想的？" }] } },
+    { sec: 2, who: "hy", say: "助教老师，请判断：这位同学说出“一般人怎么想、他怎么说”了吗？", judge: { qid: "q1", ref: "两边都要有：一般人觉得自己的书方便读／书多就读得多；他却说借来的才读得好", opts: [
+      { label: "两边都说出了（表扬）", star: "说清了这句话怪在哪里", say: "两边都说出来了。说得好！", when: { kw: [["自己", "买", "方便", "一般", "常理", "大家"], ["借"]] } },
+      { label: "只说了一边", say: "再补一边：一般人是怎么想的？", fallback: true }] } },
     { sec: 2, who: "cg", say: "可不是嘛，书是自己的，想什么时候读就什么时候读。我倒要看看，他怎么圆！" },
     { sec: 2, who: "hy", say: "他在第二段里，一步一步把它说通了。四句话打乱了，你先排一排他的顺序，写四个字母。",
       vis: { type: "chain", qid: "q3", text: "排一排：袁先生是怎样一步一步说通的？", items: ["A　借来的东西，怕被要回，就天天摸着、看着", "B　天子、富贵人家书最多，读书的却没几个", "C　自己有的东西，就捆起来放着，说“以后再看”", "D　不只是书，天下的东西都这样"], shuffled: true },
       stu: { type: "input", qid: "q3", min: 4, prompt: "看课本第二段，排一排他说的顺序，写四个字母（例：ABCD）。\nA 借来的东西，怕被要回，就天天摸着、看着\nB 天子、富贵人家书最多，读书的却没几个\nC 自己有的东西，就捆起来放着，说“以后再看”\nD 不只是书，天下的东西都这样", max: 8, paras: [1, 1] }, timer: { s: 60, tense: true } },
     { sec: 2, who: "hy", say: "看看大家排的。对不对，让袁先生自己一层一层说给你听。", vis: { type: "chain", qid: "q3", text: "大家排的顺序", items: ["A　借来的东西，怕被要回，就天天摸着、看着", "B　天子、富贵人家书最多，读书的却没几个", "C　自己有的东西，就捆起来放着，说“以后再看”", "D　不只是书，天下的东西都这样"], shuffled: true }, wait: 2 },
     { sec: 2, scene: { para: 1, shots: [
-      { img: "hs-palace.webp", line: "《七略》、四库，天子之书，然天子读书者有几？" },
-      { img: "hs-rich.webp", line: "汗牛塞屋，富贵家之书，然富贵人读书者有几？" },
-      { img: "hs-rich.webp", line: "其他祖父积、子孙弃者无论焉。非独书为然，天下物皆然。" },
-      { img: "hs-borrow.webp", line: "非夫人之物而强假焉，必虑人逼取，而惴惴焉摩玩之不已，曰：今日存，明日去，吾不得而见之矣。" },
-      { img: "hs-shelf.webp", line: "若业为吾所有，必高束焉，庋藏焉，曰“姑俟异日观”云尔。" }] },
+      { img: "hs-palace.webp?v=2", line: "《七略》、四库，天子之书，然天子读书者有几？" },
+      { img: "hs-rich.webp?v=2", line: "汗牛塞屋，富贵家之书，然富贵人读书者有几？" },
+      { img: "hs-rich.webp?v=2", line: "其他祖父积、子孙弃者无论焉。非独书为然，天下物皆然。" },
+      { img: "hs-borrow.webp?v=2", line: "非夫人之物而强假焉，必虑人逼取，而惴惴焉摩玩之不已，曰：今日存，明日去，吾不得而见之矣。" },
+      { img: "hs-shelf.webp?v=2", line: "若业为吾所有，必高束焉，庋藏焉，曰“姑俟异日观”云尔。" }] },
       stu: { type: "read", prompt: "看课本第二段，听袁先生一层一层说。", paras: [1, 1] } },
-    { sec: 2, who: "qx", say: "他第一步，先拿谁来说事？全班说出来！", vis: { type: "big", text: "第一步：他先拿谁来说事？", small: "全班说" }, bg: "hs-palace.webp", wait: 4 },
+    { sec: 2, who: "qx", say: "他第一步，先拿谁来说事？全班说出来！", vis: { type: "big", text: "第一步：他先拿谁来说事？", small: "全班说" }, bg: "hs-palace.webp?v=2", wait: 4 },
     { sec: 2, who: "hy", say: "天子，还有富贵人家：书最多，可读书的，有几个？", vis: { type: "chain", text: "第一步", items: ["B　书最多的人：天子、富贵人家——读书者有几？"], n: 1 } },
     { sec: 2, who: "cg", say: "第二步呢？他把话推到了哪儿？全班说！", vis: { type: "big", text: "第二步：他把话推到了哪里？", small: "全班说" }, wait: 4 },
     { sec: 2, who: "hy", say: "非独书为然，天下物皆然。不只是书，天下的东西都这样。", vis: { type: "chain", text: "第二步", items: ["B　书最多的人：天子、富贵人家——读书者有几？", "D　推开去：非独书为然，天下物皆然"], n: 2 } },
-    { sec: 2, who: "hy", say: "借来的东西，你会怎样？全班比划：双手捧着书，轻轻地摸，舍不得放下——", vis: { type: "big", text: "惴惴焉摩玩之不已", small: "全班比划：双手捧书，轻轻摩挲，舍不得放下" }, bg: "hs-borrow.webp", wait: 5 },
+    { sec: 2, who: "hy", say: "借来的东西，你会怎样？全班比划：双手捧着书，轻轻地摸，舍不得放下——", vis: { type: "big", text: "惴惴焉摩玩之不已", small: "全班比划：双手捧书，轻轻摩挲，舍不得放下" }, bg: "hs-borrow.webp?v=2", wait: 5 },
     { sec: 2, who: "hy", say: "为什么这样宝贝？看课本第二段，找一句原文，写在设备上。",
       vis: { type: "wall", qid: "q2", text: "借来的书，为什么这样宝贝？（找原文）" },
       stu: { type: "input", qid: "q2", min: 4, prompt: "借来的书，为什么这样宝贝？看课本第二段，找一句原文抄下来。", max: 40, paras: [1, 1] }, timer: { s: 50, tense: true } },
     { sec: 2, who: "hy", invite: { from: "q2", k: 1, of: 1 }, say: "念你找的这一句，再用自己的话说一遍。", timer: { s: 40, tense: true } },
-    { sec: 2, who: "hy", say: "助教老师，请判断：原文找对了，也用自己的话说清了吗？", judge: { opts: [
-      { label: "都有（表扬）", star: "找对原文，又用自己的话说清", say: "原文找对了，自己的话也说清了。好！" },
-      { label: "还差一点", say: "回到“必虑人逼取”这一句，再看看。" }] } },
+    { sec: 2, who: "hy", say: "助教老师，请判断：原文找对了，也用自己的话说清了吗？", judge: { qid: "q2", ref: "原文：必虑人逼取／今日存，明日去，吾不得而见之矣；自己的话：怕人家要回去、明天就看不到了", opts: [
+      { label: "原文＋自己的话（表扬）", star: "找对原文，又用自己的话说清", say: "原文找对了，自己的话也说清了。好！", when: { quote: true, paras: [1, 1], explain: true, kw: [["怕", "担心", "要回", "还回", "收回", "看不到", "没了", "失去"]] } },
+      { label: "原文对了，再说成自己的话", say: "原文找对了。用你自己的话，再说一遍它的意思。", when: { quote: true, paras: [1, 1] } },
+      { label: "还差一点", say: "回到“必虑人逼取”这一句，再看看。", fallback: true }] } },
     { sec: 2, who: "hy", say: "“必虑人逼取”：一定担心人家来催着要回去。“今日存，明日去”，明天就看不到了。", vis: { type: "chain", text: "第三步", items: ["B　书最多的人：天子、富贵人家——读书者有几？", "D　推开去：非独书为然，天下物皆然", "A　借的人：必虑人逼取，惴惴焉摩玩之不已"], n: 3 } },
-    { sec: 2, who: "hy", say: "要是书已经是自己的呢？全班比划：把书捆好，高高举起，放到架子顶上——", vis: { type: "big", text: "必高束焉，庋藏焉", small: "全班比划：捆好，举高，放上架子" }, bg: "hs-shelf.webp", wait: 5 },
+    { sec: 2, who: "hy", say: "要是书已经是自己的呢？全班比划：把书捆好，高高举起，放到架子顶上——", vis: { type: "big", text: "必高束焉，庋藏焉", small: "全班比划：捆好，举高，放上架子" }, bg: "hs-shelf.webp?v=2", wait: 5 },
     { sec: 2, who: "cg", say: "放上去，拍拍手，嘴里还说一句……" },
     { sec: 2, who: "hy", say: "他说什么？五个字，全班一起说：姑俟——", v: "他说什么？五个字，全班一起说：姑四——", vis: { type: "quote", lines: ["曰“姑俟异日观”云尔。"] }, wait: 3 },
     { sec: 2, who: "hy", say: "姑俟异日观：暂且等以后再看吧。这一等，就再也没看。顺序是 B、D、A、C。", v: "姑四异日观：暂且等以后再看吧。这一等，就再也没看。顺序是比、迪、诶、西。",
       vis: { type: "chain", text: "他是怎样一步一步说通的：B → D → A → C", items: ["B　书最多的人：天子、富贵人家——读书者有几？", "D　推开去：非独书为然，天下物皆然", "A　借的人：必虑人逼取，惴惴焉摩玩之不已", "C　有的人：高束、庋藏，“姑俟异日观”"], n: 4 } },
     { sec: 2, who: "qx", say: "同样是书，借来的和自己的，他写出来的样子完全不一样……",
-      vis: { type: "two", text: "品一品：哪几个字最传神？", left: ["借的人", "惴惴焉摩玩之不已"], right: ["有的人", "必高束焉，庋藏焉", "曰“姑俟异日观”云尔"] }, bg: "hs-borrow.webp" },
+      vis: { type: "two", text: "品一品：哪几个字最传神？", left: ["借的人", "惴惴焉摩玩之不已"], right: ["有的人", "必高束焉，庋藏焉", "曰“姑俟异日观”云尔"] }, bg: "hs-borrow.webp?v=2" },
     { sec: 2, who: "hy", say: "挑一边，在设备上写一句：哪几个字最传神？写出了一个什么样的人？",
       vis: { type: "wall", qid: "q6", text: "哪几个字最传神？写出了一个什么样的人？" },
       stu: { type: "input", qid: "q6", min: 8, prompt: "看课本第二段：“惴惴焉摩玩之不已”或“必高束焉，庋藏焉”，挑一边写一句：哪几个字最传神？写出了一个什么样的人？", frame: "“＿＿”这几个字，写出了一个＿＿的人。", max: 50, paras: [1, 1] }, timer: { s: 75, tense: true } },
     { sec: 2, who: "hy", invite: { from: "q6", k: 1, of: 1 }, say: "念一念你写的。", timer: { s: 30, tense: true }, opt: { key: "pin", name: "请一位同学念“品一句”" } },
-    { sec: 2, who: "hy", opt: { key: "pin", name: "请一位同学念“品一句”" }, say: "助教老师，请判断：这位同学点出了字，也说出了这是个什么样的人吗？", judge: { opts: [
-      { label: "都说到了（表扬）", star: "品出了字里的神态", say: "字点准了，人也看出来了。好！" },
-      { label: "还差一点", say: "再想想：这几个字，让你看见他在做什么、心里怎样？" }] } },
+    { sec: 2, who: "hy", opt: { key: "pin", name: "请一位同学念“品一句”" }, say: "助教老师，请判断：这位同学点出了字，也说出了这是个什么样的人吗？", judge: { qid: "q6", ref: "点出字（惴惴／摩玩不已／高束／庋藏／姑俟异日观），再说出神态（怕失去、小心、舍不得／不着急、拖着、不珍惜）", opts: [
+      { label: "都说到了（表扬）", star: "品出了字里的神态", say: "字点准了，人也看出来了。好！", when: { kw: [["惴", "摩", "玩", "不已", "高束", "束", "庋", "藏", "姑俟", "俟", "异日"], ["怕", "担心", "小心", "珍惜", "舍不得", "爱惜", "紧张", "拖", "不着急", "懒", "以后", "不在乎", "随便"]] } },
+      { label: "还差一点", say: "再想想：这几个字，让你看见他在做什么、心里怎样？", fallback: true }] } },
     { sec: 2, who: "hy", say: "惴惴，担心害怕；摩玩不已，摸个不停——一个怕明天就失去的人。", vis: { type: "two", text: "两种神态", left: ["借的人：怕失去", "惴惴焉：担心害怕", "摩玩之不已：摸个不停"], right: ["有的人：不着急", "高束、庋藏：捆起来、收起来", "姑俟异日观：以后再说"] } },
     { sec: 2, who: "hy", say: "高束、庋藏，捆好收好，嘴里还说“以后再看”——一个不着急的人。两相对照，人心就出来了。" },
-    { sec: 2, who: "hy", say: "把它写到课本第二段旁边。一分钟。", vis: { type: "note", lines: ["第二段旁：举例（天子、富贵人家）→ 推开（天下物皆然）→ 对比：借的人怕被要回，所以珍惜；有的人不怕，所以搁着"] },
-      stu: { type: "wait", prompt: "写在课本第二段旁：举例（天子、富贵人家）→ 推开（天下物皆然）→ 对比：借的人怕被要回，所以珍惜；有的人不怕，所以搁着。" }, timer: { s: 60 }, paper: true },
+    { sec: 2, who: "hy", say: "把它写到课本第二段旁边。一分钟。", vis: { type: "note", lines: ["第二段旁：举例（天子、富贵人家）→ 推开（天下物皆然）→ 对比：借的人怕被要回，所以珍惜；有的人不怕，所以搁着", "“惴惴焉摩玩之不已”旁：怕失去，舍不得放下；“高束、庋藏”旁：不着急，一拖再拖——两种神态对比"] },
+      stu: { type: "wait", prompt: "写在课本第二段旁：举例（天子、富贵人家）→ 推开（天下物皆然）→ 对比：借的人怕被要回，所以珍惜；有的人不怕，所以搁着。\n“惴惴焉摩玩之不已”旁：怕失去，舍不得放下；“高束、庋藏”旁：不着急，一拖再拖——两种神态对比。" }, timer: { s: 75 }, paper: true },
 
     /* ───── 四、他自己 ───── */
     { sec: 3, who: "qx", say: "袁先生，您说别人说得头头是道。那您自己呢？您小时候也借书吗？" },
     { sec: 3, scene: { para: 2, shots: [
-      { img: "hs-young.webp", line: "余幼好书，家贫难致。有张氏藏书甚富。" },
-      { img: "hs-door.webp", line: "往借不与，归而形诸梦。其切如是。" },
-      { img: "hs-young.webp", line: "故有所览，辄省记。" },
-      { img: "hs-dust.webp", line: "通籍后，俸去书来，落落大满，素蟫灰丝，时蒙卷轴。" },
-      { img: "hs-dust.webp", line: "然后叹借者之用心专，而少时之岁月为可惜也。" }] },
+      { img: "hs-young.webp?v=2", line: "余幼好书，家贫难致。有张氏藏书甚富。" },
+      { img: "hs-door.webp?v=2", line: "往借不与，归而形诸梦。其切如是。" },
+      { img: "hs-young.webp?v=2", line: "故有所览，辄省记。" },
+      { img: "hs-dust.webp?v=2", line: "通籍后，俸去书来，落落大满，素蟫灰丝，时蒙卷轴。" },
+      { img: "hs-dust.webp?v=2", line: "然后叹借者之用心专，而少时之岁月为可惜也。" }] },
       stu: { type: "read", prompt: "看课本第三段，听袁先生讲他自己。", paras: [2, 2] } },
-    { sec: 3, who: "cg", say: "张家不借给他，他回家做梦都梦见那些书……", vis: { type: "big", text: "往借不与，归而形诸梦", small: "全班比划：托腮，闭眼，梦见书" }, bg: "hs-door.webp", wait: 4 },
+    { sec: 3, who: "cg", say: "张家不借给他，他回家做梦都梦见那些书……", vis: { type: "big", text: "往借不与，归而形诸梦", small: "全班比划：托腮，闭眼，梦见书" }, bg: "hs-door.webp?v=2", wait: 4 },
     { sec: 3, who: "hy", say: "他把自己分成两段：小时候，和做官以后。在设备上选：哪一段读书读得好？再写原文依据。",
       vis: { type: "two", qid: "q4", text: "哪一段读书读得好？", left: ["小时候", "家贫难致", "往借不与，归而形诸梦", "故有所览，辄省记"], right: ["做官以后（通籍后）", "俸去书来，落落大满", "素蟫灰丝，时蒙卷轴"] },
       stu: { type: "choicetext", qid: "q4", min: 4, prompt: "他小时候和做官以后，哪一段读书读得好？选一个，再写原文依据（看课本第三段）。", opts: ["小时候", "做官以后"], frame: "依据（原文）：", max: 40, paras: [2, 2] }, timer: { s: 50, tense: true } },
     { sec: 3, who: "hy", invite: { from: "q4", k: 1, of: 1 }, say: "说说你的依据。", timer: { s: 30, tense: true } },
-    { sec: 3, who: "hy", say: "助教老师，请判断：这位同学的依据，是原文里的吗？", judge: { opts: [
-      { label: "有原文依据（表扬）", star: "对照少年和做官后，有原文依据", say: "依据在原文里。说得好！" },
-      { label: "还没有", say: "再找一句原文：哪一句告诉你的？" }] } },
-    { sec: 3, who: "qx", say: "“素蟫灰丝，时蒙卷轴”……书上落满了蛀虫和蜘蛛丝？", vis: { type: "two", text: "他自己，就是证据", left: ["小时候：没书，借不到", "有所览，辄省记", "（看过就能明白、记住）"], right: ["做官后：书多，堆满", "素蟫灰丝，时蒙卷轴", "（书上落满虫丝灰尘）"] }, bg: "hs-dust.webp" },
+    { sec: 3, who: "hy", say: "助教老师，请判断：这位同学的依据，是原文里的吗？", judge: { qid: "q4", ref: "选“小时候”，依据如：有所览，辄省记／往借不与，归而形诸梦；对照做官后：素蟫灰丝，时蒙卷轴", opts: [
+      { label: "有原文依据（表扬）", star: "对照少年和做官后，有原文依据", say: "依据在原文里。说得好！", when: { choice: "小时候", quote: true, paras: [2, 2] } },
+      { label: "选了做官以后", say: "做官以后书最多。可书上落了什么？再看“素蟫灰丝”这一句。", when: { choice: "做官以后" } },
+      { label: "还没有", say: "再找一句原文：哪一句告诉你的？", fallback: true }] } },
+    { sec: 3, who: "qx", say: "“素蟫灰丝，时蒙卷轴”……书上落满了蛀虫和蜘蛛丝？", vis: { type: "two", text: "他自己，就是证据", left: ["小时候：没书，借不到", "有所览，辄省记", "（看过就能明白、记住）"], right: ["做官后：书多，堆满", "素蟫灰丝，时蒙卷轴", "（书上落满虫丝灰尘）"] }, bg: "hs-dust.webp?v=2" },
     { sec: 3, who: "cg", say: "说了半天借书、买书……他最后叹的那一句里，哪一个字，才是他真正想说的？", vis: { type: "quote", lines: ["然后叹借者之用心专，", "而少时之岁月为可惜也。"] } },
     { sec: 3, who: "hy", say: "在设备上写一个字。",
       vis: { type: "wall", qid: "q7", text: "他真正想说的，是哪一个字？" },
@@ -150,12 +152,12 @@ window.LIVE_LESSON = {
       stu: { type: "wait", prompt: "写在课本第三段旁：小时候借书难，“辄省记”；做官后书多，“时蒙卷轴”——用自己作证据。全文的关键：专。" }, timer: { s: 50 }, paper: true },
 
     /* ───── 五、幸与不幸：他对“你”说 ───── */
-    { sec: 4, who: "hy", say: "现在，袁先生转过身来，看着你，看着黄生。", bg: "hs-hand.webp" },
+    { sec: 4, who: "hy", say: "现在，袁先生转过身来，看着你，看着黄生。", vis: { type: "big", text: "他转过身来，对你说……" }, bg: "hs-hand.webp?v=2" },
     { sec: 4, scene: { para: 3, shots: [
-      { img: "hs-hand.webp", line: "今黄生贫类予，其借书亦类予。" },
-      { img: "hs-hand.webp", line: "惟予之公书与张氏之吝书若不相类。" },
-      { img: "hs-hand.webp", line: "然则予固不幸而遇张乎，生固幸而遇予乎？" },
-      { img: "hs-garden.webp", line: "知幸与不幸，则其读书也必专，而其归书也必速。为一说，使与书俱。" }] },
+      { img: "hs-hand.webp?v=2", line: "今黄生贫类予，其借书亦类予。" },
+      { img: "hs-hand.webp?v=2", line: "惟予之公书与张氏之吝书若不相类。" },
+      { img: "hs-hand.webp?v=2", line: "然则予固不幸而遇张乎，生固幸而遇予乎？" },
+      { img: "hs-garden.webp?v=2", line: "知幸与不幸，则其读书也必专，而其归书也必速。为一说，使与书俱。" }] },
       stu: { type: "read", prompt: "看课本第四段，听袁先生对你说的话。", paras: [3, 3] } },
     { sec: 4, who: "cg", say: "我听明白了：袁先生小时候遇到小气的张家，倒霉；黄生遇到大方的袁先生，走运！" },
     { sec: 4, who: "qx", say: "可是……他说完，为什么不是“恭喜你”，反倒叮嘱起来了？" },
@@ -163,9 +165,10 @@ window.LIVE_LESSON = {
       vis: { type: "dist", qid: "q5", text: "袁先生小时候遇到不肯借书的张氏，是幸，还是不幸？", quotes: true },
       stu: { type: "choicetext", qid: "q5", prompt: "袁先生小时候遇到不肯借书的张氏，是幸，还是不幸？选一个，再写一句理由。", opts: ["不幸", "看起来不幸，其实也是幸", "幸"], frame: "理由：", max: 50, paras: [2, 3] }, timer: { s: 60, tense: true } },
     { sec: 4, who: "hy", invite: { diff: "q5", k: 1, of: 1 }, say: "你选的是哪一个？说说你的理由。", timer: { s: 40, tense: true } },
-    { sec: 4, who: "hy", say: "助教老师，请判断：这位同学的理由，联系了原文吗？", judge: { opts: [
-      { label: "联系了原文（表扬）", star: "把幸与不幸翻过来想，有依据", say: "联系了原文，说得有道理！" },
-      { label: "还没有", say: "想想他借不到书以后，“有所览”会怎样？" }] } },
+    { sec: 4, who: "hy", say: "助教老师，请判断：这位同学的理由，联系了原文吗？", judge: { qid: "q5", ref: "联系原文：往借不与→难借，所以“有所览，辄省记”，逼出了专心", opts: [
+      { label: "联系了原文（表扬）", star: "把幸与不幸翻过来想，有依据", say: "联系了原文，说得有道理！", when: { quote: true, paras: [2, 3] } },
+      { label: "想法对，有道理（表扬）", star: "把幸与不幸翻过来想", say: "翻过来想，想对了。再引一句原文，就更站得住。", when: { choice: "看起来不幸，其实也是幸", kw: [["专", "记", "认真", "用心", "难", "借不到", "珍惜"]] } },
+      { label: "还没有", say: "想想他借不到书以后，“有所览”会怎样？", fallback: true }] } },
     { sec: 4, who: "hy", say: "借不到是不幸，可难借才读一本记一本。遇到肯借的人是幸，可书来得容易，也会“姑俟异日观”。", vis: { type: "quote", lines: ["然则予固不幸而遇张乎，", "生固幸而遇予乎？"] } },
     { sec: 4, who: "hy", say: "所以他叮嘱你：读书一定要专心，还书一定要快。全班替黄生，把这一句接过来读！", vis: { type: "quote", lines: ["知幸与不幸，", "则其读书也必专，而其归书也必速。"] }, stu: { type: "read", prompt: "全班齐读第四段最后两句（看课本）。", paras: [3, 3] }, timer: { s: 30 }, hold: true, tip: "全班读完，点“继续”。", opt: { key: "qd3", name: "齐读叮嘱" } },
     { sec: 4, who: "hy", say: "写到课本第四段旁边。", vis: { type: "note", lines: ["第四段旁：遇吝书看似不幸，却逼出专心；遇公书看似幸运，更要读书必专、归书必速", "为一说，使与书俱：写成一篇“说”，和书一起交给黄生"] },
@@ -196,7 +199,7 @@ window.LIVE_LESSON = {
     { sec: 5, who: "hy", say: "读书，也可以像刚才那样站起来，和作者争一争。他的回答，都能在原文里找到出处。" },
 
     /* ───── 七、当堂小测与收束（期末这一篇只考理解，选择题） ───── */
-    { sec: 6, who: "hy", say: "书揣好，告别随园，回到教室。期末这一篇只考理解，都是选择题。来，三道小题。", vis: { type: "big", text: "当堂小测　3 题" }, bg: "hs-study.webp", stu: { type: "wait", prompt: "当堂小测：看投屏，在这里选答案。" } },
+    { sec: 6, who: "hy", say: "书揣好，告别随园，回到教室。期末这一篇只考理解，都是选择题。来，三道小题。", vis: { type: "big", text: "当堂小测　3 题" }, bg: "hs-study.webp?v=2", stu: { type: "wait", prompt: "当堂小测：看投屏，在这里选答案。" } },
     { sec: 6, who: "hy", say: "第一题。", vis: { type: "dist", qid: "z1", text: "1．作者是怎样把“书非借不能读也”说通的？" },
       stu: { type: "choice", qid: "z1", prompt: "1．作者是怎样把“书非借不能读也”说通的？", opts: ["A．借来的书比买来的书更好看", "B．借来的书怕被要回，所以用心读；自己的书总想以后再看", "C．买书太贵，借书不花钱", "D．天子和富贵人家都只读借来的书"] }, timer: { s: 20, tense: true } },
     { sec: 6, who: "hy", say: "选 B。必虑人逼取，所以惴惴焉摩玩之不已；自己的书，姑俟异日观。", vis: { type: "dist", qid: "z1", text: "1．作者是怎样把“书非借不能读也”说通的？", ans: "B．借来的书怕被要回，所以用心读；自己的书总想以后再看" }, wait: 1 },
@@ -212,7 +215,7 @@ window.LIVE_LESSON = {
     { sec: 6, who: "cg", say: "我家架子顶上那几本书……回去我就拿下来翻翻！" },
     { sec: 6, who: "hy", say: "今天这几位同学，回答有原文、有理由。给他们鼓鼓掌！", vis: { type: "stars", text: "今天的好答案" }, ifStars: true, wait: 2 },
     { sec: 6, who: "hy", say: "今天，我们读了袁先生写给你的信：怎么说通，他自己，幸与不幸。真正的道理，是一个“专”字。", vis: { type: "list", n: 3, items: ["怎么说通：举例 → 推开 → 借的人和有的人对比", "他自己：小时候“辄省记”，做官后“时蒙卷轴”", "幸与不幸：读书必专，归书必速——要说的是“专”"] } },
-    { sec: 6, who: "hy", say: "回家想一想：书非借不能读也，你同意吗？全文背诵，放到考试以后。今天就到这里，下课！", vis: { type: "end" }, stu: { type: "wait", prompt: "下课。回家想一想：“书非借不能读也”，你同意吗？全文背诵放到考试以后。" } }
+    { sec: 6, who: "hy", say: "回家想一想：书非借不能读也，你同意吗？全文背诵，放到考试以后。今天就到这里，下课！", vis: { type: "end" }, stu: { type: "wait", prompt: "下课。今天的笔记，对照课本看看漏了没有：\n① 第二段旁：举例（天子、富贵人家）→ 推开（天下物皆然）→ 对比：借的人怕被要回，所以珍惜；有的人不怕，所以搁着\n② 两种神态：惴惴焉摩玩之不已（怕失去）／高束、庋藏、姑俟异日观（不着急）\n③ 第三段旁：小时候借书难，“辄省记”；做官后书多，“时蒙卷轴”——用自己作证据\n④ 全文的关键：专（借者之用心专）\n⑤ 第四段旁：遇吝书看似不幸，却逼出专心；遇公书看似幸运，更要读书必专、归书必速\n⑥ 为一说，使与书俱：写成一篇“说”，和书一起交给黄生\n回家想一想：“书非借不能读也”，你同意吗？全文背诵放到考试以后。" } }
   ],
   samples: {
     q0: ["自己买的书", "借来的书", "差不多", "自己买的书", "自己买的书"],

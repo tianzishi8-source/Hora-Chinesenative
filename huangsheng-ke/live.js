@@ -50,10 +50,10 @@
   function flap(who, on) {   // 说话时张嘴、闭嘴交替
     clearInterval(flapIv); flapIv = null;
     var c = L.cast[who], el = document.querySelector("#c-" + who + " img");
-    if (!c || !c.talk || !el || !el.dataset.base) return;
+    if (!c || !el || !el.dataset.base || !el.dataset.talk) return;
     if (!on) { el.src = el.dataset.base; return; }
     var open = false;
-    flapIv = setInterval(function () { open = !open && Math.random() > 0.15; el.src = open ? c.talk : el.dataset.base; }, 150);
+    flapIv = setInterval(function () { open = !open && Math.random() > 0.15; el.src = open ? el.dataset.talk : el.dataset.base; }, 150);
   }
   function speak(who, text) {
     var k = key(who, text);
@@ -170,7 +170,7 @@
       var mm = latestBy(v.qid), st = stepOf(v.qid), opts = (st && st.stu && st.stu.opts) || [], cnt = {}, tot = 0, c0 = {};
       Object.keys(mm).forEach(function (k) { var c = mm[k].choice; cnt[c] = (cnt[c] || 0) + 1; tot++; });
       if (v.cmp) { var m0 = latestBy(v.cmp); Object.keys(m0).forEach(function (k) { c0[m0[k].choice] = (c0[m0[k].choice] || 0) + 1; }); }
-      h = '<div class="pane board"><div class="qhead">' + esc(v.text) + '</div><div class="dist' + (v.ans ? " quiz" : "") + '">' + opts.map(function (o) {
+      h = '<div class="pane board"><div class="qhead">' + esc(v.text) + '</div><div class="dist' + (v.ans || opts.some(function (o) { return o.length > 8; }) ? " quiz" : "") + '">' + opts.map(function (o) {
         var n = cnt[o] || 0; return '<div class="bar' + (v.ans ? (o === v.ans ? " ans" : " no") : "") + '"><span class="lb">' + esc(o) + '</span><span class="tr"><span class="fl" style="width:' + (tot ? n / tot * 100 : 0) + '%"></span></span><span class="n">' + n + (v.ans && o === v.ans ? " ✓" : "") + "</span>" + (v.cmp ? '<span class="was">开头 ' + (c0[o] || 0) + "</span>" : "") + "</div>";
       }).join("") + "</div>";
       if (v.quotes) h += '<div class="quotes">' + Object.keys(mm).filter(function (k) { return mm[k].txt; }).slice(0, 6).map(function (k) { return "<div>“" + esc(mm[k].txt) + "”</div>"; }).join("") + "</div>";
@@ -201,11 +201,12 @@
     else if (v.type === "end") h = '<div class="pane end">下 课</div>';
     else if (v.type === "note") h = '<div class="pane"><div class="note"><b>✎ ' + esc(v.k || "写到课本上") + "</b>" + v.lines.map(function (x) { return "<span>" + esc(x) + "</span>"; }).join("") + "</div></div>";
     else if (v.type === "ask") h = '<div class="pane board askb"><div class="qhead">' + esc(v.text) + '</div><div class="askq">' + v.qs.map(function (q, k) {
-      return '<button type="button" data-k="' + k + '" class="' + (askDone[k] ? "done" : "") + '"><span class="fc" style="background-image:url(' + esc(L.cast[q.who].face || L.cast[q.who].img[0]) + ')"></span><span><i>问' + esc(L.cast[q.who].name) + "</i>" + esc(q.q) + (q.from ? "<em>" + esc(q.from) + "</em>" : "") + "</span></button>"; }).join("") + "</div></div>";
+      return '<button type="button" data-k="' + k + '" class="' + (askDone[k] ? "done" : "") + '"><span class="fc" style="background-image:url(' + esc(L.cast[q.who].face || L.cast[q.who].img[0]) + ')">' + esc(L.cast[q.who].name.slice(0, 1)) + '</span><span><i>问' + esc(L.cast[q.who].name) + "</i>" + esc(q.q) + (q.from ? "<em>" + esc(q.from) + "</em>" : "") + "</span></button>"; }).join("") + "</div></div>";
     else if (v.type === "stars") h = '<div class="pane board starsb"><div class="qhead">' + esc(v.text) + '</div><div class="starl">' + (stars.length ? stars.map(function (x) { return "<div><b>" + esc(x.name) + "</b>" + esc(x.why) + "</div>"; }).join("") : "<div>今天，大家都开口了。</div>") + "</div></div>";
     $("#stage").innerHTML = h;
     if (v.type === "ask") Array.prototype.forEach.call(document.querySelectorAll("#stage .askq button"), function (b) { b.onclick = function () { playAsk(v, +b.dataset.k, b); }; });
     document.body.classList.toggle("textv", v.type === "text");
+    document.body.classList.toggle("askon", v.type === "ask");
     var pane = $("#stage .text");
     if (pane) { var fs = 2.4, sg = $("#stage"); pane.style.fontSize = fs + "vw"; while ((pane.scrollHeight > sg.clientHeight || pane.scrollWidth > sg.clientWidth + 2) && fs > 1.1) { fs -= 0.05; pane.style.fontSize = fs + "vw"; } }
     fitBoard();
@@ -241,7 +242,8 @@
   function cast(who) {
     Object.keys(L.cast).forEach(function (w) {
       var el = $("#c-" + w); if (!el) return;
-      el.className = "who " + (w === who ? "talk" : (w === "hy" ? "idle" : "gone"));
+      // hostHide（情景课）：主讲不说话时退出画面，让故事里的人占住舞台
+      el.className = "who " + (w === who ? "talk" : (w === "hy" && !L.hostHide ? "idle" : "gone"));
     });
   }
   /* 问人物：在课件里点问题卡，人物用自己的声音回答（回答事先写好、录好） */
@@ -376,14 +378,48 @@
       speak("hy", L.sys.tight);
     });
   }
+  /* 系统先看被点名同学写在设备上的答案，给出建议（12-06 老师：助教要边听边判、还要熟悉原文，太难）。
+     判断规则写在课件里：opts[].when = { choice: 选项, quote: true（能在原文里找到这句）, kw: [[任一词], [任一词]…]（每组至少出现一个）}。
+     第一个条件全满足的选项就是建议；助教可以点别的；15 秒不点就按建议。 */
+  var PLAIN = null;
+  function inText(txt, rg) {
+    if (!txt) return false;
+    if (!rg && checkQuote(txt) === "ok") return true;
+    var PL = rg ? L.paras.slice(rg[0], rg[1] + 1).join("|").replace(/[\s“”"'‘’「」：:，,。.、！？!?；;（）()…—\-]/g, "") : (PLAIN = PLAIN || L.paras.join("|").replace(/[\s“”"'‘’「」：:，,。.、！？!?；;（）()…—\-]/g, ""));
+    var q = String(txt).replace(/第?\s*\d+\s*段?/g, "").replace(/[\s“”"'‘’「」：:，,。.、！？!?；;（）()…—\-＿_]/g, "");
+    for (var i = 0; i + 5 <= q.length; i++) if (PL.indexOf(q.substr(i, 5)) >= 0) return true;
+    return false;
+  }
+  function suggestOf(J, a) {
+    if (!a) return -1;
+    var t = String(a.txt || ""), c = a.choice || "";
+    for (var i = 0; i < J.opts.length; i++) {
+      var w = J.opts[i].when; if (!w) continue;
+      if (w.choice && c !== w.choice) continue;
+      if (w.quote && !inText(t, w.paras)) continue;
+      // explain：只看引号外、段号外学生自己写的话（至少 4 个字），关键词也只在这里找
+      var tt = w.explain ? t.replace(/[“"「][^”"」]*[”"」]/g, "").replace(/第?\s*\d+\s*段/g, "").replace(/[\s：:，,。.、！？!?；;＿_]/g, "") : t;
+      if (w.explain && tt.length < 4) continue;
+      if (w.kw && !w.kw.every(function (g) { return g.some(function (k) { return tt.indexOf(k) >= 0; }); })) continue;
+      return i;
+    }
+    for (var j = 0; j < J.opts.length; j++) if (J.opts[j].fallback) return j;
+    return -1;
+  }
   function judge(st) {
     return new Promise(function (res) {
-      var d = $("#judge"); $("#judgeQ").textContent = st.say;
-      $("#judgeBt").innerHTML = st.judge.opts.map(function (o, i) { return '<button data-i="' + i + '">' + esc(o.label) + "</button>"; }).join("");
+      var J = st.judge, d = $("#judge"); $("#judgeQ").textContent = st.say;
+      var a = J.qid && lastInvited ? latestBy(J.qid)[lastInvited] : null, sg = suggestOf(J, a);
+      var info = $("#judgeInfo"); if (!info) { info = document.createElement("div"); info.id = "judgeInfo"; d.insertBefore(info, $("#judgeBt")); }
+      info.innerHTML = J.qid ? (a ? '<div class="ja"><b>' + esc(lastInvited) + " 写的：</b>" + (a.choice ? "【" + esc(a.choice) + "】" : "") + esc(a.txt || "") + "</div>" : '<div class="ja none">这位同学没有在设备上交答案，请按他说的判断。</div>') + (J.ref ? '<div class="jr">参考：' + esc(J.ref) + "</div>" : "") : "";
+      $("#judgeBt").innerHTML = J.opts.map(function (o, i) { return '<button data-i="' + i + '" class="' + (i === sg ? "sug" : "alt") + '">' + (i === sg ? "✓ 系统建议：" : "") + esc(o.label) + "</button>"; }).join("");
+      var cdEl = $("#judgeCd"); if (!cdEl) { cdEl = document.createElement("div"); cdEl.id = "judgeCd"; cdEl.className = "cd"; d.appendChild(cdEl); }
+      cdEl.textContent = "";
       d.classList.add("on");
-      Array.prototype.forEach.call($("#judgeBt").querySelectorAll("button"), function (b) {
-        b.onclick = function () { d.classList.remove("on"); res(st.judge.opts[+b.dataset.i]); };
-      });
+      var done = false, iv = null;
+      function fin(i) { if (done) return; done = true; clearInterval(iv); d.classList.remove("on"); res(J.opts[i]); }
+      Array.prototype.forEach.call($("#judgeBt").querySelectorAll("button"), function (b) { b.onclick = function () { fin(+b.dataset.i); }; });
+      if (sg >= 0 && !PREVIEW) { var left = 15; cdEl.textContent = left + " 秒后按系统建议"; iv = setInterval(function () { left--; cdEl.textContent = left + " 秒后按系统建议"; if (left <= 0) fin(sg); }, 1000); }
     });
   }
 
@@ -466,7 +502,7 @@
       var before = score[0] - score[1], tm = lastInvited && team[lastInvited] !== undefined ? (team[lastInvited] ? 1 : 0) : -1;
       if (o.pts && tm >= 0) addScore(tm, o.pts);
       if (o.star && lastInvited) showStar(lastInvited, o.star);
-      sub("hy", o.say); await speak("hy", o.say); if (!alive(tk)) return;
+      var ow = o.who || "hy"; cast(ow); sub(ow, o.say); await speak(ow, o.say); if (!alive(tk)) return;
       if (L.cheer && tm >= 0 && (o.pts || st.judge.auto)) { await cheer(tm, before, tk); if (!alive(tk)) return; }
     }
     // 等全班读：先由主讲老师请助教老师读完点继续
@@ -508,7 +544,13 @@
     cast(null); sub(null); $("#stage").innerHTML = ""; vis = null;
     if (sc.amb) setAmb(sc.amb);
     if (sc.brief) {
-      for (var bq = 0; bq < sc.shots.length; bq++) { sceneShot(sc, bq); await wait(Math.max(3500, sc.shots[bq].line.length * 230)); if (!alive(tk)) return; }
+      for (var bq = 0; bq < sc.shots.length; bq++) {
+        sceneShot(sc, bq);
+        // voice：情景字幕由这个人物朗读（12-06 老师：只有字幕不读出来很奇怪）
+        if (sc.voice) { await speak(sc.voice, sc.shots[bq].line); if (!alive(tk)) return; await wait(500); }
+        else await wait(Math.max(3500, sc.shots[bq].line.length * 230));
+        if (!alive(tk)) return;
+      }
       await wait(600);
       document.body.classList.remove("scene", "sdim"); $("#cap").innerHTML = "";
       return;
@@ -783,9 +825,15 @@
     Object.keys(L.cast).forEach(function (w) {
       var el = $("#c-" + w + " img"); if (!el) return;
       var list = L.cast[w].img.slice();
-      function tryNext() { if (!list.length) return; var u = list.shift(); el.src = u; el.dataset.base = (L.cast[w].talk && list.length < L.cast[w].img.length) ? u : ""; }
+      var cw = L.cast[w];
+      // talks：和 img 一一对应的张嘴图（哪张立绘载入成功，就用哪张的张嘴图）；只写 talk 时所有立绘共用
+      function tryNext() {
+        if (!list.length) { el.style.visibility = "hidden"; return; }
+        var k = cw.img.length - list.length, u = list.shift(), t = cw.talks ? cw.talks[k] : cw.talk;
+        el.src = u; el.dataset.base = t ? u : ""; el.dataset.talk = t || "";
+        if (t) { var pre = new Image(); pre.onerror = function () { if (el.dataset.talk === t) { el.dataset.talk = ""; el.dataset.base = ""; } }; pre.src = t; }
+      }
       el.onerror = tryNext; el.onload = function () { el.onerror = null; el.onload = null; }; tryNext();
-      if (L.cast[w].talk) { var pre = new Image(); pre.src = L.cast[w].talk; }
     });
   }
   function init() {
