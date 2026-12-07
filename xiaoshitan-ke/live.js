@@ -162,7 +162,22 @@
     document.body.classList.toggle("textv", v.type === "text");
     var pane = $("#stage .text");
     if (pane) { var fs = 2.4, sg = $("#stage"); pane.style.fontSize = fs + "vw"; while ((pane.scrollHeight > sg.clientHeight || pane.scrollWidth > sg.clientWidth + 2) && fs > 1.1) { fs -= 0.05; pane.style.fontSize = fs + "vw"; } }
+    fitStage();
   }
+  // 12-07：中间这一栏的高度＝顶栏下沿到对话框上沿；内容放不下就整体缩小，不压对话框
+  function fitStage() {
+    var sg = $("#stage"), sb = $("#sub"); if (!sg) return;
+    var vh = window.innerHeight / 100, top = 8.5 * vh;
+    var bottom = (sb && sb.className !== "empty" && sb.offsetHeight) ? sb.getBoundingClientRect().top - 1.4 * vh : window.innerHeight - 3 * vh;
+    sg.style.height = Math.max(20 * vh, bottom - top) + "px";
+    var pane = $("#stage .text");
+    if (pane) { var fs = 2.4; pane.style.fontSize = "2.4vw"; while ((pane.scrollHeight > sg.clientHeight || pane.scrollWidth > sg.clientWidth + 2) && fs > 1.0) { fs -= 0.05; pane.style.fontSize = fs + "vw"; } }
+    Array.prototype.forEach.call(sg.children, function (c) {
+      c.style.scale = ""; c.style.maxHeight = "none"; var need = Math.max(c.offsetHeight, c.scrollHeight), w = c.offsetWidth, k = Math.min(1, (sg.clientHeight - 4) / need, (sg.clientWidth + 2) / w);
+      if (k < 0.999) { c.style.transformOrigin = "center center"; c.style.scale = Math.max(0.45, k).toFixed(3); }   // 用 scale 属性，不和入场动画的 transform 打架
+    });
+  }
+  window.addEventListener("resize", fitStage);
   function stepOf(qid) { for (var i = 0; i < steps.length; i++) if (steps[i].stu && steps[i].stu.qid === qid) return steps[i]; return null; }
   function drawMood() {
     if (!mood.length) { $("#mood").innerHTML = ""; return; }
@@ -175,9 +190,10 @@
     });
   }
   function sub(who, text) {
-    if (!who || !text) { $("#sub").className = "empty"; return; }
+    if (!who || !text) { $("#sub").className = "empty"; fitStage(); return; }
     $("#sub").className = "";
     $("#sub").innerHTML = '<div class="nm">' + L.cast[who].name + '</div><div class="ln">' + esc(text) + "</div>";
+    fitStage();
   }
 
   /* ---------- 同步给学生 ---------- */

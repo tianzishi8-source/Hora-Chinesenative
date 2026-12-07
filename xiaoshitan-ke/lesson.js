@@ -29,8 +29,8 @@ window.LIVE_LESSON = {
   narr: "../xiaoshitan/voice/n",
   cast: {
     hy: { name: "徽音老师", img: ["../chars/teacher_outfit_ancient.webp", "../chars/teacher_outfit_daily.webp"], talk: "../chars/teacher_outfit_ancient_talk.webp" },
-    qx: { name: "清弦", img: ["../chars/qingxian_outfit_ancient_idle.webp", "../chars/qingxian_outfit_ancient.webp"], talk: "../chars/qingxian_outfit_ancient_talk.webp" },
-    cg: { name: "长歌", img: ["../chars/changge_outfit_ancient.webp"], talk: "../chars/changge_outfit_ancient_talk.webp" }
+    qx: { name: "清弦", img: ["../chars/qingxian_outfit_ancient_idle.webp", "../chars/qingxian_outfit_ancient.webp"], talk: "../chars/qingxian_outfit_ancient_talk2.webp" },
+    cg: { name: "长歌", img: ["../chars/changge_outfit_ancient.webp"], talk: "../chars/changge_outfit_ancient_talk2.webp" }
   },
   paras: [
     "从小丘西行百二十步，隔篁竹，闻水声，如鸣佩环，心乐之。伐竹取道，下见小潭，水尤清冽。全石以为底，近岸，卷石底以出，为坻，为屿，为嵁，为岩。青树翠蔓，蒙络摇缀，参差披拂。",

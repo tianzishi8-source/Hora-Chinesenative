@@ -35,8 +35,8 @@ window.LIVE_LESSON = {
   narr: "../maiqi/voice/n",
   cast: {
     hy: { name: "徽音老师", img: ["../chars/teacher_outfit_daily.webp?v=3"], talk: "../chars/teacher_outfit_daily_talk.webp?v=3" },
-    qx: { name: "清弦", img: ["../chars/qingxian_outfit_daily_idle.webp?v=3", "../chars/qingxian_outfit_daily.webp?v=3"], talk: "../chars/qingxian_outfit_daily_talk.webp?v=3" },
-    cg: { name: "长歌", img: ["../chars/changge_outfit_daily_base.webp?v=3", "../chars/changge_outfit_daily.webp?v=3"], talk: "../chars/changge_outfit_daily_talk.webp?v=3" },
+    qx: { name: "清弦", img: ["../chars/qingxian_outfit_daily_idle.webp?v=3", "../chars/qingxian_outfit_daily.webp?v=3"], talk: "../chars/qingxian_outfit_daily_talk2.webp?v=1" },
+    cg: { name: "长歌", img: ["../chars/changge_outfit_daily_base.webp?v=3", "../chars/changge_outfit_daily.webp?v=3"], talk: "../chars/changge_outfit_daily_talk2.webp?v=1" },
     della: { name: "德拉", img: ["../chars/della_outfit_1905_idle.webp?v=3"], talk: "../chars/della_outfit_1905_talk.webp?v=3", face: "../chars/della_outfit_1905_idle.webp?v=3" },
     jim: { name: "吉姆", img: ["../chars/jim_outfit_1905_idle.webp?v=3", "../chars/jim_silhouette.webp?v=3"], talks: ["../chars/jim_outfit_1905_talk.webp?v=3", null], face: "../chars/jim_outfit_1905_idle.webp?v=3" },
     teller: { name: "讲故事的人", img: ["../chars/teller_outfit_1905_idle.webp?v=3"], talk: "../chars/teller_outfit_1905_talk.webp?v=3", face: "../chars/teller_outfit_1905_idle.webp?v=3" }

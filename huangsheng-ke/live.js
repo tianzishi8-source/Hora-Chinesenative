@@ -220,16 +220,13 @@
     var pane = $("#stage .text");
     if (pane) { var fs = parseFloat(pane.style.fontSize) || 2.4; pane.style.fontSize = "2.4vw"; fs = 2.4; while ((pane.scrollHeight > sg.clientHeight || pane.scrollWidth > sg.clientWidth + 2) && fs > 1.0) { fs -= 0.05; pane.style.fontSize = fs + "vw"; } }
     Array.prototype.forEach.call(sg.children, function (c) {
-      c.style.transform = ""; var need = c.offsetHeight, w = c.offsetWidth, k = Math.min(1, (sg.clientHeight - 4) / need, (sg.clientWidth + 2) / w);
-      if (k < 0.999) { c.style.transformOrigin = "center center"; c.style.transform = "scale(" + Math.max(0.5, k).toFixed(3) + ")"; }
+      c.style.scale = ""; c.style.maxHeight = "none"; var need = Math.max(c.offsetHeight, c.scrollHeight), w = c.offsetWidth, k = Math.min(1, (sg.clientHeight - 4) / need, (sg.clientWidth + 2) / w);
+      if (k < 0.999) { c.style.transformOrigin = "center center"; c.style.scale = Math.max(0.45, k).toFixed(3); }   // 用 scale 属性，不和入场动画的 transform 打架
     });
   }
   window.addEventListener("resize", fitStage);
   // 答案墙、疑问榜：整块放不下时整体缩小
-  function fitBoard() {
-    var box = $("#stage .pane.board");
-    if (box) { box.style.transform = ""; box.style.maxHeight = "none"; var sg2 = $("#stage"), avail = sg2.getBoundingClientRect().bottom - box.getBoundingClientRect().top, need = box.offsetHeight; if (need > avail && avail > 50) { box.style.transformOrigin = "top center"; box.style.transform = "scale(" + Math.max(0.55, avail / need).toFixed(3) + ")"; } }
-  }
+  function fitBoard() { fitStage(); }   // 12-07：统一交给 fitStage（居中缩放，不越过顶栏和对话框）
   var SENT = window.LIVE_SENT ? window.LIVE_SENT(L, 0, L.paras.length - 1) : [];
   var SENTBY = {}; SENT.forEach(function (x) { SENTBY[x.id] = x; });
   function doubtRank(qid) {
