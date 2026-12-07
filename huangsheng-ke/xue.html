@@ -51,12 +51,28 @@ a.path{display:inline-block;margin-top:14px;font-size:22px;padding:14px 24px;bor
 <div id="turn"><b>轮到你了！</b><p id="turnP"></p><small>请站起来，等助教老师示意后再说。</small></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../ketang/roster.js"></script>
-<script>document.write('<script src="lesson-' + (/[?&]d=2/.test(location.search) ? 2 : 1) + '.js?v=16"><\/script>');</script>
+<script>document.write('<script src="lesson-' + (/[?&]d=2/.test(location.search) ? 2 : 1) + '.js?v=17"><\/script>');</script>
 <script src="sync.js?v=2"></script>
 <script>
 (function () {
   var L = window.LIVE_LESSON, S = window.LIVE_SYNC, ROSTER = (window.PROJ_ROSTER || {})[L.klass] || [];
   var KEY = "hora-live-name-" + L.klass, me = null, sid = null, state = null, mine = {}, lastI = null, cdIv = null;
+  /* 12-07 老师：答题时投屏一换页，学生写了一半的答案就没了。
+     现在：边写边存草稿（换页、刷新都不丢）；离开这道题时，写够字数的草稿自动交上；回到这道题，写过的、交过的都还在。 */
+  var draft = {}, curU = null;
+  function dKey(q) { return "hora-live-draft|" + sid + "|" + me + "|" + q; }
+  function loadDraft(q) { if (draft[q]) return draft[q]; try { var x = JSON.parse(localStorage.getItem(dKey(q)) || "null"); if (x) draft[q] = x; return x; } catch (e) { return null; } }
+  function saveDraft(q, c, t) { draft[q] = { c: c, t: t }; try { localStorage.setItem(dKey(q), JSON.stringify(draft[q])); } catch (e) {} }
+  function flushDraft() {
+    var u = curU; curU = null;
+    if (!u || !u.qid || (u.type !== "input" && u.type !== "choicetext")) return;
+    var d = loadDraft(u.qid); if (!d || !d.t) return;
+    var t = String(d.t).trim(), m = mine[u.qid];
+    if (!t || (m && m.t === t && m.c === d.c)) return;
+    if (u.type === "choicetext" && !d.c) return;
+    if (tooShort(u, t)) return;
+    send(u.qid, d.c || null, t, true);
+  }
   // 从弦歌首页进来：按签到账号记住“我是谁”，第一次选过名字以后不用再选
   var HS = null; try { HS = JSON.parse(sessionStorage.getItem("hora-session") || "null"); } catch (e) {}
   var MKEY = HS && HS.name ? "hora-live-map-" + HS.cls + "|" + HS.name : null, NMAP = (window.HORA_NAME_MAP || {})[HS && HS.cls] || {};
@@ -121,7 +137,7 @@ a.path{display:inline-block;margin-top:14px;font-size:22px;padding:14px 24px;bor
     // 倒计时
     if (s.left != null && s.at !== oldAt) countdown(s.left, s.timerTense);
     if (s.left == null && !sameStep) countdown(0);
-    if (!sameStep) { var u0 = s.stu || { type: "wait" }; if (u0.type === "wait" && s.i < 0 && L.preread && L.preread.sheet) { preSheet(); return; } sheetOn = u0.type === "sheet"; draw(u0); }
+    if (!sameStep) { flushDraft(); var u0 = s.stu || { type: "wait" }; if (u0.type === "wait" && s.i < 0 && L.preread && L.preread.sheet) { preSheet(); return; } sheetOn = u0.type === "sheet"; draw(u0); }
   }
   function countdown(left, tense) {
     clearInterval(cdIv); var el = $("#cd");
@@ -173,23 +189,27 @@ a.path{display:inline-block;margin-top:14px;font-size:22px;padding:14px 24px;bor
     else if (u.type === "sheet") { drawSheet(u); return; }
     else if (u.type === "path") h = "<div class='prompt'>" + esc(u.prompt) + "</div><a class='path' href='" + u.href + "'>去自学版 →</a>";
     else if (u.type === "input" || u.type === "choice" || u.type === "choicetext") {
-      var done = mine[u.qid];
+      var done = mine[u.qid], dr = loadDraft(u.qid);
+      if (dr && (!done || dr.t !== done.t || dr.c !== done.c)) done = { c: dr.c || (done && done.c), t: dr.t, draft: !!(done ? (dr.t !== done.t || dr.c !== done.c) : true), sent: !!mine[u.qid] };
       h = "<div class='prompt'>" + esc(u.prompt) + "</div>";
       if (u.opts) h += "<div class='opts'>" + u.opts.map(function (o) { return "<button class='opt" + (done && done.c === o ? " on" : "") + "'>" + esc(o) + "</button>"; }).join("") + "</div>";
       if (u.type !== "choice") {
         if (u.frame) h += "<div class='frame'>" + esc(u.frame) + "</div>";
         h += "<textarea id='tx' rows='2' maxlength='" + (u.max || 60) + "'>" + esc(done && done.t || "") + "</textarea><button class='go' id='go'>提交</button>";
       }
-      h += "<div class='ok' id='ok'>" + (done ? "已提交 ✓ 可以改了再提交" : "") + "</div>";
+      h += "<div class='ok' id='ok'>" + (done ? (done.draft ? "上次写到这里了（还没提交），写完点“提交”。" : "已提交 ✓ 可以改了再提交") : "") + "</div>";
       h += book(u.paras);
     }
     $("#m").innerHTML = h;
-    var choice = mine[u.qid] && mine[u.qid].c || null;
+    curU = u;
+    var choice = (done && done.c) || (mine[u.qid] && mine[u.qid].c) || null;
+    if ($("#tx")) $("#tx").oninput = function () { saveDraft(u.qid, choice, $("#tx").value); };
     Array.prototype.forEach.call(document.querySelectorAll(".opt"), function (b) {
       b.onclick = function () {
         choice = b.textContent;
         Array.prototype.forEach.call(document.querySelectorAll(".opt"), function (x) { x.classList.toggle("on", x === b); });
         if (u.type === "choice") send(u.qid, choice, null);
+        else saveDraft(u.qid, choice, $("#tx") ? $("#tx").value : "");
       };
     });
     if ($("#go")) $("#go").onclick = function () {
@@ -241,11 +261,16 @@ a.path{display:inline-block;margin-top:14px;font-size:22px;padding:14px 24px;bor
       }).catch(function () { $("#ok").textContent = "没交上，再点一次。"; });
     };
   }
-  function send(qid, c, t) {
-    if (!sid) { $("#ok").textContent = "还没连上课堂。"; return; }
-    $("#ok").textContent = "提交中…";
-    S.submit(sid, qid, me, c, t).then(function () { mine[qid] = { c: c, t: t }; $("#ok").textContent = "已提交 ✓ 可以改了再提交"; })
-      .catch(function () { $("#ok").textContent = "没交上，再点一次。"; });
+  var sending = {};
+  function send(qid, c, t, quiet) {
+    var ok = function (m) { var e = $("#ok"); if (e && !quiet) e.textContent = m; };
+    if (!sid) { ok("还没连上课堂。"); return; }
+    var m0 = mine[qid];
+    if (m0 && m0.c === c && (m0.t || null) === (t || null)) { ok("已提交 ✓ 可以改了再提交"); return; }   // 一样的答案不重复交
+    var k = qid + "|" + c + "|" + t; if (sending[k]) return; sending[k] = 1;
+    ok("提交中…");
+    S.submit(sid, qid, me, c, t).then(function () { delete sending[k]; mine[qid] = { c: c, t: t }; ok("已提交 ✓ 可以改了再提交"); })
+      .catch(function () { delete sending[k]; ok("没交上，再点一次。"); });
   }
   if (me && ROSTER.indexOf(me) >= 0) start(); else pickName();
 })();

@@ -145,6 +145,8 @@
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   var vis = null;
   function drawVis(v) {
+    // 12-07：同一步里因为新答案刷新，只换内容，不重播出场动画（答案墙不闪）
+    var st0 = $("#stage"); if (st0) st0.classList.toggle("noanim", !v);
     if (v) vis = v;
     v = vis; if (!v) return;
     document.body.classList.toggle("dark", v.type === "dark");
