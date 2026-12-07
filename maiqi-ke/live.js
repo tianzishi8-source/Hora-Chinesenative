@@ -580,7 +580,7 @@
     if (!txt) return "none";
     var body = String(txt).split("思路")[0], m = body.match(/(\d+)\s*段/) || body.match(/第\s*(\d+)/) || body.match(/^\s*(\d+)/);
     if (!m) return "no";
-    var k = +m[1] - 1, q = body.replace(/第?\s*\d+\s*段?/g, "").replace(/[\s“”"'‘’「」：:，,。.、！？!?；;（）()…—\-＿_]/g, "");
+    var k = (L.ourNo ? L.ourNo(+m[1]) : +m[1]) - 1, q = body.replace(/第?\s*\d+\s*段?/g, "").replace(/[\s“”"'‘’「」：:，,。.、！？!?；;（）()…—\-＿_]/g, "");
     if (q.length < 3) return "no";
     var paras = [k - 1, k, k + 1].filter(function (i) { return i >= 0 && i < L.paras.length; }).map(function (i) { return L.paras[i].replace(/[\s“”"'‘’「」：:，,。.、！？!?；;（）()…—\-]/g, ""); }).join("|");
     var n = q.length >= 4 ? 4 : 3;

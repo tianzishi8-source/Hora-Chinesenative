@@ -51,7 +51,7 @@ a.path{display:inline-block;margin-top:14px;font-size:22px;padding:14px 24px;bor
 <div id="turn"><b>轮到你了！</b><p id="turnP"></p><small>请站起来，等助教老师示意后再说。</small></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../ketang/roster.js"></script>
-<script>document.write('<script src="lesson-' + (/[?&]d=2/.test(location.search) ? 2 : 1) + '.js?v=16"><\/script>');</script>
+<script>document.write('<script src="lesson-' + (/[?&]d=2/.test(location.search) ? 2 : 1) + '.js?v=17"><\/script>');</script>
 <script src="sync.js?v=2"></script>
 <script>
 (function () {
@@ -155,7 +155,7 @@ a.path{display:inline-block;margin-top:14px;font-size:22px;padding:14px 24px;bor
     return "<div class='paras'>" + h + "</div>";
   }
   // 12-06 老师：设备上不放课文，学生看纸质课本；这里只提示看哪几段
-  function book(r) { if (!r) return ""; var a = r[0] + 1, b = r[r.length - 1] + 1; return "<div class='book'>📖 看课本：第 " + (a === b ? a : a + "–" + b) + " 段</div>"; }
+  function book(r) { if (!r) return ""; var bn = L.bookNo || function (n) { return n; }, a = bn(r[0] + 1), b = bn(r[r.length - 1] + 1); return "<div class='book'>📖 看课本：第 " + (a === b ? a : a + "–" + b) + " 段</div>"; }
   // 不许只交标点、乱打：去掉标点和空格后，至少 min 个字（默认 6；答案本来就短的题，课件里把 min 设小）
   function tooShort(u, t) {
     var need = u.min != null ? u.min : 6, c = t.replace(/[\s\p{P}\p{S}＿_]/gu, "");
