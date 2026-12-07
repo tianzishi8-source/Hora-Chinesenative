@@ -25,12 +25,18 @@
       AC = AC || new (window.AudioContext || window.webkitAudioContext)();
       if (AC.state === "suspended") AC.resume();
       if (!master) {
-        master = AC.createGain(); var comp = AC.createDynamicsCompressor();
-        comp.threshold.value = -14; comp.knee.value = 8; comp.ratio.value = 6; comp.attack.value = 0.004; comp.release.value = 0.2;
-        master.connect(comp); comp.connect(AC.destination);
+        // 12-07 老师：音量调大没用。原来是先加增益再压缩，调大的部分被压缩器吃掉了。
+        // 现在：人声 → 轻压缩（让轻重更平）→ 音量（滑块，真正放大）→ 限幅器（防爆音）→ 喇叭
+        var comp = AC.createDynamicsCompressor();
+        comp.threshold.value = -24; comp.knee.value = 10; comp.ratio.value = 3; comp.attack.value = 0.005; comp.release.value = 0.25;
+        master = AC.createGain();
+        var lim = AC.createDynamicsCompressor();
+        lim.threshold.value = -1.5; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = 0.001; lim.release.value = 0.1;
+        comp.connect(master); master.connect(lim); lim.connect(AC.destination);
+        master._in = comp;
       }
       master.gain.value = SET.vol;
-      return master;
+      return master._in;
     } catch (e) { return null; }
   }
   function playClip(src, rate) {

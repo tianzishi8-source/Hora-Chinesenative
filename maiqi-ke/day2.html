@@ -55,7 +55,7 @@ try { var _hs = sessionStorage.getItem("hora-session"), _ht = sessionStorage.get
 <div class="dlg" id="jumpDlg"><h3>跳到哪个环节？</h3><div class="bt" id="jumpBt"></div></div>
 <div class="dlg" id="setDlg"><h3>播放设置（这台电脑会记住）</h3>
   <div class="setrow"><label><input type="checkbox" id="sAuto"> 自动播放（需要助教老师时，主讲老师会请你点“继续”）</label></div>
-  <div class="setrow">人声音量 <input type="range" id="sVol" min="100" max="300" step="10"> <span id="lVol"></span></div>
+  <div class="setrow">人声音量 <input type="range" id="sVol" min="100" max="400" step="10"> <span id="lVol"></span></div>
   <div class="setrow">配音语速 <input type="range" id="sRate" min="80" max="130" step="5"> <span id="lRate"></span></div>
   <div class="setrow">背景音 <input type="range" id="sAmb" min="0" max="40" step="1"> <span id="lAmb"></span></div>
   <div class="setrow"><label><input type="checkbox" id="sPv"> 预览审课时也放配音</label></div>
@@ -84,7 +84,7 @@ try { var _hs = sessionStorage.getItem("hora-session"), _ht = sessionStorage.get
 <script src="lesson-2.js?v=9"></script>
 <script src="voice/index.js?v=1206d"></script>
 <script src="sync.js?v=2"></script>
-<script src="live.js?v=22"></script>
+<script src="live.js?v=23"></script>
 <script>document.getElementById("stuUrl").textContent = location.href.replace(/[^/]*$/, "") + "xue.html?d=2";</script>
 </body>
 </html>
