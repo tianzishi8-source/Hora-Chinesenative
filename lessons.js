@@ -67,6 +67,18 @@ window.HORA_LESSONS = [
       { label: "课后：期末复习", folder: "fuxi8", desc: "第 1 天：《黄生借书说》理解题，还有选做的可辩问题和仿写。" }
     ],
     pic: "huangsheng-ke/img/hs-garden.webp", picAlt: "示意画：院中竹席上摊着书" },
+  { id: "g8-gushi-ke", folder: "gushi-ke", grade: 8, title: "古诗课", author: "敕勒歌 · 使至塞上 · 凉州词 · 从军行",
+    blurb: "两节课，每人用自己的设备，各走各的；走到“小组关”停下，等组员到齐一起讨论，合写一份交上大屏。",
+    open: 1, total: 1, unit: "课时",
+    /* 12-07 老师定：第 2、3 节古诗课改成“个人设备＋小组讨论”；老师开课后学生在弦歌会自动弹出“进入课堂” */
+    chooseLead: "上课时老师开了大屏，弦歌会自动弹出“进入课堂”；也可以在这里选。",
+    choose: [
+      { label: "第一节 · 学生", folder: "gushi-ke/xue.html?d=1", desc: "《敕勒歌》《使至塞上》" },
+      { label: "第二节 · 学生", folder: "gushi-ke/xue.html?d=2", desc: "《凉州词》《从军行》" },
+      { teacher: true, label: "大屏 · 第一节（老师用）", folder: "gushi-ke/index.html?d=1", desc: "分组、开始上课、看进度、放行、看各组答案。" },
+      { teacher: true, label: "大屏 · 第二节（老师用）", folder: "gushi-ke/index.html?d=2", desc: "同上。" }
+    ],
+    pic: "yuanye/img/cl-grass.webp", picAlt: "示意画：阴山下的草原" },
   { id: "g8-yuanye", folder: "yuanye", grade: 8, title: "原野放歌", author: "古诗四首",
     blurb: "第五单元的四首诗：《敕勒歌》《使至塞上》《凉州词》《从军行》。天地这么大，人在里面是什么感觉？守在玉门关外的人，心里是豪迈还是悲愤？每天一首，读懂、背下、默写。",
     open: 4, total: 4,

@@ -1,0 +1,309 @@
+/* 古诗课 · 学生页：各走各的，遇“小组关”停下等组员。
+ * 步骤类型（lesson-*.js 的 steps）：
+ *   say  {who:"hy|cg|qx", text, bg}            人物说一句
+ *   poem {p}                                    读诗：点虚线词看注释，“听范读”（戴耳机）
+ *   mc   {id,q,opts,a,ex}                       单选：错一次再想，错两次亮答案（同自学引擎）
+ *   write{id,q,min,ph}                          自己写一两句（有字数下限），交上去，小组关里给组员看
+ *   fill {id,items:[{pre,ans,post}],quiz}       默写填空
+ *   gate {id,q,see:[写的题 id],min,tip}         小组关：全组到齐（或老师在大屏点“放行”）才打开；合写一份交给大屏
+ *   note {how,what}                             抄笔记到课本
+ *   end  {text}
+ * 数据都写进 live_answers：@pos（走到第几步）、@at:小组关、各题 id、G:小组关（本组答案，student＝组名，choice＝执笔人）。 */
+(function () {
+  "use strict";
+  var L = window.GK_LESSON, S = window.LIVE_SYNC, ROSTER = (window.PROJ_ROSTER || {})[L.klass] || [];
+  var PREVIEW = /[?&]preview=1/.test(location.search);
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function el(html) { var d = document.createElement("div"); d.innerHTML = html; return d.firstElementChild; }
+  function norm(s) { return String(s || "").replace(/[\s，。、；：！？,.;:!?“”"'‘’（）()《》—…·]/g, ""); }
+  function clen(s) { return norm(s).length; }
+  var WHO = {
+    hy: { name: "徽音老师", img: "../yuanye/img/huiyin.webp", pos: "50% 30%", size: "cover" },
+    cg: { name: "长歌", img: "../chars/changge_outfit_ancient.webp", pos: "50% 9%", size: "330%" },
+    qx: { name: "清弦", img: "../chars/qingxian_outfit_ancient_idle.webp", pos: "48% 12%", size: "330%" }
+  };
+
+  var KEY = "gk-me-" + L.klass, me = null, sid = null, sess = null, rows = [], idx = 0, mine = {}, view = null;
+  var HS = null; try { HS = JSON.parse(sessionStorage.getItem("hora-session") || "null"); } catch (e) {}
+  var NMAP = (window.HORA_NAME_MAP || {})[HS && HS.cls] || {};
+  try { me = (HS && NMAP[HS.name]) || localStorage.getItem(KEY); } catch (e) {}
+  if (me && ROSTER.length && ROSTER.indexOf(me) < 0) me = null;
+
+  // ---------- 数据 ----------
+  function send(qid, choice, txt) {
+    var row = { session: sid, qid: qid, student: (qid.indexOf("G:") === 0 ? (myGroup() || me) : me), choice: choice == null ? null : String(choice), txt: txt == null ? null : String(txt), id: "local" + Date.now() };
+    if (PREVIEW || !sid) { rows.push(row); onRow(row); return Promise.resolve(); }
+    return S.submit(sid, qid, row.student, row.choice, row.txt).catch(function () { toast("网络不稳，没交上，再点一次"); throw 0; });
+  }
+  function store() { try { localStorage.setItem("gk-st-" + sid + "-" + me, JSON.stringify({ idx: idx, mine: mine })); } catch (e) {} }
+  function restore() { try { var x = JSON.parse(localStorage.getItem("gk-st-" + sid + "-" + me) || "null"); if (x) { idx = x.idx || 0; mine = x.mine || {}; } } catch (e) {} }
+  function groups() { return (sess && sess.state && sess.state.groups) || {}; }
+  function myGroup() { var g = groups(); for (var k in g) if ((g[k] || []).indexOf(me) >= 0) return k; return null; }
+  function members() { var g = myGroup(); return g ? groups()[g] : [me]; }
+  function released(gid) { var r = sess && sess.state && sess.state.release; return !!(r && r[gid + "|" + myGroup()]); }
+  function arrived(gid) { var s = {}; s[me] = 1; rows.forEach(function (r) { if (r.qid === "@at:" + gid) s[r.student] = 1; }); return s; }
+  function groupAns(gid) { var g = myGroup() || me, x = null; rows.forEach(function (r) { if (r.qid === "G:" + gid && r.student === g) x = r; }); return x; }
+
+  function toast(t) { var d = el("<div style='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2f2a24;color:#fff;padding:10px 18px;border-radius:99px;z-index:30;font-family:sans-serif'>" + esc(t) + "</div>"); document.body.appendChild(d); setTimeout(function () { d.remove(); }, 2600); }
+
+  // ---------- 进课堂 ----------
+  function pickName() {
+    $("#m").innerHTML = "<div class='card'><div class='q'>选你自己的名字：</div><div class='names'>" + ROSTER.map(function (n) { return "<button>" + esc(n) + "</button>"; }).join("") + "</div></div>";
+    Array.prototype.forEach.call(document.querySelectorAll(".names button"), function (b) {
+      b.onclick = function () { me = b.textContent; try { localStorage.setItem(KEY, me); } catch (e) {} join(); };
+    });
+  }
+  function join() {
+    head();
+    if (PREVIEW) { sid = "preview"; sess = { state: { groups: {} } }; mine = {}; idx = 0; go(0); return; }
+    $("#m").innerHTML = "<div class='wait'>等老师开始上课……<br><small>老师在大屏上点“开始上课”以后，这里会自动进入。</small></div>";
+    var tries = 0;
+    (function look() {
+      S.latestLive(L.id).then(function (row) {
+        if (!row) { if (++tries < 400) setTimeout(look, 4000); return; }
+        sess = row; sid = row.id; restore();
+        S.onSession(sid, function (n) { sess = n; head(); if (view && view.refresh) view.refresh(); if (n.state && n.state.ended) toast("老师宣布下课了"); });
+        S.onAnswer(sid, function (r) { rows.push(r); onRow(r); });
+        S.answers(sid).then(function (all) {
+          rows = all || [];
+          rows.forEach(function (r) { if (r.student === me && r.qid === "@pos") { var n = parseInt(r.choice, 10); if (n > idx) idx = n; } });
+          go(Math.min(idx, L.steps.length - 1));
+        });
+      }).catch(function () { setTimeout(look, 5000); });
+    })();
+  }
+  function onRow(r) { if (view && view.refresh && (r.qid.indexOf("@at:") === 0 || r.qid.indexOf("G:") === 0 || (view.see && view.see.indexOf(r.qid) >= 0))) view.refresh(); }
+  function head() {
+    var g = sess && myGroup();
+    $("#top").innerHTML = "<span class='t'>" + esc(L.title) + "</span>" + (PREVIEW ? "<span class='chip' style='background:#e8b45a;color:#2f2a24'>试课</span>" : "") +
+      "<span class='grow'></span>" + (me ? "<span class='chip'>" + esc(me) + (g ? " · " + esc(g) : "") + "</span>" : "") +
+      "<span class='bar'><i style='width:" + Math.round(100 * idx / (L.steps.length - 1)) + "%'></i></span>";
+  }
+
+  // ---------- 走步 ----------
+  var lastBg = null;
+  function setBg(st) {
+    var p = st.bg || st.p, bg = p && L.poems[p] ? L.poems[p].bg : null;
+    if (!bg) bg = lastBg; if (!bg) { var k = Object.keys(L.poems)[0]; bg = L.poems[k].bg; }
+    lastBg = bg; $("#bg").style.backgroundImage = "url('" + bg + "')";
+  }
+  function go(i) {
+    stopAudio();
+    idx = Math.max(0, Math.min(i, L.steps.length - 1)); store(); head();
+    var st = L.steps[idx]; setBg(st); view = null;
+    if (!PREVIEW && sid) S.submit(sid, "@pos", me, idx + ":" + Date.now(), st.label || st.t).catch(function () {});   // 带时间：连着点很快时，大屏按时间取最新的一条
+    var m = $("#m"); m.innerHTML = "";
+    (R[st.t] || R.say)(st, m);
+    window.scrollTo(0, 0);
+  }
+  function nextBtn(box, label, enabled) {
+    var b = el("<button class='go'>" + (label || "继续 ▸") + "</button>"); b.disabled = enabled === false;
+    b.onclick = function () { go(idx + 1); }; box.appendChild(b); return b;
+  }
+  function backBtn(box) { if (idx === 0) return; var b = el("<button class='go sec' style='margin-right:10px'>◂ 上一步</button>"); b.onclick = function () { go(idx - 1); }; box.insertBefore(b, box.firstChild); }
+
+  var audio = null;
+  function stopAudio() { if (audio) { audio.pause(); audio = null; } }
+  function playSeq(list, btn) {
+    if (audio) { stopAudio(); btn.textContent = "🎧 听范读"; return; }
+    var k = 0; btn.textContent = "■ 停";
+    (function one() { if (k >= list.length) { audio = null; btn.textContent = "🎧 听范读"; return; } audio = new Audio(list[k++]); audio.onended = one; audio.play().catch(function () { audio = null; btn.textContent = "🎧 听范读"; }); })();
+  }
+
+  var R = {};
+  R.say = function (st, m) {
+    var w = WHO[st.who] || WHO.hy;
+    var c = el("<div class='card'><div class='who'><div class='av' style=\"background-image:url('" + w.img + "');background-position:" + w.pos + ";background-size:" + w.size + "\"></div><div><div class='nm'>" + w.name + "</div><div class='tx'>" + esc(st.text) + "</div></div></div><div class='row nav'></div></div>");
+    m.appendChild(c); var nav = $(".nav", c); backBtn(nav); nextBtn(nav);
+  };
+  R.poem = function (st, m) {
+    var P = L.poems[st.p], keys = Object.keys(P.gloss).sort(function (a, b) { return b.length - a.length; }), used = {};
+    var lines = P.lines.map(function (ln) {
+      var parts = [{ s: ln }];
+      keys.forEach(function (k) {
+        if (used[k]) return;
+        for (var i = 0; i < parts.length; i++) {
+          if (parts[i].k) continue; var j = parts[i].s.indexOf(k); if (j < 0) continue;
+          var a = parts[i].s.slice(0, j), b = parts[i].s.slice(j + k.length);
+          parts.splice(i, 1, { s: a }, { s: k, k: k }, { s: b }); used[k] = 1; break;
+        }
+      });
+      return "<div class='ln'>" + parts.map(function (p) { return p.k ? "<span class='g' data-k='" + esc(p.k) + "'>" + esc(p.s) + "</span>" : esc(p.s); }).join("") + "</div>";
+    }).join("");
+    var c = el("<div class='card poem'><div class='lab'>" + esc(st.label || "") + "</div><h2>" + esc(P.title) + "</h2><div class='au'>" + esc(P.author) + "</div>" + lines +
+      "<div class='gl'></div><div class='src'>" + esc(P.source) + "</div>" + (st.tip ? "<div class='tip'>" + esc(st.tip) + "</div>" : "") +
+      "<div class='row nav' style='justify-content:center'><button class='go sec au2'>🎧 听范读</button></div></div>");
+    m.appendChild(c);
+    Array.prototype.forEach.call(c.querySelectorAll(".g"), function (s) { s.onclick = function () { $(".gl", c).textContent = s.dataset.k + "：" + P.gloss[s.dataset.k]; }; });
+    $(".au2", c).onclick = function () { playSeq(P.audio, this); };
+    var nav = $(".nav", c); backBtn(nav); nextBtn(nav);
+  };
+  R.mc = function (st, m) {
+    var c = el("<div class='card'><div class='lab'>" + esc(st.label || "选一选") + "</div><div class='q'>" + esc(st.q) + "</div><div class='opts'></div><div class='fb'></div><div class='row nav'></div></div>");
+    m.appendChild(c);
+    var box = $(".opts", c), tries = 0, done = !!mine[st.id], nb;
+    st.opts.forEach(function (o, i) {
+      var b = el("<button>" + "ABCD"[i] + "．" + esc(o) + "</button>"); box.appendChild(b);
+      b.onclick = function () {
+        if (done) return; tries++;
+        if (i === st.a) { b.className = "ok"; finish(true); }
+        else if (tries < 2) { b.className = "no"; b.disabled = true; $(".fb", c).innerHTML = "<div class='ex' style='border-color:#b23a2a;background:#fbeeec'>再想想，回到诗里看看。</div>"; }
+        else { b.className = "no"; box.children[st.a].className = "ok"; finish(false); }
+      };
+    });
+    function finish(ok) {
+      done = true; mine[st.id] = { ok: ok, t: tries }; store();
+      Array.prototype.forEach.call(box.children, function (x) { x.disabled = true; });
+      $(".fb", c).innerHTML = "<div class='ex'>" + (ok ? "对。" : "正确答案是 " + "ABCD"[st.a] + "。") + esc(st.ex) + "</div>";
+      send(st.id, ok ? "对" : "错", "试了 " + tries + " 次").catch(function () {});
+      nb.disabled = false;
+    }
+    var nav = $(".nav", c); backBtn(nav); nb = nextBtn(nav, null, done);
+    if (done) { box.children[st.a].className = "ok"; Array.prototype.forEach.call(box.children, function (x) { x.disabled = true; }); $(".fb", c).innerHTML = "<div class='ex'>" + esc(st.ex) + "</div>"; }
+  };
+  function writer(c, key, min, ph, prev) {
+    var ta = $("textarea", c), cnt = $(".cnt", c);
+    var dk = "gk-dr-" + sid + "-" + me + "-" + key;
+    try { ta.value = localStorage.getItem(dk) || prev || ""; } catch (e) { ta.value = prev || ""; }
+    ta.placeholder = ph || "";
+    function upd() { var n = clen(ta.value); cnt.textContent = "已写 " + n + " 字" + (n < min ? "（至少 " + min + " 字）" : ""); cnt.className = "cnt" + (n < min ? " short" : ""); try { localStorage.setItem(dk, ta.value); } catch (e) {} return n >= min; }
+    ta.oninput = function () { var ok = upd(); c.dispatchEvent(new CustomEvent("len", { detail: ok })); };
+    upd(); return ta;
+  }
+  R.write = function (st, m) {
+    var c = el("<div class='card'><div class='lab'>" + esc(st.label || "写一写") + "</div><div class='q'>" + esc(st.q) + "</div><textarea></textarea><div class='row'><span class='cnt'></span><span style='flex:1'></span><button class='go sub'>交上去</button></div><div class='fb'></div><div class='row nav'></div></div>");
+    m.appendChild(c);
+    var ta = writer(c, st.id, st.min, st.ph, mine[st.id] && mine[st.id].t), sub = $(".sub", c), nav = $(".nav", c), nb;
+    function can() { sub.disabled = clen(ta.value) < st.min; }
+    c.addEventListener("len", can); can();
+    sub.onclick = function () {
+      var t = ta.value.trim(); sub.disabled = true;
+      send(st.id, null, t).then(function () { mine[st.id] = { t: t }; store(); $(".fb", c).innerHTML = "<div class='ex'>交好了。到小组关的时候，组员能看到你写的这一句。</div>"; nb.disabled = false; sub.textContent = "改了再交"; can(); }).catch(function () { can(); });
+    };
+    backBtn(nav); nb = nextBtn(nav, null, !!mine[st.id]);
+    if (mine[st.id]) sub.textContent = "改了再交";
+  };
+  function fillBox(items, onDone, quiz, prev) {
+    var c = el("<div></div>");
+    items.forEach(function (it, k) {
+      var w = Math.max(3, it.ans.length) * 1.15 + 1;
+      c.appendChild(el("<div class='fl'>" + esc(it.pre || "") + "<input data-k='" + k + "' style='width:" + w + "em' autocomplete='off'>" + esc(it.post || "") + "<span class='rt'></span></div>"));
+    });
+    var bt = el("<div class='row'><button class='go chk'>检查</button></div>"); c.appendChild(bt);
+    var ins = c.querySelectorAll("input");
+    if (prev) prev.forEach(function (v, k) { if (ins[k]) ins[k].value = v; });
+    $(".chk", c).onclick = function () {
+      var right = 0, got = [];
+      items.forEach(function (it, k) {
+        var v = ins[k].value, ok = norm(v) === norm(it.ans), rt = ins[k].parentNode.querySelector(".rt");
+        got.push(v); if (ok) right++;
+        rt.className = "rt " + (ok ? "ok" : "no"); rt.textContent = ok ? "✓" : "✗ " + it.ans;
+        ins[k].disabled = true;
+      });
+      this.remove(); onDone(right, got);
+    };
+    return c;
+  }
+  R.fill = function (st, m) {
+    var c = el("<div class='card'><div class='lab'>" + esc(st.label || "默写") + "</div><div class='q'>" + (st.quiz ? "不看课本，填出下面的句子。只能检查一次。" : "不看课本，把空填上，再点“检查”。错字要算错。") + "</div><div class='fbx'></div><div class='fb'></div><div class='row nav'></div></div>");
+    m.appendChild(c);
+    var nav = $(".nav", c), nb;
+    function mount() {
+      $(".fbx", c).innerHTML = "";
+      $(".fbx", c).appendChild(fillBox(st.items, function (right, got) {
+        mine[st.id] = { r: right, got: got }; store();
+        send(st.id, right + "/" + st.items.length, got.join(" | ")).catch(function () {});
+        $(".fb", c).innerHTML = "<div class='ex'>对了 " + right + " / " + st.items.length + "。" + (right < st.items.length ? "把错的那句在本子上写三遍。" : "全对！") + "</div>";
+        if (!st.quiz && right < st.items.length) { var again = el("<button class='go sec' style='margin-top:10px'>再默一遍</button>"); again.onclick = function () { $(".fb", c).innerHTML = ""; mount(); }; $(".fb", c).appendChild(again); }
+        nb.disabled = false;
+      }, st.quiz));
+    }
+    mount(); backBtn(nav); nb = nextBtn(nav, null, !!mine[st.id]);
+    if (st.quiz && mine[st.id]) { $(".fbx", c).innerHTML = "<div class='ex'>你已经做过了：对了 " + mine[st.id].r + " / " + st.items.length + "。</div>"; }
+  };
+  // 等组员时的默写小练：从已经读过的诗里随机挖空
+  function drillLine() {
+    var ps = []; for (var i = 0; i <= idx; i++) { var s = L.steps[i]; if (s.t === "poem" && ps.indexOf(s.p) < 0) ps.push(s.p); }
+    if (!ps.length) ps = Object.keys(L.poems);
+    var P = L.poems[ps[Math.floor(Math.random() * ps.length)]];
+    var all = []; P.lines.forEach(function (ln) { ln.split(/[，。]/).forEach(function (x) { if (x.length >= 3) all.push(x); }); });
+    var full = all[Math.floor(Math.random() * all.length)], lines = P.lines.join(""), at = lines.indexOf(full);
+    var before = lines.slice(0, at).split(/[，。]/).filter(Boolean).pop() || "", after = lines.slice(at + full.length).replace(/^[，。]/, "").split(/[，。]/)[0] || "";
+    var useBefore = Math.random() < .5 && before;
+    return { title: P.title, item: useBefore ? { pre: before + "，", ans: full, post: "。" } : { ans: full, post: after ? "，" + after + "。" : "。" } };
+  }
+  R.gate = function (st, m) {
+    var gid = st.id;
+    if (!PREVIEW && sid && !rows.some(function (r) { return r.qid === "@at:" + gid && r.student === me; })) send("@at:" + gid, null, null).catch(function () {});
+    var c = el("<div class='card gate'><div class='lab'>" + esc(st.label) + "</div><h3>小组关</h3><div class='mates'></div><div class='body'></div><div class='row nav'></div></div>");
+    m.appendChild(c);
+    var body = $(".body", c), openNow = null, ta = null, nb;
+    view = { see: st.see || [], refresh: draw };
+    var nav = $(".nav", c); backBtn(nav); nb = nextBtn(nav, null, false);
+    function isOpen() { var mem = members(), a = arrived(gid); return PREVIEW ? !!c._pv : (released(gid) || mem.every(function (n) { return a[n]; })); }
+    function draw() {
+      var mem = members(), a = arrived(gid), op = isOpen();
+      $(".mates", c).innerHTML = (myGroup() ? "<b style='margin-right:6px'>" + esc(myGroup()) + "</b>" : "") + mem.map(function (n) { return "<span class='" + (a[n] ? "in" : "") + "'>" + (a[n] ? "✓ " : "… ") + esc(n) + "</span>"; }).join("");
+      if (op !== openNow) { openNow = op; body.innerHTML = ""; if (op) openView(); else waitView(); }
+      else if (op) peers();
+      var ga = groupAns(gid);
+      if (op && ga) { var s = $(".sent", c); if (s) s.innerHTML = "<div class='lab'>本组已交给大屏（" + esc(ga.choice || "") + " 执笔）</div>" + esc(ga.txt); nb.disabled = false; }
+    }
+    function waitView() {
+      body.appendChild(el("<div class='q'>先停在这里，等组员到齐。等的时候练一练默写：</div>"));
+      if (PREVIEW) { var pv = el("<button class='go sec'>（试课）直接打开小组关</button>"); pv.onclick = function () { c._pv = 1; draw(); }; body.appendChild(pv); }
+      var dr = el("<div class='drill'></div>"); body.appendChild(dr);
+      (function one() {
+        dr.innerHTML = ""; var d = drillLine();
+        dr.appendChild(el("<div class='lab'>《" + esc(d.title) + "》</div>"));
+        dr.appendChild(fillBox([d.item], function () { var n = el("<button class='go sec' style='margin-top:8px'>再来一句</button>"); n.onclick = one; dr.appendChild(n); }));
+      })();
+    }
+    function openView() {
+      body.appendChild(el("<div class='q'>" + esc(st.q) + "</div>"));
+      if (st.tip) body.appendChild(el("<div class='tip'>" + esc(st.tip) + "</div>"));
+      body.appendChild(el("<div class='peers'></div>")); peers();
+      body.appendChild(el("<div class='lab' style='margin-top:14px'>本组合写一份（谁来执笔都行，写好了交给大屏）</div>"));
+      var w = el("<div><textarea></textarea><div class='row'><span class='cnt'></span><span style='flex:1'></span><button class='go sub'>交给大屏</button></div></div>"); body.appendChild(w);
+      ta = writer(w, "G" + gid, st.min, "我们组认为……", "");
+      var sub = $(".sub", w); function can() { sub.disabled = clen(ta.value) < st.min; } w.addEventListener("len", can); can();
+      sub.onclick = function () {
+        var t = ta.value.trim(); sub.disabled = true;
+        send("G:" + gid, me, t).then(function () { toast("交上去了，大屏上能看到"); can(); }).catch(function () { can(); });
+      };
+      body.appendChild(el("<div class='sent'>本组还没交。</div>"));
+      var ga = groupAns(gid); if (ga && !clen(ta.value)) { ta.value = ga.txt || ""; ta.oninput(); }
+    }
+    function peers() {
+      var box = $(".peers", c); if (!box) return;
+      var mem = members(), out = [];
+      (st.see || []).forEach(function (q) {
+        mem.forEach(function (n) {
+          var x = null; rows.forEach(function (r) { if (r.qid === q && r.student === n) x = r; });
+          if (n === me && !x && mine[q] && mine[q].t) x = { txt: mine[q].t };
+          if (x && x.txt) out.push("<div class='peer'><b>" + esc(n) + "</b>" + esc(x.txt) + "</div>");
+        });
+      });
+      box.innerHTML = out.length ? "<div class='lab'>组员刚才写的</div>" + out.join("") : "";
+    }
+    draw();
+    if (groupAns(gid)) nb.disabled = false;
+  };
+  R.note = function (st, m) {
+    var c = el("<div class='card note'><div class='lab'>" + esc(st.label || "抄笔记") + "</div><ul>" + st.how.map(function (h) { return "<li>" + esc(h) + "</li>"; }).join("") + "</ul><div class='what'><ul>" + st.what.map(function (h) { return "<li>" + esc(h) + "</li>"; }).join("") + "</ul></div><div class='row nav'></div></div>");
+    m.appendChild(c); var nav = $(".nav", c); backBtn(nav);
+    var b = nextBtn(nav, "我抄好了 ▸", !!mine["note" + idx]);
+    if (!mine["note" + idx]) { var n = 30; b.textContent = "抄完再点（" + n + "）"; var iv = setInterval(function () { n--; if (n <= 0 || !document.body.contains(b)) { clearInterval(iv); b.textContent = "我抄好了 ▸"; b.disabled = false; mine["note" + idx] = 1; store(); } else b.textContent = "抄完再点（" + n + "）"; }, 1000); }
+  };
+  R.end = function (st, m) {
+    var c = el("<div class='card'><div class='who'><div class='av' style=\"background-image:url('" + WHO.hy.img + "');background-position:" + WHO.hy.pos + ";background-size:cover\"></div><div><div class='nm'>徽音老师</div><div class='tx'>" + esc(st.text) + "</div></div></div><div class='row nav'></div></div>");
+    m.appendChild(c); backBtn($(".nav", c));
+    if (!PREVIEW && sid) send("@done", null, null).catch(function () {});
+  };
+
+  // ---------- 开始 ----------
+  if (!ROSTER.length && !PREVIEW) ROSTER = [];
+  if (PREVIEW && !me) me = "试课";
+  if (me) join(); else pickName();
+})();
