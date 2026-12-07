@@ -209,8 +209,22 @@
     document.body.classList.toggle("askon", v.type === "ask");
     var pane = $("#stage .text");
     if (pane) { var fs = 2.4, sg = $("#stage"); pane.style.fontSize = fs + "vw"; while ((pane.scrollHeight > sg.clientHeight || pane.scrollWidth > sg.clientWidth + 2) && fs > 1.1) { fs -= 0.05; pane.style.fontSize = fs + "vw"; } }
-    fitBoard();
+    fitBoard(); fitStage();
   }
+  // 12-07：中间这一栏的高度＝顶栏下沿到对话框上沿；内容放不下就整体缩小，不压对话框
+  function fitStage() {
+    var sg = $("#stage"), sb = $("#sub"); if (!sg) return;
+    var vh = window.innerHeight / 100, top = 8.5 * vh;
+    var bottom = (sb && sb.className !== "empty" && sb.offsetHeight) ? sb.getBoundingClientRect().top - 1.4 * vh : window.innerHeight - 3 * vh;
+    sg.style.height = Math.max(20 * vh, bottom - top) + "px";
+    var pane = $("#stage .text");
+    if (pane) { var fs = parseFloat(pane.style.fontSize) || 2.4; pane.style.fontSize = "2.4vw"; fs = 2.4; while ((pane.scrollHeight > sg.clientHeight || pane.scrollWidth > sg.clientWidth + 2) && fs > 1.0) { fs -= 0.05; pane.style.fontSize = fs + "vw"; } }
+    Array.prototype.forEach.call(sg.children, function (c) {
+      c.style.transform = ""; var need = c.offsetHeight, w = c.offsetWidth, k = Math.min(1, (sg.clientHeight - 4) / need, (sg.clientWidth + 2) / w);
+      if (k < 0.999) { c.style.transformOrigin = "center center"; c.style.transform = "scale(" + Math.max(0.5, k).toFixed(3) + ")"; }
+    });
+  }
+  window.addEventListener("resize", fitStage);
   // 答案墙、疑问榜：整块放不下时整体缩小
   function fitBoard() {
     var box = $("#stage .pane.board");
@@ -271,9 +285,10 @@
     el.classList.remove("on"); void el.offsetWidth; el.classList.add("on"); chime();
   }
   function sub(who, text) {
-    if (!who || !text) { $("#sub").className = "empty"; return; }
+    if (!who || !text) { $("#sub").className = "empty"; fitStage(); return; }
     $("#sub").className = "";
     $("#sub").innerHTML = '<div class="nm">' + L.cast[who].name + '</div><div class="ln">' + esc(text) + "</div>";
+    fitStage();
   }
 
   /* ---------- 同步给学生 ---------- */

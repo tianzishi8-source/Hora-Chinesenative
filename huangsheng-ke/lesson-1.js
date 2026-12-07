@@ -29,9 +29,9 @@ window.LIVE_LESSON = {
   narr: "voice/n",
   cast: {
     hy: { name: "徽音老师", img: ["../chars/teacher_outfit_ancient.webp", "../chars/teacher_outfit_daily.webp"], talk: "../chars/teacher_outfit_ancient_talk.webp" },
-    qx: { name: "清弦", img: ["../chars/qingxian_outfit_ancient_idle.webp", "../chars/qingxian_outfit_ancient.webp"], talk: "../chars/qingxian_outfit_ancient_talk.webp" },
-    cg: { name: "长歌", img: ["../chars/changge_outfit_ancient.webp"], talk: "../chars/changge_outfit_ancient_talk.webp" },
-    ym: { name: "袁枚（随园主人）", img: ["../chars/yuanmei_outfit_qing_idle.webp?v=1"], talk: "../chars/yuanmei_outfit_qing_talk.webp?v=1", face: "../chars/yuanmei_outfit_qing_idle.webp?v=1" }
+    qx: { name: "清弦", img: ["../chars/qingxian_outfit_ancient_idle.webp", "../chars/qingxian_outfit_ancient.webp"], talk: "../chars/qingxian_outfit_ancient_talk2.webp" },
+    cg: { name: "长歌", img: ["../chars/changge_outfit_ancient.webp"], talk: "../chars/changge_outfit_ancient_talk2.webp" },
+    ym: { name: "袁枚（随园主人）", img: ["../chars/yuanmei_outfit_qing_idle.webp?v=1"], talk: "../chars/yuanmei_outfit_qing_talk.webp?v=2", face: "../chars/yuanmei_outfit_qing_idle.webp?v=1" }
   },
   paras: [
     "黄生允修借书。随园主人授以书，而告之曰：",
@@ -47,7 +47,7 @@ window.LIVE_LESSON = {
     { sec: 0, who: "hy", say: "下面的场景是想象的。你们每一个人，都是一个家里很穷、爱读书的年轻人：黄允修，黄生。", vis: { type: "big", text: "你，就是黄生。", small: "清代 · 南京小仓山下的随园（场景是想象的）" } },
     { sec: 0, who: "qx", say: "黄生，听说随园主人袁先生的书，堆满了好几间屋子。你真敢上门开口借？" },
     { sec: 0, who: "cg", say: "敢！我们陪你去。走，敲门！" },
-    { sec: 0, scene: { brief: true, shots: [
+    { sec: 0, scene: { brief: true, voice: "narr", shots: [
       { img: "hs-garden.webp?v=2", line: "黄生允修借书。" },
       { img: "hs-study.webp?v=2", line: "随园主人授以书，而告之曰：" }] }, stu: { type: "wait", prompt: "看投屏：你走进了随园。" } },
     { sec: 0, who: "ym", say: "书，拿去吧。不过，我先说一句：书非借不能读也。", vis: { type: "big", text: "书非借不能读也。", core: true }, bg: "hs-hand.webp?v=2" },
