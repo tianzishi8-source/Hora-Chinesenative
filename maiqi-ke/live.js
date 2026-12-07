@@ -151,6 +151,9 @@
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   var vis = null;
   function drawVis(v) {
+    // 12-07 老师：有的画面“闪来闪去”。学生每交一次答案，整块画面都重画一遍、重新播一遍出场动画。
+    // 现在：换步时才播动画；同一步里因为新答案刷新，只换内容不播动画。
+    var st0 = $("#stage"); if (st0) st0.classList.toggle("noanim", !v);
     if (v) vis = v;
     v = vis; if (!v) return;
     document.body.classList.toggle("dark", v.type === "dark");

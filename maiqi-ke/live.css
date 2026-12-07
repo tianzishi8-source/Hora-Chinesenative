@@ -303,3 +303,4 @@ body.askon #waitBar{display:none}
 .dist.quiz .bar .n{width:3vw}
 .dist.quiz{max-width:50vw}
 .dist.quiz .bar .lb{width:31vw;font-size:1.6vw}
+#stage.noanim .pane,#stage.noanim .pane *{animation:none!important}
