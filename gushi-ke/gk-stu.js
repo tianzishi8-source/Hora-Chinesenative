@@ -132,7 +132,7 @@
   // ---------- 走步 ----------
   var lastBg = null;
   function setBg(st) {
-    var p = st.bg || st.p, bg = p && L.poems[p] ? L.poems[p].bg : null;
+    var p = st.bg || st.p, bg = p && L.poems[p] ? L.poems[p].bg : (p && /^gs-/.test(p) ? "img/" + p + ".webp" : null);
     if (!bg) bg = lastBg; if (!bg) { var k = Object.keys(L.poems)[0]; bg = L.poems[k].bg; }
     lastBg = bg; $("#bg").style.backgroundImage = "url('" + bg + "')";
   }
@@ -275,8 +275,9 @@
     var ps = []; for (var i = 0; i <= idx; i++) { var s = L.steps[i]; if (s.t === "poem" && ps.indexOf(s.p) < 0) ps.push(s.p); }
     if (!ps.length) ps = Object.keys(L.poems);
     var P = L.poems[ps[Math.floor(Math.random() * ps.length)]];
-    // 只在同一句诗里挖空：一句分成前后两半，挖掉其中一半
-    var pairs = []; P.lines.forEach(function (ln) { var parts = ln.replace(/[。，]$/, "").split("，"); for (var k = 0; k + 1 < parts.length; k++) pairs.push([parts[k], parts[k + 1], ln.slice(-1)]); });
+    // 只在同一联里挖空：前半句以“，”结尾，和后半句配成一对，挖掉其中一半
+    var cl = P.lines.join("").match(/[^，。]+[，。]/g) || [], pairs = [];
+    for (var k = 0; k + 1 < cl.length; k++) if (/，$/.test(cl[k])) pairs.push([cl[k].slice(0, -1), cl[k + 1].slice(0, -1), cl[k + 1].slice(-1)]);
     var pr = pairs[Math.floor(Math.random() * pairs.length)], front = Math.random() < .5;
     var item = front ? { ans: pr[0], post: "，" + pr[1] + pr[2] } : { pre: pr[0] + "，", ans: pr[1], post: pr[2] };
     return { title: P.title, item: item };
