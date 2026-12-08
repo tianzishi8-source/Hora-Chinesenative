@@ -26,7 +26,7 @@
   var WHO = {
     hy: { name: "徽音老师", img: "../chars/teacher_outfit_outdoor.webp?v=3", talk: "../chars/teacher_outdoor_talk.webp?v=3", blink: "../chars/teacher_outdoor_blink.webp?v=2", side: "l" },
     cg: { name: "长歌", img: "../chars/changge_outfit_outdoor.webp?v=3", talk: "../chars/changge_outdoor_talk.webp?v=3", blink: "../chars/changge_outdoor_blink.webp?v=2", side: "r" },
-    qx: { name: "清弦", img: "../chars/qingxian_outfit_outdoor.webp?v=3", talk: "../chars/qingxian_outdoor_talk.webp?v=3", blink: "../chars/qingxian_outdoor_blink.webp?v=2", side: "r" }
+    qx: { name: "清弦", img: "../chars/qingxian_outfit_outdoor.webp?v=4", talk: "../chars/qingxian_outdoor_talk.webp?v=3", blink: "../chars/qingxian_outdoor_blink.webp?v=2", side: "r" }
   };
   /* 12-08 老师：
    *  - 换户外装（GPT 出图，头部没动；新图上叠回了原来的脸，说话、眨眼仍用 *_daily_face_* 表情图）。
