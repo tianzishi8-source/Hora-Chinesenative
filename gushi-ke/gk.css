@@ -172,3 +172,20 @@ body.scr{background:#f4ede0;overflow:hidden}
   #dlg{left:2vw;right:2vw;padding:10px 14px}
   #dlg .tx{font-size:17px}
 }
+/* 12-08 老师：“大部分时候人物在画面中可以是半身，像麦琪的礼物一样……合适的时候可以全身”。
+   默认半身（图放大、往下沉，只露上半身）；body.full（步骤写 full:true）时全身。 */
+.fig{height:140vh;bottom:-64vh;transition:filter .3s,transform .3s,opacity .3s,height .5s,bottom .5s,left .5s,right .5s}
+.fig.l{left:calc(13vw - 46.7vh)}.fig.r{right:calc(13vw - 46.7vh)}
+body.full .fig{height:84vh;bottom:-2vh}
+body.full .fig.l{left:calc(12vw - 28vh)}body.full .fig.r{right:calc(12vw - 28vh)}
+.fig.gone{opacity:0;pointer-events:none}
+.fig.on{transform:translateY(-1vh)}
+#top .mute{margin-right:8px}
+@media (max-width:1000px){
+  .fig{height:80vh;bottom:-36vh}
+  .fig.l{left:calc(6vw - 26.7vh)}.fig.r{right:calc(6vw - 26.7vh)}
+  body.full .fig{height:46vh;bottom:-1vh}
+  body.full .fig.l{left:calc(6vw - 15.3vh)}body.full .fig.r{right:calc(6vw - 15.3vh)}
+}
+#top .mute{white-space:nowrap}
+@media (max-width:600px){#top .mute .lb{display:none}#top .mute{padding:4px 10px}}

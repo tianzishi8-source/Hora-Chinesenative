@@ -24,32 +24,51 @@
    * 12-08 老师：运动装像校服，不合适 → 换成日常便装（长歌蓝外套、清弦黄外套，都背着包，像出门研学）。
    * 说话时只叠一层“说话的嘴”（*_daily_face_talk），身体不换图，不会闪。伴学不揭晓答案、不评对错。 */
   var WHO = {
-    hy: { name: "徽音老师", img: "../chars/teacher_outfit_daily.webp", talk: "../chars/teacher_daily_face_talk.webp", blink: "../chars/teacher_daily_face_blink.webp" },
-    cg: { name: "长歌", img: "../chars/changge_outfit_daily.webp", talk: "../chars/changge_daily_face_talk.webp", blink: "../chars/changge_daily_face_blink.webp", side: "l" },
-    qx: { name: "清弦", img: "../chars/qingxian_outfit_daily.webp", talk: "../chars/qingxian_daily_face_talk.webp", blink: "../chars/qingxian_daily_face_blink.webp", side: "r" }
+    hy: { name: "徽音老师", img: "../chars/teacher_outfit_outdoor.webp?v=1", talk: "../chars/teacher_daily_face_talk.webp", blink: "../chars/teacher_daily_face_blink.webp", side: "l" },
+    cg: { name: "长歌", img: "../chars/changge_outfit_outdoor.webp?v=1", talk: "../chars/changge_daily_face_talk.webp", blink: "../chars/changge_daily_face_blink.webp", side: "r" },
+    qx: { name: "清弦", img: "../chars/qingxian_outfit_outdoor.webp?v=1", talk: "../chars/qingxian_daily_face_talk.webp", blink: "../chars/qingxian_daily_face_blink.webp", side: "r" }
   };
-  // ---------- 舞台：人物和对话框 ----------
-  var FIG = {}, talkT = null;
+  /* 12-08 老师：
+   *  - 换户外装（GPT 出图，头部没动；新图上叠回了原来的脸，说话、眨眼仍用 *_daily_face_* 表情图）。
+   *  - “大部分时候人物在画面中可以是半身，像麦琪的礼物一样……合适的时候可以全身”：默认半身；步骤写 full:true 时全身。
+   *  - 徽音老师站左边；右边站长歌或清弦（谁刚说话站谁）。
+   *  - “现在没有配音”：台词都录了音（voice/，Edge 声音同课堂版），顶栏可以静音。 */
+  var FIG = {}, talkT = null, VO = window.LIVE_VOICE || {}, VV = window.LIVE_VOICE_V || "1", aud = null, rightWho = "cg";
+  var MUTE = false; try { MUTE = localStorage.getItem("gk-mute") === "1"; } catch (e) {}
+  function vtext(t) { return (t || "").replace(/（[^）]*）/g, "").replace(/[“”‘’「」《》]/g, "").replace(/——/g, "，").replace(/……/g, "，").replace(/\s+/g, ""); }
+  function hash(s) { var h = 0x811c9dc5; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return ("0000000" + h.toString(16)).slice(-8); }
   function stageInit() {
     var st = $("#stage"); if (!st || st.dataset.ok) return; st.dataset.ok = 1;
-    ["cg", "qx"].forEach(function (k) {
-      var w = WHO[k], f = el("<div class='fig " + w.side + "'><img class='b' src='" + w.img + "' alt=''><img class='t' src='" + w.talk + "' alt=''><img class='k' src='" + w.blink + "' alt=''></div>");
+    ["hy", "cg", "qx"].forEach(function (k) {
+      var w = WHO[k], f = el("<div class='fig " + w.side + (k === "qx" ? " gone" : "") + "'><img class='b' src='" + w.img + "' alt=''><img class='t' src='" + w.talk + "' alt=''><img class='k' src='" + w.blink + "' alt=''></div>");
       st.appendChild(f); FIG[k] = f;
     });
     setInterval(function () { Object.keys(FIG).forEach(function (k) { if (Math.random() < .5) { FIG[k].classList.add("blink"); setTimeout(function () { FIG[k].classList.remove("blink"); }, 160); } }); }, 3200);
   }
-  function speak(who, text, navFn) {
-    stageInit();
+  function stopVoice() { if (aud) { aud.pause(); aud = null; } clearTimeout(talkT); Object.keys(FIG).forEach(function (k) { FIG[k].classList.remove("talk"); }); }
+  function speak(who, text, navFn, full) {
+    stageInit(); stopVoice();
+    document.body.classList.toggle("full", !!full);
     var d = $("#dlg"), w = WHO[who];
-    Object.keys(FIG).forEach(function (k) { FIG[k].classList.toggle("on", k === who); FIG[k].classList.toggle("dim", !!who && k !== who && who !== "hy"); FIG[k].classList.remove("talk"); });
-    clearTimeout(talkT);
+    if (who === "cg" || who === "qx") rightWho = who;
+    FIG.cg.classList.toggle("gone", rightWho !== "cg"); FIG.qx.classList.toggle("gone", rightWho !== "qx");
+    Object.keys(FIG).forEach(function (k) { FIG[k].classList.toggle("on", k === who); FIG[k].classList.toggle("dim", !!who && k !== who); });
     if (!who || !text) { d.className = "off"; d.innerHTML = ""; document.documentElement.style.setProperty("--dh", "0px"); return; }
     d.className = "";
-    d.innerHTML = (who === "hy" ? "<div class='hyav' style=\"background-image:url('" + w.img + "')\"></div>" : "") + "<div class='dt'><div class='nm'>" + w.name + "</div><div class='tx'>" + esc(text) + "</div></div><div class='row nav'></div>";
-    if (FIG[who]) { FIG[who].classList.add("talk"); talkT = setTimeout(function () { FIG[who].classList.remove("talk"); }, Math.min(7000, 260 * text.length)); }
+    d.innerHTML = "<div class='dt'><div class='nm'>" + w.name + "</div><div class='tx'>" + esc(text) + "</div></div><div class='row nav'></div>";
+    var f = FIG[who], key = hash(who + "|" + vtext(text));
+    if (f) f.classList.add("talk");
+    if (VO[key] && !MUTE && !PREVIEW_SILENT) {
+      aud = new Audio("voice/" + key + ".mp3?v=" + VV);
+      aud.onended = function () { if (f) f.classList.remove("talk"); };
+      aud.play().catch(function () { talkT = setTimeout(function () { if (f) f.classList.remove("talk"); }, Math.min(7000, 260 * text.length)); });
+    } else if (f) talkT = setTimeout(function () { f.classList.remove("talk"); }, Math.min(7000, 260 * text.length));
     if (navFn) navFn($(".nav", d)); else $(".nav", d).remove();
     setTimeout(function () { document.documentElement.style.setProperty("--dh", (d.className === "off" ? 0 : d.offsetHeight + window.innerHeight * .02) + "px"); }, 0);
   }
+  var PREVIEW_SILENT = false;
+  function muteBtn() { var b = el("<button class='chip mute'>" + (MUTE ? "🔇<span class='lb'> 已静音</span>" : "🔊<span class='lb'> 有声</span>") + "</button>"); b.onclick = function () { MUTE = !MUTE; try { localStorage.setItem("gk-mute", MUTE ? "1" : "0"); } catch (e) {} if (MUTE) stopVoice(); head(); }; return b; }
+
 
   var KEY = "gk-me-" + L.klass, me = null, sid = null, sess = null, rows = [], idx = 0, mine = {}, view = null;
   var HS = null; try { HS = JSON.parse(sessionStorage.getItem("hora-session") || "null"); } catch (e) {}
@@ -128,6 +147,7 @@
     $("#top").innerHTML = "<span class='t'>" + esc(L.title) + "</span>" + (PREVIEW ? "<span class='chip' style='background:#e8b45a;color:#2f2a24'>试课</span>" : "") +
       "<span class='grow'></span>" + (me ? "<span class='chip'>" + esc(me) + (g ? " · " + esc(g) : "") + "</span>" : "") +
       "<span class='bar'><i style='width:" + Math.round(100 * idx / (L.steps.length - 1)) + "%'></i></span>";
+    $("#top").insertBefore(muteBtn(), $("#top .bar"));
   }
 
   // ---------- 走步 ----------
@@ -138,12 +158,12 @@
     lastBg = bg; $("#bg").style.backgroundImage = "url('" + bg + "')";
   }
   function go(i) {
-    stopAudio();
+    stopAudio(); if (FIG.hy) stopVoice();
     idx = Math.max(0, Math.min(i, L.steps.length - 1)); store(); head();
     var st = L.steps[idx]; setBg(st); view = null;
     if (!PREVIEW && sid) S.submit(sid, "@pos", me, idx + ":" + Date.now(), st.label || st.t).catch(function () {});   // 带时间：连着点很快时，大屏按时间取最新的一条
     var m = $("#m"); m.innerHTML = ""; m.className = st.t === "say" ? "empty" : "";
-    if (st.t !== "say") speak(st.who || null, st.say || null);
+    if (st.t !== "say") speak(st.who || null, st.say || null, null, st.full);
     (R[st.t] || R.say)(st, m);
     $("#m").scrollTop = 0; pull();
   }
@@ -163,7 +183,7 @@
 
   var R = {};
   R.say = function (st, m) {
-    speak(st.who || "hy", st.text, function (nav) { backBtn(nav); nextBtn(nav); });
+    speak(st.who || "hy", st.text, function (nav) { backBtn(nav); nextBtn(nav); }, st.full);
     if (st.note) m.appendChild(el("<div class='scene-note'>" + esc(st.note) + "</div>"));
   };
   R.poem = function (st, m) {
@@ -389,7 +409,7 @@
     if (!mine["note" + idx]) { var n = 30; b.textContent = "抄完再点（" + n + "）"; var iv = setInterval(function () { n--; if (n <= 0 || !document.body.contains(b)) { clearInterval(iv); b.textContent = "我抄好了 ▸"; b.disabled = false; mine["note" + idx] = 1; store(); } else b.textContent = "抄完再点（" + n + "）"; }, 1000); }
   };
   R.end = function (st, m) {
-    speak("hy", st.text, function (nav) { backBtn(nav); });
+    speak("hy", st.text, function (nav) { backBtn(nav); }, st.full);
     var left = skipped.filter(function (k) { return !mine[L.steps[k].id]; });
     if (left.length) {
       var b = el("<div class='card'><div class='lab'>还没做的题（刚才为了去小组关跳过的）</div><div class='row'></div></div>"); m.appendChild(b);
