@@ -19,11 +19,36 @@
   function el(html) { var d = document.createElement("div"); d.innerHTML = html; return d.firstElementChild; }
   function norm(s) { return String(s || "").replace(/[\s，。、；：！？,.;:!?“”"'‘’（）()《》—…·]/g, ""); }
   function clen(s) { return norm(s).length; }
+  /* 12-08 老师：“充分应用伴学……让伴学穿着运动装，大家一起去户外玩，在户外学这首诗。现在每个界面就是弹出题目。”
+   * 改成户外舞台：背景是景，长歌（左）、清弦（右）穿运动装站在两边，底下是对话框；题目放在中间的小本子里，伴学一边说话一边带着做。
+   * 说话时只叠一层“说话的嘴”（*_sport_face_talk），身体不换图，不会闪。伴学不揭晓答案、不评对错。 */
   var WHO = {
-    hy: { name: "徽音老师", img: "../yuanye/img/huiyin.webp", pos: "50% 30%", size: "cover" },
-    cg: { name: "长歌", img: "../chars/changge_outfit_ancient.webp", pos: "50% 9%", size: "330%" },
-    qx: { name: "清弦", img: "../chars/qingxian_outfit_ancient_idle.webp", pos: "48% 12%", size: "330%" }
+    hy: { name: "徽音老师", img: "../chars/teacher_outfit_daily.webp", talk: "../chars/teacher_daily_face_talk.webp", blink: "../chars/teacher_daily_face_blink.webp" },
+    cg: { name: "长歌", img: "../chars/changge_outfit_sport.webp", talk: "../chars/changge_sport_face_talk.webp", blink: "../chars/changge_sport_face_blink.webp", side: "l" },
+    qx: { name: "清弦", img: "../chars/qingxian_outfit_sport.webp", talk: "../chars/qingxian_sport_face_talk.webp", blink: "../chars/qingxian_sport_face_blink.webp", side: "r" }
   };
+  // ---------- 舞台：人物和对话框 ----------
+  var FIG = {}, talkT = null;
+  function stageInit() {
+    var st = $("#stage"); if (!st || st.dataset.ok) return; st.dataset.ok = 1;
+    ["cg", "qx"].forEach(function (k) {
+      var w = WHO[k], f = el("<div class='fig " + w.side + "'><img class='b' src='" + w.img + "' alt=''><img class='t' src='" + w.talk + "' alt=''><img class='k' src='" + w.blink + "' alt=''></div>");
+      st.appendChild(f); FIG[k] = f;
+    });
+    setInterval(function () { Object.keys(FIG).forEach(function (k) { if (Math.random() < .5) { FIG[k].classList.add("blink"); setTimeout(function () { FIG[k].classList.remove("blink"); }, 160); } }); }, 3200);
+  }
+  function speak(who, text, navFn) {
+    stageInit();
+    var d = $("#dlg"), w = WHO[who];
+    Object.keys(FIG).forEach(function (k) { FIG[k].classList.toggle("on", k === who); FIG[k].classList.toggle("dim", !!who && k !== who && who !== "hy"); FIG[k].classList.remove("talk"); });
+    clearTimeout(talkT);
+    if (!who || !text) { d.className = "off"; d.innerHTML = ""; document.documentElement.style.setProperty("--dh", "0px"); return; }
+    d.className = "";
+    d.innerHTML = (who === "hy" ? "<div class='hyav' style=\"background-image:url('" + w.img + "')\"></div>" : "") + "<div class='dt'><div class='nm'>" + w.name + "</div><div class='tx'>" + esc(text) + "</div></div><div class='row nav'></div>";
+    if (FIG[who]) { FIG[who].classList.add("talk"); talkT = setTimeout(function () { FIG[who].classList.remove("talk"); }, Math.min(7000, 260 * text.length)); }
+    if (navFn) navFn($(".nav", d)); else $(".nav", d).remove();
+    setTimeout(function () { document.documentElement.style.setProperty("--dh", (d.className === "off" ? 0 : d.offsetHeight + window.innerHeight * .02) + "px"); }, 0);
+  }
 
   var KEY = "gk-me-" + L.klass, me = null, sid = null, sess = null, rows = [], idx = 0, mine = {}, view = null;
   var HS = null; try { HS = JSON.parse(sessionStorage.getItem("hora-session") || "null"); } catch (e) {}
@@ -116,9 +141,10 @@
     idx = Math.max(0, Math.min(i, L.steps.length - 1)); store(); head();
     var st = L.steps[idx]; setBg(st); view = null;
     if (!PREVIEW && sid) S.submit(sid, "@pos", me, idx + ":" + Date.now(), st.label || st.t).catch(function () {});   // 带时间：连着点很快时，大屏按时间取最新的一条
-    var m = $("#m"); m.innerHTML = "";
+    var m = $("#m"); m.innerHTML = ""; m.className = st.t === "say" ? "empty" : "";
+    if (st.t !== "say") speak(st.who || null, st.say || null);
     (R[st.t] || R.say)(st, m);
-    window.scrollTo(0, 0); pull();
+    $("#m").scrollTop = 0; pull();
   }
   function nextBtn(box, label, enabled) {
     var b = el("<button class='go'>" + (label || "继续 ▸") + "</button>"); b.disabled = enabled === false;
@@ -136,9 +162,8 @@
 
   var R = {};
   R.say = function (st, m) {
-    var w = WHO[st.who] || WHO.hy;
-    var c = el("<div class='card'><div class='who'><div class='av' style=\"background-image:url('" + w.img + "');background-position:" + w.pos + ";background-size:" + w.size + "\"></div><div><div class='nm'>" + w.name + "</div><div class='tx'>" + esc(st.text) + "</div></div></div><div class='row nav'></div></div>");
-    m.appendChild(c); var nav = $(".nav", c); backBtn(nav); nextBtn(nav);
+    speak(st.who || "hy", st.text, function (nav) { backBtn(nav); nextBtn(nav); });
+    if (st.note) m.appendChild(el("<div class='scene-note'>" + esc(st.note) + "</div>"));
   };
   R.poem = function (st, m) {
     var P = L.poems[st.p], keys = Object.keys(P.gloss).sort(function (a, b) { return b.length - a.length; }), used = {};
@@ -362,8 +387,7 @@
     if (!mine["note" + idx]) { var n = 30; b.textContent = "抄完再点（" + n + "）"; var iv = setInterval(function () { n--; if (n <= 0 || !document.body.contains(b)) { clearInterval(iv); b.textContent = "我抄好了 ▸"; b.disabled = false; mine["note" + idx] = 1; store(); } else b.textContent = "抄完再点（" + n + "）"; }, 1000); }
   };
   R.end = function (st, m) {
-    var c = el("<div class='card'><div class='who'><div class='av' style=\"background-image:url('" + WHO.hy.img + "');background-position:" + WHO.hy.pos + ";background-size:cover\"></div><div><div class='nm'>徽音老师</div><div class='tx'>" + esc(st.text) + "</div></div></div><div class='row nav'></div></div>");
-    m.appendChild(c); backBtn($(".nav", c));
+    speak("hy", st.text, function (nav) { backBtn(nav); });
     var left = skipped.filter(function (k) { return !mine[L.steps[k].id]; });
     if (left.length) {
       var b = el("<div class='card'><div class='lab'>还没做的题（刚才为了去小组关跳过的）</div><div class='row'></div></div>"); m.appendChild(b);

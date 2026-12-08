@@ -140,3 +140,35 @@ body.scr{background:#f4ede0;overflow:hidden}
 .pen{margin-top:12px}
 .pen .tip b{color:var(--accent)}
 .mates b{margin-right:8px;color:var(--accent)}
+/* 12-08 户外舞台：伴学站两边，对话框在下，题目在中间的小本子里 */
+.bg{filter:none}
+.bg::after{background:linear-gradient(180deg,rgba(30,26,22,.05),rgba(30,26,22,.25))}
+#stage{position:fixed;inset:0;z-index:1;pointer-events:none}
+.fig{position:fixed;bottom:-2vh;height:84vh;aspect-ratio:2/3;transition:filter .3s,transform .3s,opacity .3s}
+.fig.l{left:-3vw}.fig.r{right:-3vw}
+.fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.fig .t,.fig .k{opacity:0}
+.fig.talk .t{animation:mouth .26s steps(1) infinite}
+@keyframes mouth{0%{opacity:1}50%{opacity:0}}
+.fig.blink:not(.talk) .k{opacity:1}
+.fig.on{transform:translateY(-1vh) scale(1.02)}
+.fig.dim{filter:brightness(.78) saturate(.85)}
+#m{position:fixed;z-index:3;left:24vw;right:24vw;top:60px;bottom:calc(var(--dh,0px) + 18px);overflow:auto;padding:6px 4px 12px;max-width:none;min-height:0}
+#m.empty{pointer-events:none}
+#m .card{box-shadow:0 10px 30px rgba(0,0,0,.3);background:rgba(255,253,248,.97)}
+#dlg{position:fixed;z-index:4;left:22vw;right:22vw;bottom:2vh;background:rgba(255,253,248,.97);border:2px solid #d9c7a6;border-radius:18px;padding:14px 20px;display:flex;gap:14px;align-items:flex-start;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+#dlg.off{display:none}
+#dlg .dt{flex:1}
+#dlg .nm{font-weight:700;color:var(--accent);font-family:"Noto Sans SC",sans-serif;margin-bottom:4px}
+#dlg .tx{font-size:20px;line-height:1.7}
+#dlg .nav{flex:none;align-self:flex-end;margin:0}
+#dlg .nav .go{margin-top:0}
+#dlg .hyav{flex:none;width:64px;height:64px;border-radius:50%;background:#eee 50% 6%/280% no-repeat;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.scene-note{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:rgba(0,0,0,.45);color:#fff;border-radius:99px;padding:4px 14px;font-family:sans-serif;font-size:14px}
+@media (max-width:1000px){
+  .fig{height:46vh;opacity:.95}
+  .fig.l{left:-8vw}.fig.r{right:-8vw}
+  #m{left:2vw;right:2vw}
+  #dlg{left:2vw;right:2vw;padding:10px 14px}
+  #dlg .tx{font-size:17px}
+}
