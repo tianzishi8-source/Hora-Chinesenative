@@ -21,11 +21,12 @@
   function clen(s) { return norm(s).length; }
   /* 12-08 老师：“充分应用伴学……让伴学穿着运动装，大家一起去户外玩，在户外学这首诗。现在每个界面就是弹出题目。”
    * 改成户外舞台：背景是景，长歌（左）、清弦（右）穿运动装站在两边，底下是对话框；题目放在中间的小本子里，伴学一边说话一边带着做。
-   * 说话时只叠一层“说话的嘴”（*_sport_face_talk），身体不换图，不会闪。伴学不揭晓答案、不评对错。 */
+   * 12-08 老师：运动装像校服，不合适 → 换成日常便装（长歌蓝外套、清弦黄外套，都背着包，像出门研学）。
+   * 说话时只叠一层“说话的嘴”（*_daily_face_talk），身体不换图，不会闪。伴学不揭晓答案、不评对错。 */
   var WHO = {
     hy: { name: "徽音老师", img: "../chars/teacher_outfit_daily.webp", talk: "../chars/teacher_daily_face_talk.webp", blink: "../chars/teacher_daily_face_blink.webp" },
-    cg: { name: "长歌", img: "../chars/changge_outfit_sport.webp", talk: "../chars/changge_sport_face_talk.webp", blink: "../chars/changge_sport_face_blink.webp", side: "l" },
-    qx: { name: "清弦", img: "../chars/qingxian_outfit_sport.webp", talk: "../chars/qingxian_sport_face_talk.webp", blink: "../chars/qingxian_sport_face_blink.webp", side: "r" }
+    cg: { name: "长歌", img: "../chars/changge_outfit_daily.webp", talk: "../chars/changge_daily_face_talk.webp", blink: "../chars/changge_daily_face_blink.webp", side: "l" },
+    qx: { name: "清弦", img: "../chars/qingxian_outfit_daily.webp", talk: "../chars/qingxian_daily_face_talk.webp", blink: "../chars/qingxian_daily_face_blink.webp", side: "r" }
   };
   // ---------- 舞台：人物和对话框 ----------
   var FIG = {}, talkT = null;
