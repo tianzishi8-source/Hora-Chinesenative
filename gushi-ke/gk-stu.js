@@ -37,12 +37,20 @@
     return S.submit(sid, qid, row.student, row.choice, row.txt).catch(function () { toast("网络不稳，没交上，再点一次"); throw 0; });
   }
   function store() { try { localStorage.setItem("gk-st-" + sid + "-" + me, JSON.stringify({ idx: idx, mine: mine })); } catch (e) {} }
-  function restore() { try { var x = JSON.parse(localStorage.getItem("gk-st-" + sid + "-" + me) || "null"); if (x) { idx = x.idx || 0; mine = x.mine || {}; } } catch (e) {} }
+  function restore() { try { var x = JSON.parse(localStorage.getItem("gk-st-" + sid + "-" + me) || "null"); if (x) { idx = x.idx || 0; mine = x.mine || {}; skipped = mine.__skip || []; } } catch (e) {} }
+  setInterval(function () { pull(); }, 20000);
   function groups() { return (sess && sess.state && sess.state.groups) || {}; }
   function myGroup() { var g = groups(); for (var k in g) if ((g[k] || []).indexOf(me) >= 0) return k; return null; }
   function members() { var g = myGroup(); return g ? groups()[g] : [me]; }
   function released(gid) { var r = sess && sess.state && sess.state.release; return !!(r && r[gid + "|" + myGroup()]); }
-  function arrived(gid) { var s = {}; s[me] = 1; rows.forEach(function (r) { if (r.qid === "@at:" + gid) s[r.student] = 1; }); return s; }
+  function arrived(gid) { var s = {}; if (L.steps[idx] && L.steps[idx].id === gid) s[me] = 1; rows.forEach(function (r) { if (r.qid === "@at:" + gid) s[r.student] = 1; }); return s; }
+  /* 12-07 老师：“组员进度不一致还非得等，难处理”。改为：
+   *  - 组里到了 2 人（不满 2 人的组按全员）就开讨论，不用等齐；老师仍可“放行”。
+   *  - 已经开讨论（或有组员在关口等了 2 分钟以上），没到的同学顶上出现提示，点一下直接去小组关；跳过的题记下来，最后一页可以回去补。
+   *  - 本组答案交了以后，后到的同学还能在上面补充、再交一次。 */
+  function needN() { return Math.min(2, members().length); }
+  function gateOpen(gid) { var a = arrived(gid), n = members().filter(function (x) { return a[x]; }).length; return released(gid) || n >= needN(); }
+  function waitedLong(gid) { var t = Date.now(); return rows.some(function (r) { return r.qid === "@at:" + gid && r.student !== me && members().indexOf(r.student) >= 0 && r.created_at && t - Date.parse(r.created_at) > 120000; }); }
   function groupAns(gid) { var g = myGroup() || me, x = null; rows.forEach(function (r) { if (r.qid === "G:" + gid && r.student === g) x = r; }); return x; }
 
   function toast(t) { var d = el("<div style='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2f2a24;color:#fff;padding:10px 18px;border-radius:99px;z-index:30;font-family:sans-serif'>" + esc(t) + "</div>"); document.body.appendChild(d); setTimeout(function () { d.remove(); }, 2600); }
@@ -63,7 +71,7 @@
       S.latestLive(L.id).then(function (row) {
         if (!row) { if (++tries < 400) setTimeout(look, 4000); return; }
         sess = row; sid = row.id; restore();
-        S.onSession(sid, function (n) { sess = n; head(); if (view && view.refresh) view.refresh(); if (n.state && n.state.ended) toast("老师宣布下课了"); });
+        S.onSession(sid, function (n) { sess = n; head(); pull(); if (view && view.refresh) view.refresh(); if (n.state && n.state.ended) toast("老师宣布下课了"); });
         S.onAnswer(sid, function (r) { rows.push(r); onRow(r); });
         S.answers(sid).then(function (all) {
           rows = all || [];
@@ -73,7 +81,21 @@
       }).catch(function () { setTimeout(look, 5000); });
     })();
   }
-  function onRow(r) { if (view && view.refresh && (r.qid.indexOf("@at:") === 0 || r.qid.indexOf("G:") === 0 || (view.see && view.see.indexOf(r.qid) >= 0))) view.refresh(); }
+  var skipped = [];
+  function pull() {
+    var bn = $("#pull"); if (!bn || PREVIEW || !sid) return;
+    var cur = L.steps[idx], show = null;
+    for (var i = idx + 1; i < L.steps.length; i++) { var g = L.steps[i]; if (g.t !== "gate") continue; if (gateOpen(g.id) || waitedLong(g.id)) show = { i: i, g: g }; break; }
+    if (!show || (cur && cur.t === "gate")) { bn.style.display = "none"; return; }
+    bn.style.display = "flex";
+    bn.innerHTML = "<span>你们组" + (gateOpen(show.g.id) ? "已经在讨论「" : "有人在「") + esc(show.g.label) + (gateOpen(show.g.id) ? "」了" : "」等你") + "。没做完的题，过后可以回来补。</span><button>去小组关 ▸</button>";
+    $("button", bn).onclick = function () {
+      for (var k = idx; k < show.i; k++) { var s = L.steps[k]; if (/^(mc|write|fill)$/.test(s.t) && !mine[s.id] && skipped.indexOf(k) < 0) skipped.push(k); }
+      mine.__skip = skipped; go(show.i);
+    };
+  }
+  function onRow(r) {
+    if (r.qid.indexOf("@at:") === 0 || r.qid.indexOf("G:") === 0) pull(); if (view && view.refresh && (r.qid.indexOf("@at:") === 0 || r.qid.indexOf("G:") === 0 || (view.see && view.see.indexOf(r.qid) >= 0))) view.refresh(); }
   function head() {
     var g = sess && myGroup();
     $("#top").innerHTML = "<span class='t'>" + esc(L.title) + "</span>" + (PREVIEW ? "<span class='chip' style='background:#e8b45a;color:#2f2a24'>试课</span>" : "") +
@@ -95,7 +117,7 @@
     if (!PREVIEW && sid) S.submit(sid, "@pos", me, idx + ":" + Date.now(), st.label || st.t).catch(function () {});   // 带时间：连着点很快时，大屏按时间取最新的一条
     var m = $("#m"); m.innerHTML = "";
     (R[st.t] || R.say)(st, m);
-    window.scrollTo(0, 0);
+    window.scrollTo(0, 0); pull();
   }
   function nextBtn(box, label, enabled) {
     var b = el("<button class='go'>" + (label || "继续 ▸") + "</button>"); b.disabled = enabled === false;
@@ -241,7 +263,7 @@
     var body = $(".body", c), openNow = null, ta = null, nb;
     view = { see: st.see || [], refresh: draw };
     var nav = $(".nav", c); backBtn(nav); nb = nextBtn(nav, null, false);
-    function isOpen() { var mem = members(), a = arrived(gid); return PREVIEW ? !!c._pv : (released(gid) || mem.every(function (n) { return a[n]; })); }
+    function isOpen() { return PREVIEW ? !!c._pv : gateOpen(gid); }
     function draw() {
       var mem = members(), a = arrived(gid), op = isOpen();
       $(".mates", c).innerHTML = (myGroup() ? "<b style='margin-right:6px'>" + esc(myGroup()) + "</b>" : "") + mem.map(function (n) { return "<span class='" + (a[n] ? "in" : "") + "'>" + (a[n] ? "✓ " : "… ") + esc(n) + "</span>"; }).join("");
@@ -251,7 +273,7 @@
       if (op && ga) { var s = $(".sent", c); if (s) s.innerHTML = "<div class='lab'>本组已交给大屏（" + esc(ga.choice || "") + " 执笔）</div>" + esc(ga.txt); nb.disabled = false; }
     }
     function waitView() {
-      body.appendChild(el("<div class='q'>先停在这里，等组员到齐。等的时候练一练默写：</div>"));
+      body.appendChild(el("<div class='q'>先停在这里，组里再来一个人就开始讨论。等的时候练一练默写：</div>"));
       if (PREVIEW) { var pv = el("<button class='go sec'>（试课）直接打开小组关</button>"); pv.onclick = function () { c._pv = 1; draw(); }; body.appendChild(pv); }
       var dr = el("<div class='drill'></div>"); body.appendChild(dr);
       (function one() {
@@ -299,6 +321,11 @@
   R.end = function (st, m) {
     var c = el("<div class='card'><div class='who'><div class='av' style=\"background-image:url('" + WHO.hy.img + "');background-position:" + WHO.hy.pos + ";background-size:cover\"></div><div><div class='nm'>徽音老师</div><div class='tx'>" + esc(st.text) + "</div></div></div><div class='row nav'></div></div>");
     m.appendChild(c); backBtn($(".nav", c));
+    var left = skipped.filter(function (k) { return !mine[L.steps[k].id]; });
+    if (left.length) {
+      var b = el("<div class='card'><div class='lab'>还没做的题（刚才为了去小组关跳过的）</div><div class='row'></div></div>"); m.appendChild(b);
+      left.forEach(function (k) { var x = el("<button class='go sec' style='margin:4px 8px 4px 0'>" + esc(L.steps[k].label || "第 " + (k + 1) + " 步") + "</button>"); x.onclick = function () { go(k); }; $(".row", b).appendChild(x); });
+    }
     if (!PREVIEW && sid) send("@done", null, null).catch(function () {});
   };
 

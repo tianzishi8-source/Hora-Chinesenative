@@ -24,7 +24,7 @@
       "<div class='chips'></div><div id='cnt' style='color:#8a8177'></div>" +
       "<div class='btns'>" + (editing ? "<button id='save'>保存分组，回到大屏</button>" :
         "<button id='start'>开始上课</button><button id='resume' class='sec' style='display:none'>回到刚才的课堂</button><a class='sec' href='xue.html?d=" + L.n + "&preview=1' target='_blank'>试课（打开学生页，不计入课堂）</a><a class='sec' href='index.html?d=" + other + "'>换到第" + (other === 1 ? "一" : "二") + "节</a><a class='sec' href='../index.html'>退出</a>") + "</div>" +
-      "<p style='font-size:14px'>上课流程：学生在弦歌里会自动弹出“进入课堂”。每人各走各的；到了小组关，全组到齐才打开；有人缺席或太慢，在大屏上点“放行”。</p></div>";
+      "<p style='font-size:14px'>上课流程：学生在弦歌里会自动弹出“进入课堂”。每人各走各的；到了小组关，组里到了 2 人就开讨论，没到的同学屏幕上会出现“去小组关”的提示；只有 1 人在等、又不想让他干等时，点“放行”。</p></div>";
     function draw() {
       $(".chips").innerHTML = ROSTER.map(function (n) { var k = whichGroup(g, n); return "<button data-n='" + esc(n) + "'" + (k ? " data-g='" + k + "'" : "") + ">" + esc(n) + "<small>" + (k || "未分组") + "</small></button>"; }).join("");
       Array.prototype.forEach.call(document.querySelectorAll(".chips button"), function (b) {
@@ -85,14 +85,14 @@
       mem.forEach(function (n) {
         var p = posOf(n), i = p ? parseInt(p.choice, 10) : -1, lab = p ? (p.txt || "") : "还没进课堂";
         var waiting = gates.filter(function (x) { return i === x.i; })[0];
-        if (waiting) { var open = (state.release || {})[waiting.id + "|" + k] || mem.every(function (y) { return at(waiting.id, y); }); lab = waiting.label + (open ? " · 讨论中" : " · 等组员"); }
+        if (waiting) { var open = (state.release || {})[waiting.id + "|" + k] || mem.filter(function (y) { return at(waiting.id, y); }).length >= Math.min(2, mem.length); lab = waiting.label + (open ? " · 讨论中" : " · 等组员"); }
         if (i === last) lab = "走完了";
         html += "<div class='mem'><span class='" + (p ? "" : "off") + "'>" + esc(n) + "</span><div class='pg'><i style='width:" + (p ? Math.round(100 * (i + 1) / (last + 1)) : 0) + "%'></i><s>" + esc(lab) + "</s></div></div>";
       });
       gates.forEach(function (x) {
-        var n = mem.filter(function (y) { return at(x.id, y); }).length, rel = (state.release || {})[x.id + "|" + k], all = n >= mem.length && mem.length, a = gAns(x.id, k);
+        var n = mem.filter(function (y) { return at(x.id, y); }).length, rel = (state.release || {})[x.id + "|" + k], all = mem.length && n >= Math.min(2, mem.length), a = gAns(x.id, k);
         html += "<div class='gt'><div class='hd'><b>" + esc(x.label) + "</b><span>到了 " + n + "/" + mem.length + "</span>" +
-          (all ? "<span style='color:#3f7a4a'>已到齐</span>" : rel ? "<span style='color:#3f7a4a'>已放行</span>" : "<button data-rel='" + x.id + "|" + k + "'>放行</button>") + "</div>" +
+          (all ? "<span style='color:#3f7a4a'>已开讨论</span>" : rel ? "<span style='color:#3f7a4a'>已放行</span>" : "<button data-rel='" + x.id + "|" + k + "'>放行</button>") + "</div>" +
           (a ? "<div class='ans' data-k='" + k + "' data-g='" + x.id + "'><small>" + esc(a.choice || "") + " 执笔 · " + new Date(a.created_at || Date.now()).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + "</small>" + esc(a.txt) + "</div>" : "") + "</div>";
       });
       html += "</div>";
