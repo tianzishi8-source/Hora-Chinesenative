@@ -110,7 +110,7 @@
   }
   function join() {
     head();
-    if (PREVIEW) { sid = "preview"; sess = { state: { groups: {} } }; mine = {}; idx = 0; go(0); return; }
+    if (PREVIEW) { sid = "preview"; sess = { state: { groups: {} } }; mine = {}; idx = 0; var s0 = (location.search.match(/[?&]s=(\d+)/) || [])[1]; go(s0 ? +s0 : 0); return; }
     $("#m").innerHTML = "<div class='wait'>等老师开始上课……<br><small>老师在大屏上点“开始上课”以后，这里会自动进入。</small></div>";
     var tries = 0;
     (function look() {
@@ -275,22 +275,41 @@
     };
     return c;
   }
+  // 12-08 老师：“默写小测直接让默写太难了，应该先给原文，然后试着默写。”——先看原文（可以小声背几遍），再遮住默。
+  function poemsOf(items) {
+    var out = [];
+    Object.keys(L.poems).forEach(function (k) { var t = L.poems[k].lines.join(""); if (items.some(function (it) { return t.indexOf(it.ans) >= 0; })) out.push(L.poems[k]); });
+    return out;
+  }
   R.fill = function (st, m) {
-    var c = el("<div class='card'><div class='lab'>" + esc(st.label || "默写") + "</div><div class='q'>" + (st.quiz ? "不看课本，填出下面的句子。只能检查一次。" : "不看课本，把空填上，再点“检查”。错字要算错。") + "</div><div class='fbx'></div><div class='fb'></div><div class='row nav'></div></div>");
+    var c = el("<div class='card'><div class='lab'>" + esc(st.label || "默写") + "</div><div class='q'></div><div class='fbx'></div><div class='fb'></div><div class='row nav'></div></div>");
     m.appendChild(c);
     var nav = $(".nav", c), nb;
+    function look() {
+      $(".q", c).textContent = "先看原文，小声背两三遍。背熟了点“遮住原文，开始默”。" + (st.quiz ? "小测只能检查一次。" : "");
+      $(".fb", c).innerHTML = "";
+      var box = $(".fbx", c); box.innerHTML = "";
+      poemsOf(st.items).forEach(function (P) {
+        box.appendChild(el("<div class='orig'><div class='ot'>《" + esc(P.title) + "》</div>" + P.lines.map(function (l) { return "<div>" + esc(l) + "</div>"; }).join("") + "</div>"));
+      });
+      var go1 = el("<div class='row'><button class='go'>遮住原文，开始默 ▸</button></div>"); box.appendChild(go1);
+      $("button", go1).onclick = mount;
+    }
     function mount() {
+      $(".q", c).textContent = st.quiz ? "原文遮住了。填出下面的句子，只能检查一次。" : "原文遮住了。把空填上，再点“检查”。错字要算错。";
       $(".fbx", c).innerHTML = "";
       $(".fbx", c).appendChild(fillBox(st.items, function (right, got) {
         mine[st.id] = { r: right, got: got }; store();
         send(st.id, right + "/" + st.items.length, got.join(" | ")).catch(function () {});
         $(".fb", c).innerHTML = "<div class='ex'>对了 " + right + " / " + st.items.length + "。" + (right < st.items.length ? "把错的那句在本子上写三遍。" : "全对！") + "</div>";
-        if (!st.quiz && right < st.items.length) { var again = el("<button class='go sec' style='margin-top:10px'>再默一遍</button>"); again.onclick = function () { $(".fb", c).innerHTML = ""; mount(); }; $(".fb", c).appendChild(again); }
+        if (!st.quiz && right < st.items.length) { var again = el("<button class='go sec' style='margin-top:10px'>再看一遍原文，再默</button>"); again.onclick = look; $(".fb", c).appendChild(again); }
         nb.disabled = false;
       }, st.quiz));
+      if (!st.quiz) { var peek = el("<div class='row'><button class='go sec'>想不起来，回去看原文</button></div>"); $("button", peek).onclick = look; $(".fbx", c).appendChild(peek); }
     }
-    mount(); backBtn(nav); nb = nextBtn(nav, null, !!mine[st.id]);
-    if (st.quiz && mine[st.id]) { $(".fbx", c).innerHTML = "<div class='ex'>你已经做过了：对了 " + mine[st.id].r + " / " + st.items.length + "。</div>"; }
+    backBtn(nav); nb = nextBtn(nav, null, !!mine[st.id]);
+    if (st.quiz && mine[st.id]) { $(".q", c).textContent = ""; $(".fbx", c).innerHTML = "<div class='ex'>你已经做过了：对了 " + mine[st.id].r + " / " + st.items.length + "。</div>"; }
+    else look();
   };
   // 等组员时的默写小练：从已经读过的诗里随机挖空
   function drillLine() {
@@ -403,11 +422,18 @@
     backBtn(nav); nb = nextBtn(nav, null, false); can();
     if (mine[st.id] && mine[st.id].t) { sub.textContent = "改了再交"; reveal(); }
   };
+  // 12-08 老师：“笔记只涉及字词，字词需要涉及到赏析……一定要适量，不要硬让学生写很多。”——每首诗读完、探究完就记一次：字词注在原文旁，赏析抄三行。
   R.note = function (st, m) {
-    var c = el("<div class='card note'><div class='lab'>" + esc(st.label || "抄笔记") + "</div><ul>" + st.how.map(function (h) { return "<li>" + esc(h) + "</li>"; }).join("") + "</ul><div class='what'><ul>" + st.what.map(function (h) { return "<li>" + esc(h) + "</li>"; }).join("") + "</ul></div><div class='row nav'></div></div>");
+    var P = null; Object.keys(L.poems).forEach(function (k) { if ((st.label || "").indexOf(L.poems[k].title) >= 0) P = L.poems[k]; });
+    var li = function (x) { return "<li>" + esc(x) + "</li>"; };
+    var c = el("<div class='card note'><div class='lab'>" + esc(st.label || "笔记") + "</div>" +
+      (st.zi ? "<div class='nh'>字词 · 注在课本原文旁边</div><div class='what'><ul>" + st.zi.map(li).join("") + "</ul></div>" : "") +
+      (st.shang ? "<div class='nh'>赏析 · 抄在诗旁空白处</div><div class='what'><ul>" + st.shang.map(li).join("") + "</ul></div>" : "") +
+      (st.how ? "<ul>" + st.how.map(li).join("") + "</ul>" : "") + (st.what ? "<div class='what'><ul>" + st.what.map(li).join("") + "</ul></div>" : "") +
+      "<div class='row nav'></div></div>");
     m.appendChild(c); var nav = $(".nav", c); backBtn(nav);
-    var b = nextBtn(nav, "我抄好了 ▸", !!mine["note" + idx]);
-    if (!mine["note" + idx]) { var n = 30; b.textContent = "抄完再点（" + n + "）"; var iv = setInterval(function () { n--; if (n <= 0 || !document.body.contains(b)) { clearInterval(iv); b.textContent = "我抄好了 ▸"; b.disabled = false; mine["note" + idx] = 1; store(); } else b.textContent = "抄完再点（" + n + "）"; }, 1000); }
+    var b = nextBtn(nav, "我记好了 ▸", !!mine["note" + idx]);
+    if (!mine["note" + idx]) { var n = 25; b.textContent = "记完再点（" + n + "）"; var iv = setInterval(function () { n--; if (n <= 0 || !document.body.contains(b)) { clearInterval(iv); b.textContent = "我记好了 ▸"; b.disabled = false; mine["note" + idx] = 1; store(); } else b.textContent = "记完再点（" + n + "）"; }, 1000); }
   };
   R.end = function (st, m) {
     speak("hy", st.text, function (nav) { backBtn(nav); }, st.full);

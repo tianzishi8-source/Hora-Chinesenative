@@ -189,3 +189,7 @@ body.full .fig.l{left:calc(12vw - 28vh)}body.full .fig.r{right:calc(12vw - 28vh)
 }
 #top .mute{white-space:nowrap}
 @media (max-width:600px){#top .mute .lb{display:none}#top .mute{padding:4px 10px}}
+.note .nh{font-weight:700;color:#7a5530;margin:12px 0 6px;font-size:16px}
+.note .what+.nh{margin-top:16px}
+.orig{background:#fbf3e4;border-radius:10px;padding:12px 18px;margin:8px 0;font-size:22px;line-height:1.9;letter-spacing:1px;text-align:center}
+.orig .ot{font-size:16px;color:#7a5530;font-weight:700}

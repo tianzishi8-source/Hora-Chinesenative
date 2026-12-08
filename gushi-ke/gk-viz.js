@@ -77,24 +77,22 @@
 
   /* 大漠孤烟直，长河落日圆：一横、一竖、一圆；可以把“直”“孤”“圆”换掉比一比（换掉的是改写，不是原诗） */
   V.desert = function (box, ready) {
-    var s = svg(box, 600, 320), tries = {}, done = false;
-    var df = S("defs", {}, s), gr = S("linearGradient", { id: "dsk", x1: 0, y1: 0, x2: 0, y2: 1 }, df); S("stop", { offset: 0, "stop-color": "#f0a865" }, gr); S("stop", { offset: 1, "stop-color": "#f7d9a8" }, gr);
-    var gg = S("linearGradient", { id: "dgd", x1: 0, y1: 0, x2: 0, y2: 1 }, df); S("stop", { offset: 0, "stop-color": "#e2b277" }, gg); S("stop", { offset: 1, "stop-color": "#c48a4e" }, gg);
-    S("rect", { x: 0, y: 0, width: 600, height: 320, fill: "url(#dsk)" }, s);
-    var sun = IM("ob-sun", { x: 400, y: 140, width: 80, height: 80 }, s);
-    var cloud = S("g", { opacity: 0 }, s); S("path", { d: "M370 182 q20 -26 50 -12 q20 -24 52 -6 q32 -6 34 22 q-70 16 -136 -4z", fill: "#f3e6d2" }, cloud); S("path", { d: "M384 168 q18 -18 40 -8 q16 -16 40 -2", stroke: "#fff", "stroke-width": 3, fill: "none", opacity: .6 }, cloud);
-    S("rect", { x: 0, y: 205, width: 600, height: 115, fill: "url(#dgd)" }, s);
-    S("rect", { x: 0, y: 226, width: 600, height: 14, fill: "#9fbccb" }, s); S("rect", { x: 418, y: 228, width: 44, height: 10, fill: "#f2a46a", opacity: .7 }, s);
+    // 12-08 老师：“这个背景能换吗？”——换成 GPT 画的大漠长河（img/gs-desert-plain：把原图里的太阳和烟抹掉，留给下面换）
+    var s = svg(box, 600, 338), tries = {}, done = false;
+    back(s, "gs-desert-plain", 600, 338);
+    var sun = IM("ob-sun", { x: 228, y: 30, width: 144, height: 144 }, s);
+    var cloud = S("g", { opacity: 0, transform: "translate(300 108) scale(1.9) translate(-438 -176)" }, s);
+    S("path", { d: "M370 182 q20 -26 50 -12 q20 -24 52 -6 q32 -6 34 22 q-70 16 -136 -4z", fill: "#d9b8a4" }, cloud); S("path", { d: "M384 168 q18 -18 40 -8 q16 -16 40 -2", stroke: "#f6e4d6", "stroke-width": 3, fill: "none", opacity: .8 }, cloud);
     var smoke = S("g", {}, s);
     function drawSmoke(kind) {
       smoke.innerHTML = "";
-      if (kind === "直") IM("ob-smoke-straight", { x: 138, y: 40, width: 18, height: 168, preserveAspectRatio: "none" }, smoke);
-      if (kind === "斜") IM("ob-smoke-bent", { x: 136, y: 70, width: 170, height: 145 }, smoke);
-      if (kind === "多") [70, 120, 170, 220, 270, 320].forEach(function (x, i) { IM("ob-smoke-bent", { x: x, y: 110 + (i % 3) * 10, width: 90, height: 100 }, smoke); });
+      if (kind === "直") IM("ob-smoke-straight", { x: 462, y: 18, width: 16, height: 158, preserveAspectRatio: "none" }, smoke);
+      if (kind === "斜") IM("ob-smoke-bent", { x: 455, y: 40, width: 150, height: 136 }, smoke);
+      if (kind === "多") [40, 110, 380, 440, 500, 540].forEach(function (x, i) { IM("ob-smoke-bent", { x: x, y: 82 + (i % 3) * 8, width: 80, height: 92 }, smoke); });
     }
-    var lines = S("g", { opacity: 0 }, s), L = { stroke: "#1f3f56", "stroke-width": 3, "stroke-dasharray": "10 6", fill: "none" };
-    S("path", Object.assign({ d: "M10 206 L590 206" }, L), lines); S("path", Object.assign({ d: "M147 205 L147 40" }, L), lines); S("circle", Object.assign({ cx: 440, cy: 180, r: 46 }, L), lines);
-    [["一横：大漠、长河", 470, 272], ["一竖：孤烟", 175, 70], ["一圆：落日", 440, 124]].forEach(function (t) { S("text", { x: t[1], y: t[2], "font-size": 17, fill: "#1f3f56", "text-anchor": "middle", stroke: "#fff", "stroke-width": 4, "paint-order": "stroke" }, lines).textContent = t[0]; });
+    var lines = S("g", { opacity: 0 }, s), L = { stroke: "#fff", "stroke-width": 3, "stroke-dasharray": "10 6", fill: "none" };
+    S("path", Object.assign({ d: "M10 176 L590 176" }, L), lines); S("path", Object.assign({ d: "M470 176 L470 18" }, L), lines); S("circle", Object.assign({ cx: 300, cy: 102, r: 74 }, L), lines);
+    [["一横：大漠、长河", 140, 205], ["一竖：孤烟", 520, 60], ["一圆：落日", 300, 20]].forEach(function (t) { S("text", { x: t[1], y: t[2], "font-size": 18, fill: "#5a2a14", "text-anchor": "middle", stroke: "#fff", "stroke-width": 5, "paint-order": "stroke" }, lines).textContent = t[0]; });
     var verse = ctl(box, "<span class='vcap'></span>");
     var c = ctl(box, "<span class='vlab'>烟：</span><button data-s='直' class='on'>一缕，笔直</button><button data-s='斜'>被风吹斜</button><button data-s='多'>好几缕</button>　<span class='vlab'>日：</span><button data-u='圆' class='on'>圆圆的落日</button><button data-u='遮'>被云遮住</button>　<button data-l='1'>看线条</button>");
     var st = { s: "直", u: "圆" };
