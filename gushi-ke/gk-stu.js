@@ -5,7 +5,8 @@
  *   mc   {id,q,opts,a,ex}                       单选：错一次再想，错两次亮答案（同自学引擎）
  *   write{id,q,min,ph}                          自己写一两句（有字数下限），交上去，小组关里给组员看
  *   fill {id,items:[{pre,ans,post}],quiz}       默写填空
- *   gate {id,q,see:[写的题 id],min,tip}         小组关：全组到齐（或老师在大屏点“放行”）才打开；合写一份交给大屏
+ *   gate {id,q,see:[写的题 id],min,tip}         小组关：到 2 人（或老师放行）开讨论；一人点“我来执笔”写、交给大屏；随时可以继续
+ *   explore {id,viz,lead,q,min,ref,checks}      能拖能点的画面（gk-viz.js），动够了才能写发现；写完出参考说法，自己勾对照
  *   note {how,what}                             抄笔记到课本
  *   end  {text}
  * 数据都写进 live_answers：@pos（走到第几步）、@at:小组关、各题 id、G:小组关（本组答案，student＝组名，choice＝执笔人）。 */
@@ -249,32 +250,37 @@
     var ps = []; for (var i = 0; i <= idx; i++) { var s = L.steps[i]; if (s.t === "poem" && ps.indexOf(s.p) < 0) ps.push(s.p); }
     if (!ps.length) ps = Object.keys(L.poems);
     var P = L.poems[ps[Math.floor(Math.random() * ps.length)]];
-    var all = []; P.lines.forEach(function (ln) { ln.split(/[，。]/).forEach(function (x) { if (x.length >= 3) all.push(x); }); });
-    var full = all[Math.floor(Math.random() * all.length)], lines = P.lines.join(""), at = lines.indexOf(full);
-    var before = lines.slice(0, at).split(/[，。]/).filter(Boolean).pop() || "", after = lines.slice(at + full.length).replace(/^[，。]/, "").split(/[，。]/)[0] || "";
-    var useBefore = Math.random() < .5 && before;
-    return { title: P.title, item: useBefore ? { pre: before + "，", ans: full, post: "。" } : { ans: full, post: after ? "，" + after + "。" : "。" } };
+    // 只在同一句诗里挖空：一句分成前后两半，挖掉其中一半
+    var pairs = []; P.lines.forEach(function (ln) { var parts = ln.replace(/[。，]$/, "").split("，"); for (var k = 0; k + 1 < parts.length; k++) pairs.push([parts[k], parts[k + 1], ln.slice(-1)]); });
+    var pr = pairs[Math.floor(Math.random() * pairs.length)], front = Math.random() < .5;
+    var item = front ? { ans: pr[0], post: "，" + pr[1] + pr[2] } : { pre: pr[0] + "，", ans: pr[1], post: pr[2] };
+    return { title: P.title, item: item };
   }
+  // 小组关（12-08 老师：“看不懂逻辑，而且没有继续”）——分四步写清楚：①等组员 ②一起看题讨论 ③一人执笔交给大屏 ④继续
+  function penOf(gid) { var x = null; rows.forEach(function (r) { if (r.qid === "@pen:" + gid && members().indexOf(r.student) >= 0) x = r.student; }); return x; }
   R.gate = function (st, m) {
     var gid = st.id;
     if (!PREVIEW && sid && !rows.some(function (r) { return r.qid === "@at:" + gid && r.student === me; })) send("@at:" + gid, null, null).catch(function () {});
-    var c = el("<div class='card gate'><div class='lab'>" + esc(st.label) + "</div><h3>小组关</h3><div class='mates'></div><div class='body'></div><div class='row nav'></div></div>");
+    var c = el("<div class='card gate'><div class='ghd'><h3>" + esc(st.label) + "：小组讨论</h3><ol class='gsteps'><li>等组员</li><li>看题、讨论</li><li>一人执笔，交给大屏</li><li>继续往下走</li></ol></div><div class='mates'></div><div class='body'></div><div class='row nav'></div></div>");
     m.appendChild(c);
-    var body = $(".body", c), openNow = null, ta = null, nb;
+    var body = $(".body", c), shown = null, nb;
     view = { see: st.see || [], refresh: draw };
-    var nav = $(".nav", c); backBtn(nav); nb = nextBtn(nav, null, false);
+    var nav = $(".nav", c); backBtn(nav);
+    nb = el("<button class='go'>继续 ▸</button>"); nav.appendChild(nb);
+    nb.onclick = function () { if (!groupAns(gid) && !confirm("你们组还没把答案交给大屏。确定先往下走吗？")) return; go(idx + 1); };
     function isOpen() { return PREVIEW ? !!c._pv : gateOpen(gid); }
+    function stage() { if (!isOpen()) return 1; if (groupAns(gid)) return 4; return penOf(gid) ? 3 : 2; }
     function draw() {
-      var mem = members(), a = arrived(gid), op = isOpen();
-      $(".mates", c).innerHTML = (myGroup() ? "<b style='margin-right:6px'>" + esc(myGroup()) + "</b>" : "") + mem.map(function (n) { return "<span class='" + (a[n] ? "in" : "") + "'>" + (a[n] ? "✓ " : "… ") + esc(n) + "</span>"; }).join("");
-      if (op !== openNow) { openNow = op; body.innerHTML = ""; if (op) openView(); else waitView(); }
-      else if (op) peers();
-      var ga = groupAns(gid);
-      if (op && ga) { var s = $(".sent", c); if (s) s.innerHTML = "<div class='lab'>本组已交给大屏（" + esc(ga.choice || "") + " 执笔）</div>" + esc(ga.txt); nb.disabled = false; }
+      var mem = members(), a = arrived(gid), sg = stage();
+      $(".mates", c).innerHTML = (myGroup() ? "<b>" + esc(myGroup()) + "</b>" : "") + mem.map(function (n) { return "<span class='" + (a[n] ? "in" : "") + "'>" + (a[n] ? "✓ " : "… ") + esc(n) + "</span>"; }).join("");
+      Array.prototype.forEach.call(c.querySelectorAll(".gsteps li"), function (li, i) { li.className = i + 1 < sg ? "done" : i + 1 === sg ? "now" : ""; });
+      var key = sg === 1 ? "wait" : "open";
+      if (key !== shown) { shown = key; body.innerHTML = ""; if (key === "wait") waitView(); else openView(); }
+      if (key === "open") { peers(); penArea(); }
     }
     function waitView() {
-      body.appendChild(el("<div class='q'>先停在这里，组里再来一个人就开始讨论。等的时候练一练默写：</div>"));
-      if (PREVIEW) { var pv = el("<button class='go sec'>（试课）直接打开小组关</button>"); pv.onclick = function () { c._pv = 1; draw(); }; body.appendChild(pv); }
+      body.appendChild(el("<div class='q'>先停在这里。组里再到一个人，讨论就开始（没到的组员会收到提示）。等的时候练一练默写：</div>"));
+      if (PREVIEW) { var pv = el("<button class='go sec'>（试课）假装组员到了，打开讨论</button>"); pv.onclick = function () { c._pv = 1; draw(); }; body.appendChild(pv); }
       var dr = el("<div class='drill'></div>"); body.appendChild(dr);
       (function one() {
         dr.innerHTML = ""; var d = drillLine();
@@ -283,20 +289,36 @@
       })();
     }
     function openView() {
-      body.appendChild(el("<div class='q'>" + esc(st.q) + "</div>"));
-      if (st.tip) body.appendChild(el("<div class='tip'>" + esc(st.tip) + "</div>"));
-      body.appendChild(el("<div class='peers'></div>")); peers();
-      body.appendChild(el("<div class='lab' style='margin-top:14px'>本组合写一份（谁来执笔都行，写好了交给大屏）</div>"));
-      var w = el("<div><textarea></textarea><div class='row'><span class='cnt'></span><span style='flex:1'></span><button class='go sub'>交给大屏</button></div></div>"); body.appendChild(w);
-      ta = writer(w, "G" + gid, st.min, "我们组认为……", "");
-      var sub = $(".sub", w); function can() { sub.disabled = clen(ta.value) < st.min; } w.addEventListener("len", can); can();
-      sub.onclick = function () {
-        var t = ta.value.trim(); sub.disabled = true;
-        send("G:" + gid, me, t).then(function () { toast("交上去了，大屏上能看到"); can(); }).catch(function () { can(); });
-      };
-      body.appendChild(el("<div class='sent'>本组还没交。</div>"));
-      var ga = groupAns(gid); if (ga && !clen(ta.value)) { ta.value = ga.txt || ""; ta.oninput(); }
+      body.appendChild(el("<div class='gq'><div class='lab'>讨论题</div><div class='q'>" + esc(st.q) + "</div>" + (st.tip ? "<div class='tip'>怎么讨论：" + esc(st.tip) + "</div>" : "") + "</div>"));
+      body.appendChild(el("<div class='peers'></div>"));
+      body.appendChild(el("<div class='pen'></div>"));
     }
+    var editing = false, ta = null;
+    function penArea() {
+      var box = $(".pen", c); if (!box) return;
+      var pen = PREVIEW ? me : penOf(gid), ga = groupAns(gid);
+      if (ta && document.body.contains(ta) && pen === me && (editing || !ga)) return;   // 正在写，不打断
+      box.innerHTML = ""; ta = null;
+      if (ga && !editing) {
+        box.appendChild(el("<div class='sent'><div class='lab'>本组答案已交给大屏（" + esc(ga.choice || "") + " 执笔）</div>" + esc(ga.txt) + "</div>"));
+        var ed = el("<button class='go sec' style='margin-top:10px'>我来补充修改</button>"); ed.onclick = function () { editing = true; claim(); }; box.appendChild(ed);
+        box.appendChild(el("<div class='tip'>交好了，点下面的“继续”往下走。</div>"));
+        return;
+      }
+      if (!pen) {
+        box.appendChild(el("<div class='tip'>讨论得差不多了，就请一个人执笔。谁来写？</div>"));
+        var b = el("<button class='go'>我来执笔</button>"); b.onclick = claim; box.appendChild(b); return;
+      }
+      if (pen !== me) {
+        box.appendChild(el("<div class='tip'><b>" + esc(pen) + "</b> 在执笔。你看着题和组员写的，口头帮 TA 想、帮 TA 改；交上来以后，这里会显示你们组的答案。</div>"));
+        var sw = el("<button class='go sec'>换我来执笔</button>"); sw.onclick = claim; box.appendChild(sw); return;
+      }
+      var w = el("<div><div class='lab'>你在执笔：把组里商量好的写下来（至少 " + st.min + " 字）</div><textarea></textarea><div class='row'><span class='cnt'></span><span style='flex:1'></span><button class='go sub'>交给大屏</button></div></div>"); box.appendChild(w);
+      ta = writer(w, "G" + gid, st.min, "我们组认为……", ga ? ga.txt : "");
+      var sub = $(".sub", w); function can() { sub.disabled = clen(ta.value) < st.min; } w.addEventListener("len", can); can();
+      sub.onclick = function () { var t = ta.value.trim(); sub.disabled = true; send("G:" + gid, me, t).then(function () { editing = false; ta = null; toast("交上去了，大屏上能看到"); draw(); }).catch(function () { can(); }); };
+    }
+    function claim() { if (PREVIEW) { draw(); return; } send("@pen:" + gid, null, null).then(draw).catch(function () {}); }
     function peers() {
       var box = $(".peers", c); if (!box) return;
       var mem = members(), out = [];
@@ -307,10 +329,31 @@
           if (x && x.txt) out.push("<div class='peer'><b>" + esc(n) + "</b>" + esc(x.txt) + "</div>");
         });
       });
-      box.innerHTML = out.length ? "<div class='lab'>组员刚才写的</div>" + out.join("") : "";
+      box.innerHTML = out.length ? "<div class='lab'>组员刚才自己写的（先每人说说）</div>" + out.join("") : "";
     }
     draw();
-    if (groupAns(gid)) nb.disabled = false;
+  };
+  // 看一看、动一动，再自己写发现；写完才出参考说法，再自己对照（12-08 老师：赏析不要用选择题一下子给答案）
+  R.explore = function (st, m) {
+    var c = el("<div class='card'><div class='lab'>" + esc(st.label || "看一看，动一动") + "</div>" + (st.lead ? "<div class='q'>" + esc(st.lead) + "</div>" : "") + "<div class='vbox'></div>" +
+      "<div class='wr'><div class='lab' style='margin-top:14px'>写下你的发现</div><div class='q'>" + esc(st.q) + "</div><textarea disabled></textarea><div class='row'><span class='cnt'></span><span style='flex:1'></span><button class='go sub' disabled>交上去</button></div></div><div class='fb'></div><div class='row nav'></div></div>");
+    m.appendChild(c);
+    var ta = writer(c, st.id, st.min, "先动一动上面的画面，再写。", mine[st.id] && mine[st.id].t), sub = $(".sub", c), nav = $(".nav", c), nb, ok = !!mine[st.id];
+    function can() { sub.disabled = !ok || clen(ta.value) < st.min; }
+    c.addEventListener("len", can);
+    window.GK_VIZ[st.viz]($(".vbox", c), function () { ok = true; ta.disabled = false; ta.placeholder = st.ph || "我发现……"; can(); });
+    if (ok) { ta.disabled = false; }
+    function reveal() {
+      var fb = $(".fb", c); fb.innerHTML = "<div class='ex'><b>参考说法：</b>" + esc(st.ref) + "</div><div class='lab' style='margin-top:10px'>对照一下，你说到了哪几点？（自己勾）</div>";
+      st.checks.forEach(function (k, i) { var l = el("<label class='chk'><input type='checkbox'> " + esc(k) + "</label>"); fb.appendChild(l); var cb = $("input", l); cb.checked = !!(mine[st.id] && mine[st.id].c && mine[st.id].c[i]); cb.onchange = function () { mine[st.id].c = mine[st.id].c || []; mine[st.id].c[i] = cb.checked; store(); send(st.id + ":对照", mine[st.id].c.filter(Boolean).length + "/" + st.checks.length, null).catch(function () {}); }; });
+      nb.disabled = false;
+    }
+    sub.onclick = function () {
+      var t = ta.value.trim(); sub.disabled = true;
+      send(st.id, null, t).then(function () { mine[st.id] = mine[st.id] || {}; mine[st.id].t = t; store(); sub.textContent = "改了再交"; can(); reveal(); }).catch(function () { can(); });
+    };
+    backBtn(nav); nb = nextBtn(nav, null, false); can();
+    if (mine[st.id] && mine[st.id].t) { sub.textContent = "改了再交"; reveal(); }
   };
   R.note = function (st, m) {
     var c = el("<div class='card note'><div class='lab'>" + esc(st.label || "抄笔记") + "</div><ul>" + st.how.map(function (h) { return "<li>" + esc(h) + "</li>"; }).join("") + "</ul><div class='what'><ul>" + st.what.map(function (h) { return "<li>" + esc(h) + "</li>"; }).join("") + "</ul></div><div class='row nav'></div></div>");

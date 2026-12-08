@@ -10,7 +10,11 @@
   var gates = L.steps.map(function (s, i) { return s.t === "gate" ? { id: s.id, i: i, label: s.label, q: s.q } : null; }).filter(Boolean);
   var last = L.steps.length - 1;
 
-  function loadGroups() { var g = {}; try { g = JSON.parse(localStorage.getItem(GKEY) || "{}"); } catch (e) {} GN.forEach(function (n) { g[n] = (g[n] || []).filter(function (x) { return ROSTER.indexOf(x) >= 0; }); }); return g; }
+  // 12-08 老师：系统自动分组。默认按老师 12-07 定的两组（名字已在 ketang/roster.js 里；学生情况只存在项目文档里）；这台电脑上改过就按改过的
+  var DEFAULT = { g8: { "长歌组": ["李舒雅", "厉惠媛", "李墨可", "胡多加"], "清弦组": ["施在恩", "宋嘉怡", "潘思成", "宋谦恩"] } };
+  function loadGroups() { var g = null; try { g = JSON.parse(localStorage.getItem(GKEY) || "null"); } catch (e) {} if (!g) g = JSON.parse(JSON.stringify(DEFAULT[L.klass] || {})); g = g || {};
+    // 名单里新来的同学：自动放进人少的一组
+    ROSTER.forEach(function (n) { if (!whichGroup(g, n)) { var k = GN.slice().sort(function (a, b) { return (g[a] || []).length - (g[b] || []).length; })[0]; (g[k] = g[k] || []).push(n); } }); GN.forEach(function (n) { g[n] = (g[n] || []).filter(function (x) { return ROSTER.indexOf(x) >= 0; }); }); return g; }
   function saveGroups(g) { try { localStorage.setItem(GKEY, JSON.stringify(g)); } catch (e) {} }
   function whichGroup(g, n) { for (var k in g) if (g[k].indexOf(n) >= 0) return k; return null; }
 
@@ -20,7 +24,7 @@
     var g = editing ? JSON.parse(JSON.stringify(state.groups || {})) : loadGroups();
     var other = L.n === 1 ? 2 : 1;
     $("#app").innerHTML = "<div id='setup'><h1>" + esc(L.title) + "</h1><div style='color:#8a8177'>" + esc(L.sub) + "</div>" +
-      "<p>点名字分组：点一下进<b style='color:#b0643a'>长歌组</b>，再点进<b style='color:#3f6f6a'>清弦组</b>，再点取消。分组只存在这台电脑上，以后上课会记住。</p>" +
+      "<p>已经自动分好组，直接点“开始上课”就行。要调整：点名字，在<b style='color:#b0643a'>长歌组</b>、<b style='color:#3f6f6a'>清弦组</b>、不分组之间切换。</p>" +
       "<div class='chips'></div><div id='cnt' style='color:#8a8177'></div>" +
       "<div class='btns'>" + (editing ? "<button id='save'>保存分组，回到大屏</button>" :
         "<button id='start'>开始上课</button><button id='resume' class='sec' style='display:none'>回到刚才的课堂</button><a class='sec' href='xue.html?d=" + L.n + "&preview=1' target='_blank'>试课（打开学生页，不计入课堂）</a><a class='sec' href='index.html?d=" + other + "'>换到第" + (other === 1 ? "一" : "二") + "节</a><a class='sec' href='../index.html'>退出</a>") + "</div>" +
