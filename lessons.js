@@ -92,6 +92,11 @@ window.HORA_LESSONS = [
     blurb: "墙角的蜘蛛小八不服气：两百多年前那个英国人写的，哪句是看见的，哪句是猜的？你来当核查员。最后回头看上个单元的蚂蚁。",
     open: 3, total: 3,
     pic: "zhizhu/img/cover.webp", picAlt: "示意画：墙角一张平铺的蛛网，网中间的洞口趴着一只小蜘蛛" },
+  { id: "g9-fuxi", folder: "fuxi9", grade: 9, title: "期末复习", author: "九年级",
+    blurb: "重点复习、背诵《岳阳楼记》《醉翁亭记》。一页看清考试范围和答题方法，点一下直接去学过的课里复习。",
+    open: 1, total: 1, unit: "页", static: true,
+    /* 12-09 老师：复习不必复杂，跳转到已有的课就行，不重复做。只新写了考试范围和答题方法 */
+    pic: "yueyanglou/img/5b-tower.webp", picAlt: "示意画：洞庭湖边的岳阳楼" },
   { id: "g9-yueyanglou", folder: "yueyanglou", grade: 9, title: "岳阳楼记", author: "范仲淹",
     blurb: "《岳阳楼记》与杜甫《登岳阳楼》。一悲一喜之外，范仲淹想要的是哪一种？",
     open: 8, total: 8, unit: "课时", static: true,   // 独立页面（原课件），不走引擎、不连表格
