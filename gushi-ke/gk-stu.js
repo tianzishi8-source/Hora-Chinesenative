@@ -148,6 +148,7 @@
       "<span class='grow'></span>" + (me ? "<span class='chip'>" + esc(me) + (g ? " · " + esc(g) : "") + "</span>" : "") +
       "<span class='bar'><i style='width:" + Math.round(100 * idx / (L.steps.length - 1)) + "%'></i></span>";
     $("#top").insertBefore(muteBtn(), $("#top .bar"));
+    if (!PREVIEW && me) { var xb = el("<button class='chip mute'>离开课堂</button>"); xb.onclick = function () { if (!confirm("离开课堂？你的进度已经保存，下次从首页再点进这节课，会接着刚才那一步做。")) return; stopVoice(); store(); location.href = "../index.html"; }; $("#top").insertBefore(xb, $("#top .bar")); }
     if (PREVIEW) { var qb = el("<button class='chip mute'>退出试课</button>"); qb.onclick = function () { stopVoice(); try { window.close(); } catch (e) {} setTimeout(function () { if (history.length > 1) history.back(); else location.href = "index.html"; }, 150); }; $("#top").insertBefore(qb, $("#top .bar")); }
   }
 
