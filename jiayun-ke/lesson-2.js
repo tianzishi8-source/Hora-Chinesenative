@@ -1173,15 +1173,15 @@ window.LIVE_LESSON = {
     "voice": "teller",
     "shots": [
      {
-      "img": "jy-duipai.webp",
+      "img": "jy-duipai.webp?v=2",
       "line": "贾芸接了，看那批上银数批了二百两，心中喜悦，"
      },
      {
-      "img": "jy-duipai.webp",
+      "img": "jy-duipai.webp?v=2",
       "line": "翻身走到银库上领了银子，回家告诉母亲。自是母子俱喜。"
      },
      {
-      "img": "jy-dawn.webp",
+      "img": "jy-dawn.webp?v=2",
       "line": "次日五更，贾芸先找了倪二还了银子，又拿了五十两银子，出西门找到花儿匠方椿家里去买树。"
      }
     ]
@@ -1195,7 +1195,7 @@ window.LIVE_LESSON = {
    "sec": 2,
    "who": "qx",
    "say": "拿到二百两，第一件事，是天不亮就去还倪二。",
-   "bg": "jy-dawn.webp",
+   "bg": "jy-dawn.webp?v=2",
    "vis": {
     "type": "none"
    }

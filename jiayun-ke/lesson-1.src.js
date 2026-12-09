@@ -384,10 +384,10 @@ window.LIVE_LESSON = {
 
     /* ───── 八、二百两 ───── */
     { sec: 7, scene: { brief: true, voice: "teller", shots: [
-      { img: "jy-duipai.webp", line: "贾芸接了，看那批上银数批了二百两，心中喜悦，" },
-      { img: "jy-duipai.webp", line: "翻身走到银库上领了银子，回家告诉母亲。自是母子俱喜。" },
-      { img: "jy-dawn.webp", line: "次日五更，贾芸先找了倪二还了银子，又拿了五十两银子，出西门找到花儿匠方椿家里去买树。" }] }, stu: { type: "wait", prompt: "看投屏：二百两银子到手了。" } },
-    { sec: 7, who: "qx", say: "拿到二百两，第一件事，是天不亮就去还倪二。", bg: "jy-dawn.webp" },
+      { img: "jy-duipai.webp?v=2", line: "贾芸接了，看那批上银数批了二百两，心中喜悦，" },
+      { img: "jy-duipai.webp?v=2", line: "翻身走到银库上领了银子，回家告诉母亲。自是母子俱喜。" },
+      { img: "jy-dawn.webp?v=2", line: "次日五更，贾芸先找了倪二还了银子，又拿了五十两银子，出西门找到花儿匠方椿家里去买树。" }] }, stu: { type: "wait", prompt: "看投屏：二百两银子到手了。" } },
+    { sec: 7, who: "qx", say: "拿到二百两，第一件事，是天不亮就去还倪二。", bg: "jy-dawn.webp?v=2" },
     { sec: 7, who: "jy", say: "老二，那包银子救了我的急。一分不少，你点一点。", imag: true },
     { sec: 7, who: "ni", say: "天还没亮呢，就来还了？好！二爷是个讲信用的！", imag: true },
     { sec: 7, who: "hy", say: "五更，就是凌晨三点到五点。接银子时，他先算好了“还的起”；事一成，头一件事就去还。" },
