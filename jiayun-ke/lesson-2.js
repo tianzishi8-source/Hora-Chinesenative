@@ -64,50 +64,58 @@ window.LIVE_LESSON = {
   "teller": {
    "name": "说书人",
    "img": [
-    "../chars/shuoshu_outfit_hlm_idle.webp?v=1"
+    "../chars/shuoshu_outfit_hlm_idle.webp?v=5"
    ],
-   "talk": "../chars/shuoshu_outfit_hlm_talk.webp?v=1",
-   "face": "../chars/shuoshu_outfit_hlm_idle.webp?v=1"
+   "talk": "../chars/shuoshu_outfit_hlm_talk.webp?v=5",
+   "face": "../chars/shuoshu_outfit_hlm_idle.webp?v=5"
   },
   "jy": {
    "name": "贾芸",
    "img": [
-    "../chars/jiayun_outfit_hlm_idle.webp?v=1"
+    "../chars/jiayun_outfit_hlm_idle.webp?v=5"
    ],
-   "talk": "../chars/jiayun_outfit_hlm_talk.webp?v=1",
-   "face": "../chars/jiayun_outfit_hlm_idle.webp?v=1"
+   "talk": "../chars/jiayun_outfit_hlm_talk.webp?v=5",
+   "face": "../chars/jiayun_outfit_hlm_idle.webp?v=5"
   },
   "bu": {
    "name": "卜世仁（舅舅）",
    "img": [
-    "../chars/bushiren_outfit_hlm_idle.webp?v=1"
+    "../chars/bushiren_outfit_hlm_idle.webp?v=5"
    ],
-   "talk": "../chars/bushiren_outfit_hlm_talk.webp?v=3",
-   "face": "../chars/bushiren_outfit_hlm_idle.webp?v=1"
+   "talk": "../chars/bushiren_outfit_hlm_talk.webp?v=5",
+   "face": "../chars/bushiren_outfit_hlm_idle.webp?v=5"
   },
   "ni": {
    "name": "倪二",
    "img": [
-    "../chars/nier_outfit_hlm_idle.webp?v=2"
+    "../chars/nier_outfit_hlm_idle.webp?v=5"
    ],
-   "talk": "../chars/nier_outfit_hlm_talk.webp?v=3",
-   "face": "../chars/nier_outfit_hlm_idle.webp?v=2"
+   "talk": "../chars/nier_outfit_hlm_talk.webp?v=5",
+   "face": "../chars/nier_outfit_hlm_idle.webp?v=5"
   },
   "fj": {
    "name": "凤姐",
    "img": [
-    "../chars/fengjie_outfit_hlm_idle.webp?v=2"
+    "../chars/fengjie_outfit_hlm_idle.webp?v=5"
    ],
-   "talk": "../chars/fengjie_outfit_hlm_talk.webp?v=2",
-   "face": "../chars/fengjie_outfit_hlm_idle.webp?v=2"
+   "talk": "../chars/fengjie_outfit_hlm_talk.webp?v=5",
+   "face": "../chars/fengjie_outfit_hlm_idle.webp?v=5"
   },
   "by": {
    "name": "宝玉",
-   "img": []
+   "img": [
+    "../chars/baoyu_outfit_hlm_idle.webp?v=5"
+   ],
+   "talk": "../chars/baoyu_outfit_hlm_talk.webp?v=5",
+   "face": "../chars/baoyu_outfit_hlm_idle.webp?v=5"
   },
   "jl": {
    "name": "贾琏",
-   "img": []
+   "img": [
+    "../chars/jialian_outfit_hlm_idle.webp?v=5"
+   ],
+   "talk": "../chars/jialian_outfit_hlm_talk.webp?v=5",
+   "face": "../chars/jialian_outfit_hlm_idle.webp?v=5"
   },
   "jm": {
    "name": "舅母",

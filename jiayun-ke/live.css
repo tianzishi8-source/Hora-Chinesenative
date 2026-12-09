@@ -320,7 +320,7 @@ body.askon #waitBar{display:none}
 .cards:not(.wide) .card b{font-size:3.4vw}
 .cards:not(.wide) .card i{font-size:1.6vw}
 /* 袁枚：膝上立绘，站右边（和故事人物一样） */
-#c-ym,#c-teller,#c-jy,#c-bu,#c-ni,#c-fj{right:-6vw}
+#c-ym,#c-teller,#c-jy,#c-bu,#c-ni,#c-fj,#c-by,#c-jl{right:-6vw}
 
 /* 12-07 老师：界面太挤；原文卡挡住人物和对话框。
    原文卡也只占中间一栏（不再盖住两边人物）；中间的卡片高度＝顶栏到对话框之间的空当，放不下就整体缩小；对话框字小一号；计时圈缩小放右上 */
