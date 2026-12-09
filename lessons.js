@@ -167,12 +167,14 @@ window.HORA_LESSONS = [
     pic: "maiqi/img/mq-cover.webp?v=2", picAlt: "示意画：圣诞前夜，煤气灯亮着的旧公寓小窗，篱笆上一只灰白色的猫" },
   { id: "g9-jiayun-ke", folder: "jiayun-ke", grade: 9, title: "贾芸谋差", author: "曹雪芹",
     blurb: "你就是贾府的穷亲戚贾芸，想谋一份差事。求舅舅、遇倪二、见凤姐——每个人嘴上说的，和心里想的，一样吗？",
-    open: 1, total: 1, unit: "课时",
-    /* 12-09：两节连上，课堂投屏（全班看大屏）。第五单元“话里有话” */
+    open: 2, total: 2, unit: "课时",
+    /* 12-09：两课时连上，课堂投屏（全班看大屏）。第五单元“话里有话” */
     chooseLead: "上课时老师开了大屏，弦歌会自动弹出“进入课堂”；也可以在这里选。",
     choose: [
-      { label: "课堂 · 学生", folder: "jiayun-ke/xue.html", desc: "上课时用：选自己的名字，跟着投屏作答。" },
-      { teacher: true, label: "课堂 · 投屏（老师用）", folder: "jiayun-ke/index.html", desc: "老师在投屏电脑上打开：课前准备、上课、试课、预览审课。两节连上，第一节末停在课间休息。" }
+      { label: "第1课时 · 课堂", folder: "jiayun-ke/xue.html", desc: "求舅舅、遇倪二。上课时用：选自己的名字，跟着投屏作答。" },
+      { teacher: true, label: "第1课时 · 投屏（老师用）", folder: "jiayun-ke/index.html", desc: "走进贾府 → 宝玉认儿子 → 差事给了芹儿 → 求舅舅 → 遇倪二。" },
+      { label: "第2课时 · 课堂", folder: "jiayun-ke/xue.html?d=2", desc: "见凤姐。上课时用：选自己的名字，跟着投屏作答。" },
+      { teacher: true, label: "第2课时 · 投屏（老师用）", folder: "jiayun-ke/day2.html", desc: "送礼见凤姐 → 隔窗过招 → 二百两 → 本事还是毛病 → 动笔。" }
     ],
     pic: "jiayun-ke/img/jy-mansion.webp", picAlt: "示意画：贾府全景" }
 ];

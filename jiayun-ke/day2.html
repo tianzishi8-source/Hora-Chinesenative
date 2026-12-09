@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* 投屏页只给老师：学生签到弦歌后误点进来，不让开课（开课会把全班推进课堂） */
+try { var _hs = sessionStorage.getItem("hora-session"), _ht = sessionStorage.getItem("hora-teacher"); if (_hs && !_ht) { document.addEventListener("DOMContentLoaded", function () { document.body.innerHTML = '<div style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#1f2a2e;color:#f6ecd8;font:600 24px/1.6 sans-serif;text-align:center;padding:30px">这是老师的投屏页。<br>同学请回弦歌，点“课堂 · 学生”。</div>'; }); } } catch (e) {}
+</script>
+<title>贾芸谋差 · 第2课时 · 课堂版（投屏）</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css">
+<link rel="stylesheet" href="live.css?v=11">
+</head>
+<body>
+<div id="bg"></div><div id="bg2" style="opacity:0"></div><div id="veil"></div>
+
+<div id="top"><div id="prog"></div><div id="clock"></div><div id="score"></div><div id="seccd"></div></div>
+<div id="mood"></div>
+<div id="stage"></div>
+
+<div class="who gone" id="c-hy"><img alt=""></div>
+<div class="who gone" id="c-qx"><img alt=""></div>
+<div class="who gone" id="c-cg"><img alt=""></div>
+<div class="who gone" id="c-teller"><img alt=""></div>
+<div class="who gone" id="c-jy"><img alt=""></div>
+<div class="who gone" id="c-bu"><img alt=""></div>
+<div class="who gone" id="c-ni"><img alt=""></div>
+<div class="who gone" id="c-fj"><img alt=""></div>
+<div id="star"></div>
+
+<div id="invite">请 <b id="inviteName"></b> 同学<span id="inviteInfo"></span><button id="reroll" title="这位同学不在，才换一位">不在？换一位</button></div>
+<div id="tense"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="47"/></svg><b>0</b><span>秒</span></div>
+<div id="ntimer"></div>
+<div id="tip"></div>
+<div id="waitBar">⏸ 等助教老师点“继续”（或按空格键）</div>
+<div id="sub" class="empty"></div>
+<div id="cap"></div>
+
+<div class="dlg" id="judge"><h3 id="judgeQ"></h3><div class="bt" id="judgeBt"></div></div>
+<div class="dlg" id="tight"><h3>时间有点紧　<span id="tightName"></span></h3>
+  <div class="bt"><button id="tightGo" class="alt">继续这一步</button><button id="tightSkip" class="sug">跳过，留到课后</button></div>
+  <div class="cd" id="tightCd"></div></div>
+
+<div id="ctrl">
+  <button id="bPrev">◀ 上一步</button>
+  <button id="bPause">暂停</button>
+  <button id="bAdd">＋30秒</button>
+  <button id="bJump">跳到环节</button>
+  <span id="cnt" title="只有助教老师看得到"></span>
+  <button id="bSet">设置</button>
+  <button id="bFull">全屏</button>
+  <button id="bExit" title="结束这节课，回到开始页">退出</button>
+  <button id="bNext">继续 ▶</button>
+</div>
+<div id="toast"></div>
+<div id="join">连接中…</div>
+
+<div class="dlg" id="jumpDlg"><h3>跳到哪个环节？</h3><div class="bt" id="jumpBt"></div></div>
+<div class="dlg" id="setDlg"><h3>播放设置（这台电脑会记住）</h3>
+  <div class="setrow"><label><input type="checkbox" id="sAuto"> 自动播放（需要助教老师时，主讲老师会请你点“继续”）</label></div>
+  <div class="setrow">人声音量 <input type="range" id="sVol" min="100" max="300" step="10"> <span id="lVol"></span></div>
+  <div class="setrow">配音语速 <input type="range" id="sRate" min="80" max="130" step="5"> <span id="lRate"></span></div>
+  <div class="setrow">背景音 <input type="range" id="sAmb" min="0" max="40" step="1"> <span id="lAmb"></span></div>
+  <div class="setrow"><label><input type="checkbox" id="sPv"> 预览审课时也放配音</label></div>
+  <div class="bt"><button id="sTry" class="alt">试听一句</button><button id="sClose">好了</button></div></div>
+
+<div id="pv"><div class="pvh">预览审课　← → 或空格翻页，点目录跳转<button id="pvHide">收起／展开</button></div>
+  <div id="pvStu"></div><div id="pvList"></div></div>
+
+<div id="start">
+  <h1>贾芸谋差 · 第2课时</h1>
+  <p>课堂版 · 主讲：徽音老师（AI）　助教：现场老师</p>
+  <p class="sm">今天不分队、不计队分：回答有原文依据的同学，名字会亮出来表扬。没有设备的同学，点名字下的“没设备？”，标成纸上作答，也会被点名。</p>
+  <p class="sm">第2课时：送礼见凤姐 → 隔窗过招 → 二百两 → 本事还是毛病 → 动笔。贾芸、卜世仁、倪二、凤姐、说书人用各自的声音说课文里的话。“交了几人”只显示在右下角控制条上，学生看不到。</p>
+  <p class="sm">学生不用另发链接：在弦歌签到的九年级同学，等你点了“课前阅读”“课前准备”或“开始上课”，屏幕上会弹出“老师开始上课了”，5 秒后自动进入课堂。只预览、不想推送时，用“预览审课”或“试课”。</p>
+  <p class="sm" style="opacity:.7">备用：学生也可以在弦歌点《贾芸谋差》→“课堂 · 学生”。<b id="stuUrl" style="display:none"></b></p>
+  <div class="names" id="startNames"></div>
+  <p id="startCount"></p>
+  <div id="preBox" style="display:none"><div class="prepT">课前阅读　<b id="preCd"></b>　<button id="preLess" class="mini">－5分钟</button><button id="preMore" class="mini">＋5分钟</button></div><p id="preTip"></p><p id="preCnt" class="sm"></p></div>
+  <div id="prepBox" style="display:none"><div class="prepT">课前准备　<b id="prepCd">3:00</b></div><ol><li>拿出课本、笔记本和笔</li><li>打开弦歌、签到，会自动进入课堂</li></ol></div>
+  <div class="sbtns"><button id="preBtn" class="pvb" style="display:none">课前阅读（15 分钟）</button><button id="prepBtn" class="pvb">课前准备（3 分钟）</button><button id="startBtn">开始上课</button><button id="resumeBtn" style="display:none"></button><button id="trialBtn" class="pvb" title="照常上一遍，有声音、有计时，但不会把学生推进课堂">试课（不推送学生）</button><button id="pvBtn" class="pvb">预览审课（不计时）</button><button id="startExit" class="pvb" style="display:none">不上了，结束课堂</button><button id="startSet" class="pvb">播放设置</button><button id="startFull" class="pvb">全屏</button></div>
+  <small>上课中：空格键或“继续”＝下一步；右下角“退出”＝结束这节课、回到开始页；鼠标移到右下角显示控制条。“全屏”按钮可以进入／退出全屏，Esc 也能退出。</small>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../ketang/roster.js"></script>
+<script src="lesson-2.js?v=1"></script>
+<script src="voice/index.js?v=3"></script>
+<script src="sync.js?v=2"></script>
+<script src="live.js?v=24"></script>
+<script>document.getElementById("stuUrl").textContent = location.href.replace(/[^/]*$/, "") + "xue.html";</script>
+</body>
+</html>
