@@ -88,18 +88,18 @@ window.LIVE_LESSON = {
   "ni": {
    "name": "倪二",
    "img": [
-    "../chars/nier_outfit_hlm_idle.webp?v=1"
+    "../chars/nier_outfit_hlm_idle.webp?v=2"
    ],
-   "talk": "../chars/nier_outfit_hlm_talk.webp?v=2",
-   "face": "../chars/nier_outfit_hlm_idle.webp?v=1"
+   "talk": "../chars/nier_outfit_hlm_talk.webp?v=3",
+   "face": "../chars/nier_outfit_hlm_idle.webp?v=2"
   },
   "fj": {
    "name": "凤姐",
    "img": [
-    "../chars/fengjie_outfit_hlm_idle.webp?v=1"
+    "../chars/fengjie_outfit_hlm_idle.webp?v=2"
    ],
-   "talk": "../chars/fengjie_outfit_hlm_talk.webp?v=1",
-   "face": "../chars/fengjie_outfit_hlm_idle.webp?v=1"
+   "talk": "../chars/fengjie_outfit_hlm_talk.webp?v=2",
+   "face": "../chars/fengjie_outfit_hlm_idle.webp?v=2"
   },
   "by": {
    "name": "宝玉",

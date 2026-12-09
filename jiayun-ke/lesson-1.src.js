@@ -30,8 +30,8 @@ window.LIVE_LESSON = {
     teller: { name: "说书人", img: ["../chars/shuoshu_outfit_hlm_idle.webp?v=1"], talk: "../chars/shuoshu_outfit_hlm_talk.webp?v=1", face: "../chars/shuoshu_outfit_hlm_idle.webp?v=1" },
     jy: { name: "贾芸", img: ["../chars/jiayun_outfit_hlm_idle.webp?v=1"], talk: "../chars/jiayun_outfit_hlm_talk.webp?v=1", face: "../chars/jiayun_outfit_hlm_idle.webp?v=1" },
     bu: { name: "卜世仁（舅舅）", img: ["../chars/bushiren_outfit_hlm_idle.webp?v=1"], talk: "../chars/bushiren_outfit_hlm_talk.webp?v=3", face: "../chars/bushiren_outfit_hlm_idle.webp?v=1" },
-    ni: { name: "倪二", img: ["../chars/nier_outfit_hlm_idle.webp?v=1"], talk: "../chars/nier_outfit_hlm_talk.webp?v=2", face: "../chars/nier_outfit_hlm_idle.webp?v=1" },
-    fj: { name: "凤姐", img: ["../chars/fengjie_outfit_hlm_idle.webp?v=1"], talk: "../chars/fengjie_outfit_hlm_talk.webp?v=1", face: "../chars/fengjie_outfit_hlm_idle.webp?v=1" },
+    ni: { name: "倪二", img: ["../chars/nier_outfit_hlm_idle.webp?v=2"], talk: "../chars/nier_outfit_hlm_talk.webp?v=3", face: "../chars/nier_outfit_hlm_idle.webp?v=2" },
+    fj: { name: "凤姐", img: ["../chars/fengjie_outfit_hlm_idle.webp?v=2"], talk: "../chars/fengjie_outfit_hlm_talk.webp?v=2", face: "../chars/fengjie_outfit_hlm_idle.webp?v=2" },
     by: { name: "宝玉", img: [] },
     jl: { name: "贾琏", img: [] },
     jm: { name: "舅母", img: [] }
