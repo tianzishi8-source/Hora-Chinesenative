@@ -47,7 +47,7 @@ window.LIVE_LESSON = {
       { img: "jy-mansion.webp?v=2", line: "《红楼梦》，曹雪芹写的长篇小说，中国古典小说四大名著之一。" },
       { img: "jy-mansion.webp?v=2", line: "书里写一个大家族——贾府，从极盛，一步步走向衰败。" },
       { img: "jy-mansion.webp?v=2", line: "曹雪芹自己家，祖上三代做江宁织造，后来被抄了家。富贵和冷暖，他都尝过。" },
-      { img: "jy-mansion.webp?v=2", line: "大家族里，有人管家，手里有权有钱；也有穷亲戚，姓贾，家里却快揭不开锅。" }] }, stu: { type: "wait", prompt: "看投屏：说书人带你进贾府。" } },
+      { img: "jy-mansion.webp?v=2", line: "大家族里，有人管家，手里有权有钱；也有本家亲戚，同样姓贾，家道却已经败落，手头很紧。" }] }, stu: { type: "wait", prompt: "看投屏：说书人带你进贾府。" } },
     { sec: 0, who: "teller", say: "今天这一回，只看几个人。先认一认。", vis: { type: "list", n: 6, items: [
       "贾芸：十八岁，贾家本族的穷子弟。父亲早死，和母亲过日子",
       "凤姐（王熙凤）：管着贾府的家，差事归她派。贾芸叫她“婶娘”",
