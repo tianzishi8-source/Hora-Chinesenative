@@ -29,7 +29,7 @@ window.LIVE_LESSON = {
     cg: { name: "长歌", img: ["../chars/changge_outfit_ancient.webp"], talk: "../chars/changge_outfit_ancient_talk2.webp" },
     teller: { name: "说书人", img: ["../chars/shuoshu_outfit_hlm_idle.webp?v=1"], talk: "../chars/shuoshu_outfit_hlm_talk.webp?v=1", face: "../chars/shuoshu_outfit_hlm_idle.webp?v=1" },
     jy: { name: "贾芸", img: ["../chars/jiayun_outfit_hlm_idle.webp?v=1"], talk: "../chars/jiayun_outfit_hlm_talk.webp?v=1", face: "../chars/jiayun_outfit_hlm_idle.webp?v=1" },
-    bu: { name: "卜世仁（舅舅）", img: ["../chars/bushiren_outfit_hlm_idle.webp?v=1"], talk: "../chars/bushiren_outfit_hlm_talk.webp?v=1", face: "../chars/bushiren_outfit_hlm_idle.webp?v=1" },
+    bu: { name: "卜世仁（舅舅）", img: ["../chars/bushiren_outfit_hlm_idle.webp?v=1"], talk: "../chars/bushiren_outfit_hlm_talk.webp?v=3", face: "../chars/bushiren_outfit_hlm_idle.webp?v=1" },
     ni: { name: "倪二", img: ["../chars/nier_outfit_hlm_idle.webp?v=1"], talk: "../chars/nier_outfit_hlm_talk.webp?v=1", face: "../chars/nier_outfit_hlm_idle.webp?v=1" },
     fj: { name: "凤姐", img: ["../chars/fengjie_outfit_hlm_idle.webp?v=1"], talk: "../chars/fengjie_outfit_hlm_talk.webp?v=1", face: "../chars/fengjie_outfit_hlm_idle.webp?v=1" },
     by: { name: "宝玉", img: [] },
@@ -55,6 +55,11 @@ window.LIVE_LESSON = {
       "宝玉：贾府最受宠的少爷，贾芸叫他“宝叔”",
       "卜世仁：贾芸的舅舅，开香料铺",
       "倪二：贾芸的邻居，街上的泼皮，外号“醉金刚”"] } },
+    { sec: 0, who: "teller", say: "今天书里的人还会多说几句。字幕上标着“想象”的，是课堂上替他们想的，书里没有。" },
+    { sec: 0, who: "fj", say: "府里大大小小的差事，都从我手里过。想求我？先学会说话。", imag: true },
+    { sec: 0, who: "bu", say: "我是他亲舅舅，开着香料铺。亲戚归亲戚，买卖归买卖。", imag: true },
+    { sec: 0, who: "ni", say: "醉金刚倪二！这三街六巷，谁不认得我？", imag: true },
+    { sec: 0, who: "jy", say: "我叫贾芸，姓贾，家里却穷。今天，我得给自己谋一条路。", imag: true },
     { sec: 0, who: "teller", say: "今天，你们每一个人，都是贾芸。家里穷，想在府里谋一份差事，手里却没有钱。" },
     { sec: 0, who: "hy", say: "这个单元叫“话里有话”。今天每一场，都要听出人物嘴上说的，和心里想的。", vis: { type: "big", text: "话里有话", small: "嘴上说的　≠　心里想的", core: true } },
     { sec: 0, who: "cg", say: "糟了，我听话只听字面意思。今天怕是要吃亏。" },
@@ -75,7 +80,7 @@ window.LIVE_LESSON = {
     { sec: 1, who: "teller", say: "听听贾芸是怎么接的。", vis: { type: "dist", qid: "a1", text: "宝玉说你“倒像我的儿子”。你怎么接？" } },
     { sec: 1, who: "jy", say: "俗语说的好，‘摇车儿里的爷爷，拄拐棍的孙子’。虽然年纪大，‘山高遮不住太阳’。" },
     { sec: 1, who: "jy", say: "只从我父亲死了，这几年也没人照管，宝叔要不嫌侄儿蠢，认做儿子，就是侄儿的造化了。" },
-    { sec: 1, who: "hy", say: "两句俗语，先弄懂。", vis: { type: "know", compact: true, k: "两句俗语", lines: [
+    { sec: 1, who: "hy", say: "两句俗语，学生可能没听过。看课下注释，在课本上把这两句画下来，旁边写上意思。", paper: true, timer: { s: 45 }, stu: { type: "wait", prompt: "在课本上画出两句俗语，旁边写意思：①摇车儿里的爷爷，拄拐棍的孙子——辈分不看年纪；②山高遮不住太阳——年纪再大，也越不过辈分。" }, vis: { type: "know", compact: true, k: "两句俗语", lines: [
       "摇车儿里的爷爷，拄拐棍的孙子：辈分不看年纪——摇篮里的娃娃，也可能是长辈",
       "山高遮不住太阳：我年纪再大，也越不过您的辈分",
       "造化：福气，运气（课本注释）"] } },
@@ -87,6 +92,7 @@ window.LIVE_LESSON = {
       { label: "说到了（表扬）", star: "听出了贾芸心里的主意", who: "teller", say: "听出来了。一句尴尬的玩笑，被他接成了一次攀亲。", when: { kw: [["靠山", "靠", "照管", "照应", "亲近", "拉近", "攀", "巴结", "讨好", "关系", "帮", "好处", "依靠"]] } },
       { label: "还没说到", who: "teller", say: "再听一遍：他说“这几年也没人照管”。他缺的是什么？", fallback: true }] } },
     { sec: 1, who: "hy", say: "嘴上说的，和心里想的，放在一起看。", vis: { type: "two", text: "话里有话", left: ["嘴上说的", "辈分大于年纪", "认我做儿子，是我的福气"], right: ["心里想的", "没人照管，正缺靠山", "借这句玩笑，跟宝玉拉近"] } },
+    { sec: 1, who: "by", say: "哈哈，这话说得有趣！你倒比我那些小厮会说话。", imag: true },
     { sec: 1, who: "jl", say: "你听见了？认了儿子，不是好开交的。" },
     { sec: 1, who: "qx", say: "贾琏这句，好像也话里有话？" },
     { sec: 1, who: "hy", say: "对。认了儿子，往后就得管他。开交，就是办理、解决。课文说贾芸“最伶俐乖巧”，就是这样。" },
@@ -105,12 +111,14 @@ window.LIVE_LESSON = {
     { sec: 2, who: "hy", say: "选 B。“偏偏你婶娘再三求了我”——真正说了算的，是凤姐。他不想让婶娘知道，自己先求了叔叔。",
       vis: { type: "dist", qid: "b1", text: "贾芸为什么让叔叔“先别提”？", ans: "B．差事是婶娘说了算，不想让婶娘知道自己先求了叔叔" }, wait: 1 },
     { sec: 2, who: "qx", say: "我记下了：这句“先别提”，后面会不会再出来？" },
+    { sec: 2, who: "jl", say: "这小子，倒会看风向。——罢了，横竖是你婶娘做主。", imag: true },
 
     /* ───── 四、求舅舅 ───── */
     { sec: 3, who: "teller", say: "贾芸出了荣国府，一路思量，想出一个主意，一径往舅舅卜世仁家来。卜世仁开着香料铺。", bg: "jy-shop.webp?v=2", stu: { type: "wait", prompt: "看投屏：你来到舅舅的香料铺。" } },
+    { sec: 3, who: "bu", say: "芸哥儿来了？铺子里正忙，有什么话，快说。", imag: true },
     { sec: 3, who: "cg", say: "要是我，就直说：舅舅，借我点香料，回头还你！" },
     { sec: 3, who: "jy", say: "有件事求舅舅帮衬。要用冰片、麝香，好歹舅舅每样赊四两给我，八月节按数送了银子来。" },
-    { sec: 3, who: "hy", say: "“求”“帮衬”“好歹”，客客气气；还说清了什么时候还钱。", vis: { type: "know", compact: true, k: "先弄懂", lines: [
+    { sec: 3, who: "hy", say: "“求”“帮衬”“好歹”，客客气气；还说清了什么时候还钱。看课下注释，把冰片、麝香和“赊”画一画。", timer: { s: 25 }, vis: { type: "know", compact: true, k: "先弄懂", lines: [
       "冰片、麝香：名贵的香料和药材（课本注释）",
       "赊：先拿货，以后再付钱",
       "八月节按数送了银子来：中秋节照数还钱"] } },
@@ -120,7 +128,10 @@ window.LIVE_LESSON = {
     { sec: 3, who: "bu", say: "况且如今这个货也短，你就拿现银子到我们这小铺子里来买，也还没有这些，只好倒扁儿去。这是一件。" },
     { sec: 3, who: "bu", say: "二则你那里有正经事？不过赊了去又是胡闹。你只说舅舅见你一遭儿就派你一遭儿不是。" },
     { sec: 3, who: "bu", say: "你小人儿家很不知好歹，也要立个主意，赚几个钱，弄得穿的吃的，我看着也喜欢。" },
-    { sec: 3, who: "hy", say: "两个词：东道，是做东请客的钱；倒扁儿，没货卖，到别的铺子挪借来应付门面（课本注释）。" },
+    { sec: 3, who: "hy", say: "舅舅这段话里两个词，看课下注释，画下来：东道，倒扁儿。", paper: true, timer: { s: 30 }, stu: { type: "wait", prompt: "在课本上画出“东道”“倒扁儿”，旁边写意思：东道——做东请客的钱；倒扁儿——没货卖，到别的铺子挪借来应付门面。" }, vis: { type: "know", compact: true, k: "看课下注释，画下来", lines: [
+      "东道：做东请客的钱。罚二十两银子的东道，就是罚他出钱请大家",
+      "倒扁儿：自己没货，到别的铺子挪借来应付门面",
+      "“只好倒扁儿去”：舅舅说，你拿现银子来，我也得去别家借货"] } },
     { sec: 3, who: "qx", say: "我数着呢，舅舅这一口气，说了好几层。" },
     { sec: 3, who: "hy", say: "不想借，说一句“不赊”就够了。他却说了一大通。排一排：他一层一层说了什么？",
       vis: { type: "chain", qid: "c1", text: "排一排：舅舅一层一层说了什么？", items: ["C　铺子立了规矩：不许替亲友赊欠", "A　货也短：有现银子也买不到", "D　你没有正经事，赊去是胡闹", "B　你也该立个主意，赚钱养活自己"], shuffled: true },
@@ -132,7 +143,7 @@ window.LIVE_LESSON = {
     { sec: 3, who: "cg", say: "是不是舅舅就是爱唠叨？" },
     { sec: 3, who: "hy", invite: { from: "c2", k: 1, of: 2 }, say: "念一念你写的，说说你的理由。", timer: { s: 40, tense: true } },
     { sec: 3, who: "hy", say: "助教老师，请判断：这位同学说出舅舅的用心了吗？", judge: { qid: "c2", ref: "说到“不想借，又怕落个小气、不顾亲戚的名声，所以找借口、把错推到外甥身上”就算", opts: [
-      { label: "说出来了（表扬）", star: "说出了舅舅一大通话的用心", who: "teller", say: "看透了。不借钱，还想落个好名声。", when: { kw: [["名声", "面子", "小气", "吝啬", "不顾亲戚", "说不过去", "借口", "理由", "推", "怪", "不是他的错", "不是自己", "好看", "体面", "显得", "装"]] } },
+      { label: "说出来了（表扬）", star: "说出了舅舅一大通话的用心", who: "bu", imag: true, say: "哼……小孩子家，倒把舅舅看透了。", when: { kw: [["名声", "面子", "小气", "吝啬", "不顾亲戚", "说不过去", "借口", "理由", "推", "怪", "不是他的错", "不是自己", "好看", "体面", "显得", "装"]] } },
       { label: "还没说到", who: "teller", say: "想一想：一句“不赊”，听起来像个什么样的舅舅？", fallback: true }] } },
     { sec: 3, who: "hy", invite: { from: "c2", k: 2, of: 2 }, say: "你来补充：他图的是什么？", timer: { s: 40, tense: true }, opt: { key: "c2b", name: "再请一位同学说舅舅的用心" } },
     { sec: 3, who: "hy", say: "助教老师，请判断：说出舅舅的用心了吗？", opt: { key: "c2b", name: "再请一位同学说舅舅的用心" }, judge: { qid: "c2", ref: "不想借，又怕落个小气的名声，所以找借口、数落外甥", opts: [
@@ -144,6 +155,7 @@ window.LIVE_LESSON = {
         "动机：不想借，又不想落一个“不顾亲戚”的名声",
         "技巧：先搬规矩，再说缺货，再数落外甥，最后装作关心",
         "性格：吝啬、虚伪，满口道理"] } },
+    { sec: 3, who: "bu", say: "四两冰片、麝香，可不是小数。不借；话还得说圆，省得亲戚说我小气。", imag: "心里话·想象" },
     { sec: 3, who: "teller", say: "外甥会怎么回？听。" },
     { sec: 3, who: "jy", say: "舅舅说的有理。但我父亲没的时候儿，我又小，不知事体。后来听见母亲说，都还亏了舅舅替我们出主意料理的丧事。" },
     { sec: 3, who: "jy", say: "难道舅舅是不知道的：还是有一亩地，两间房子，在我手里花了不成？" },
@@ -154,6 +166,7 @@ window.LIVE_LESSON = {
       stu: { type: "choice", qid: "c3", prompt: "贾芸说：“难道舅舅是不知道的：还是有一亩地，两间房子，在我手里花了不成？”这话里藏着什么？", opts: ["A．家里的地和房子，不是我花掉的——舅舅心里清楚", "B．谢谢舅舅帮忙办了丧事", "C．他想马上把地和房子要回来", "D．他在夸自己会过日子"] }, timer: { s: 30, tense: true } },
     { sec: 3, who: "hy", say: "选 A。表面上谢舅舅料理丧事，话里却是：家产怎么没的，舅舅您最清楚。",
       vis: { type: "dist", qid: "c3", text: "话里藏着什么？", ans: "A．家里的地和房子，不是我花掉的——舅舅心里清楚" }, wait: 1 },
+    { sec: 3, who: "bu", say: "这孩子，话里带着刺。这个茬，我可不能接。", imag: "心里话·想象" },
     { sec: 3, who: "hy", say: "课本探究二：有一个版本，把“舅舅说的有理”写成“舅舅说的倒干净”。你认为哪一句更合适？",
       vis: { type: "dist", qid: "c4", text: "“舅舅说的有理”还是“舅舅说的倒干净”？哪一句更合适？", quotes: true },
       stu: { type: "choicetext", qid: "c4", min: 8, prompt: "课本探究二：贾芸回舅舅的第一句，“舅舅说的有理”和“舅舅说的倒干净”，哪一句更合适？选一个，写出理由。", opts: ["舅舅说的有理", "舅舅说的倒干净"], frame: "因为＿＿＿＿", max: 80 }, timer: { s: 60, tense: true } },
@@ -193,6 +206,7 @@ window.LIVE_LESSON = {
     { sec: 3, who: "hy", say: "选 B。“装胖”，就是打肿脸充胖子。舅母一句话，就把留饭的客气话说破了。",
       vis: { type: "dist", qid: "c5", text: "这顿饭，贾芸吃得成吗？", ans: "B．吃不成：家里连米都没有，留饭只是一句客气话" }, wait: 1 },
     { sec: 3, who: "teller", say: "夫妻两个说话，那贾芸早说了几个“不用费事”，去的无影无踪了。" },
+    { sec: 3, who: "bu", say: "走了？也好，省下半斤面。", imag: true },
     { sec: 3, who: "cg", say: "走得好。再待下去，我都替他脸红。" },
     { sec: 3, who: "hy", say: "三条笔记，写到课本上。",
       vis: { type: "note", lines: ["舅舅那一大段话旁：拒绝分四层——规矩、缺货、数落、假关心；吝啬又虚伪", "“舅舅说的有理”旁：先顺着，再摆事实，绵里藏针，不像口舌交锋", "“还装胖呢”旁：舅母一句话，说破了留饭的客气话"] },
@@ -200,9 +214,9 @@ window.LIVE_LESSON = {
 
     /* ───── 五、遇倪二 ───── */
     { sec: 4, scene: { brief: true, voice: "teller", shots: [
-      { img: "jy-street.webp", line: "贾芸赌气离了母舅家门，一径回来，心下正自烦恼，" },
-      { img: "jy-street.webp", line: "一边想，一边走，低着头，不想一头就碰在一个醉汉身上，" }] }, stu: { type: "wait", prompt: "看投屏：天快黑了，你走在回家的街上。" } },
-    { sec: 4, who: "ni", say: "你瞎了眼？碰起我来了！", bg: "jy-street.webp" },
+      { img: "jy-street.webp?v=2", line: "贾芸赌气离了母舅家门，一径回来，心下正自烦恼，" },
+      { img: "jy-street.webp?v=2", line: "一边想，一边走，低着头，不想一头就碰在一个醉汉身上，" }] }, stu: { type: "wait", prompt: "看投屏：天快黑了，你走在回家的街上。" } },
+    { sec: 4, who: "ni", say: "你瞎了眼？碰起我来了！", bg: "jy-street.webp?v=2" },
     { sec: 4, who: "teller", say: "原来是紧邻倪二。这倪二是个泼皮，专放重利债，在赌博场吃饭，专爱喝酒打架。" },
     { sec: 4, who: "jy", say: "老二，住手，是我冲撞了你。" },
     { sec: 4, who: "ni", say: "原来是贾二爷，我该死！这会子那里去？" },
@@ -217,12 +231,13 @@ window.LIVE_LESSON = {
     { sec: 4, who: "ni", say: "也罢，你也不必愁，我这里现有几两银子，你要用只管拿去。我们好街坊，这银子是不要利钱的。", bg: "jy-silver.webp" },
     { sec: 4, who: "hy", say: "答案是 C。", vis: { type: "dist", qid: "d1", text: "倪二会怎样？", ans: "C．借钱给贾芸，不要利钱" }, wait: 1 },
     { sec: 4, who: "qx", say: "专放重利债的人，借钱不要利钱？我愣住了。" },
+    { sec: 4, who: "ni", say: "二爷，我倪二放债，是放给那些赖账的。好街坊有难处，谈什么利钱！", imag: true },
     { sec: 4, who: "hy", say: "亲舅舅和这个泼皮，放在一起看。", vis: { type: "two", text: "亲舅舅和泼皮邻居", left: ["舅舅卜世仁", "亲戚，开着铺子", "话说了一大通", "四两香料也不赊"], right: ["邻居倪二", "泼皮，专放重利债", "话不多，很爽快", "一包银子，不要利钱"] } },
     { sec: 4, who: "hy", say: "原书这一回的回目是“醉金刚轻财尚义侠”，课本没有选。轻财尚义：不把钱看重，讲义气。人情冷暖，一比就清楚。" },
     { sec: 4, who: "hy", say: "你就是贾芸，手里拿着这包银子。你心里第一个念头是什么？写一句。",
       vis: { type: "wall", qid: "d2", text: "拿着倪二的银子，你心里第一个念头是什么？" },
       stu: { type: "input", qid: "d2", min: 6, prompt: "你是贾芸，手里拿着倪二给的一包银子。你心里第一个念头是什么？写一句。", max: 60 }, timer: { s: 40, tense: true } },
-    { sec: 4, who: "teller", say: "贾芸心里也十分稀罕。听听他是怎么想的。", bg: "jy-street.webp" },
+    { sec: 4, who: "teller", say: "贾芸心里也十分稀罕。听听他是怎么想的。", bg: "jy-street.webp?v=2" },
     { sec: 4, who: "jy", say: "那倪二倒果然有些意思；只是怕他一时醉中慷慨，到明日加倍来要，怎么好呢？" },
     { sec: 4, who: "jy", say: "不妨，等那件事成了，可也加倍还的起他。" },
     { sec: 4, who: "teller", say: "他走到一个钱铺里，将那银子称了称，分两不错，心下越发喜欢。", bg: "jy-scales.webp?v=2" },
@@ -234,6 +249,7 @@ window.LIVE_LESSON = {
       stu: { type: "choice", qid: "d3", prompt: "贾芸对母亲说：“在西府里等琏二叔来着。”他为什么不说舅舅的事？", opts: ["A．怕母亲生气", "B．怕母亲去找舅舅要钱", "C．想独占那包银子", "D．忘了"] }, timer: { s: 20, tense: true } },
     { sec: 4, who: "hy", say: "选 A。课本写着：“贾芸恐母亲生气”。今天他说得不全是实话的话，我们都记着，最后一起算一算。",
       vis: { type: "dist", qid: "d3", text: "贾芸为什么瞒着母亲？", ans: "A．怕母亲生气" }, wait: 1 },
+    { sec: 4, who: "jy", say: "娘要是知道了，只怕又要伤心一场。舅舅的事，就烂在我肚子里罢。", imag: "心里话·想象" },
     { sec: 4, who: "hy", say: "两条笔记。",
       vis: { type: "note", lines: ["倪二借银旁：泼皮反倒轻财尚义——和亲舅舅一比，人情冷暖", "“加倍还的起他”旁：贾芸感激又精明；瞒母亲，是怕她生气"] },
       stu: { type: "wait", prompt: "写到课本上：①倪二借银旁：泼皮反倒轻财尚义——和亲舅舅一比，人情冷暖。②“加倍还的起他”旁：贾芸感激又精明；瞒母亲，是怕她生气。" }, timer: { s: 50 }, paper: true },
@@ -241,9 +257,9 @@ window.LIVE_LESSON = {
       stu: { type: "wait", prompt: "课间休息。下一节：贾芸去见凤姐。" }, hold: true, tip: "第一节结束。课间就停在这里；第二节上课时点“继续”。" },
 
     /* ───── 六、送礼见凤姐 ───── */
-    { sec: 5, who: "hy", say: "上课！贾芸手里有了银子。第二天一早，他做了什么？", bg: "jy-giftbox.webp", stu: { type: "wait", prompt: "第二节开始：看投屏。" } },
+    { sec: 5, who: "hy", say: "上课！贾芸手里有了银子。第二天一早，他做了什么？", bg: "jy-giftbox.webp?v=2", stu: { type: "wait", prompt: "第二节开始：看投屏。" } },
     { sec: 5, scene: { brief: true, voice: "teller", shots: [
-      { img: "jy-giftbox.webp", line: "次日一早起来，洗了脸，便出南门大街，大香铺里买了冰、麝，往荣国府来。" },
+      { img: "jy-giftbox.webp?v=2", line: "次日一早起来，洗了脸，便出南门大街，大香铺里买了冰、麝，往荣国府来。" },
       { img: "jy-sweep.webp?v=2", line: "打听贾琏出了门，贾芸便往后面来。" },
       { img: "jy-sweep.webp?v=2", line: "到贾琏院门前，只见几个小厮，拿着大高笤帚在那里扫院子呢。" }] }, stu: { type: "wait", prompt: "看投屏：你揣着冰片、麝香，来到贾琏院门前。" } },
     { sec: 5, who: "qx", say: "他偏偏挑贾琏出门的时候来？", bg: "jy-sweep.webp?v=2" },
@@ -259,7 +275,7 @@ window.LIVE_LESSON = {
     { sec: 5, who: "cg", say: "我就说：婶娘，这是给您的香料，请您派我个差事！" },
     { sec: 5, who: "hy", invite: { from: "e1", k: 1, of: 1 }, say: "念一念你写的，就当你正对着凤姐说。", timer: { s: 30, tense: true } },
     { sec: 5, who: "hy", say: "助教老师，请判断：这句话，能让凤姐停下来吗？", judge: { qid: "e1", ref: "没有一开口就提差事、提礼物；先问候、关心、夸到她心里去，就算", opts: [
-      { label: "能（表扬）", star: "开口就说到凤姐心里", who: "teller", say: "这样开口，凤姐说不定真会停下来。", when: { kw: [["婶娘", "婶子", "惦记", "想", "辛苦", "累", "身子", "操心", "能干", "周全", "母亲", "娘", "好"]] } },
+      { label: "能（表扬）", star: "开口就说到凤姐心里", who: "fj", imag: true, say: "嗯？这话听着，倒顺耳。", when: { kw: [["婶娘", "婶子", "惦记", "想", "辛苦", "累", "身子", "操心", "能干", "周全", "母亲", "娘", "好"]] } },
       { label: "还不能", who: "teller", say: "一开口就提礼物、提差事，凤姐只怕走得更快。听听贾芸怎么说。", fallback: true }] } },
     { sec: 5, who: "jy", say: "只是身上不大好，倒时常惦记着婶娘，要瞧瞧，总不能来。" },
     { sec: 5, who: "fj", say: "可是你会撒谎！不是我提起，他也就不想我了。" },
@@ -272,14 +288,15 @@ window.LIVE_LESSON = {
       stu: { type: "input", qid: "e2", min: 10, prompt: "贾芸说：“侄儿不怕雷劈，就敢在长辈儿跟前撒谎了？昨儿晚上还提起婶娘来……”这几句话，为什么能让凤姐止住了步？", max: 80 }, timer: { s: 60, tense: true } },
     { sec: 5, who: "hy", invite: { from: "e2", k: 1, of: 1 }, say: "念一念，说说你的发现。", timer: { s: 35, tense: true } },
     { sec: 5, who: "hy", say: "助教老师，请判断：这位同学说到“借母亲的口”或“夸到凤姐心里”了吗？", judge: { qid: "e2", ref: "说到一点就算：①借母亲的口夸，不像当面拍马屁；②先发誓“不怕雷劈”；③夸的正是凤姐最得意的：事多、身子弱，却料理得周全", opts: [
-      { label: "说到了（表扬）", star: "品出了贾芸奉承话的巧", who: "teller", say: "品出来了：借母亲的口夸，凤姐听着才舒服。", when: { kw: [["母亲", "娘", "妈", "别人", "背后", "雷劈", "发誓", "誓", "辛苦", "累", "能干", "周全", "精神", "事情多", "身子", "夸", "奉承", "心里", "真"]] } },
+      { label: "说到了（表扬）", star: "品出了贾芸奉承话的巧", who: "fj", imag: true, say: "借你娘的口来夸我……这一招，倒被你们看出来了。", when: { kw: [["母亲", "娘", "妈", "别人", "背后", "雷劈", "发誓", "誓", "辛苦", "累", "能干", "周全", "精神", "事情多", "身子", "夸", "奉承", "心里", "真"]] } },
       { label: "还没说到", who: "teller", say: "再看一遍：夸凤姐的话，是谁说的？", fallback: true }] } },
     { sec: 5, who: "hy", say: "课本“词句品味”第一条，就是这几句。", vis: { type: "know", compact: true, k: "这几句，妙在哪里", lines: [
       "先发誓：“不怕雷劈”——先把“撒谎”的话头堵住",
       "再借母亲的口夸：不是我当面拍马屁，是家里人背后说的",
       "夸到心坎上：身子单弱、事情又多，却料理得周周全全",
       "真真假假，“甜而不腻”——说话“乖巧”"] } },
-    { sec: 5, who: "fj", say: "怎么好好的，你们娘儿两个在背地里嚼起我来？", bg: "jy-giftbox.webp" },
+    { sec: 5, who: "fj", say: "这小猴儿，嘴倒甜。明知是奉承，听着倒也受用。", imag: "心里话·想象" },
+    { sec: 5, who: "fj", say: "怎么好好的，你们娘儿两个在背地里嚼起我来？", bg: "jy-giftbox.webp?v=2" },
     { sec: 5, who: "hy", say: "该拿出香料了。怎么拿？听他说。" },
     { sec: 5, who: "jy", say: "只因我有个极好的朋友，家里有几个钱，现开香铺，因他身上捐了个通判，前儿选了云南不知那一处，连家眷一齐去，" },
     { sec: 5, who: "jy", say: "他这香铺也不开了，就把账物攒了一攒，该给人的给人，该贱发的贱发了，像这贵重的货，都分着送与亲朋。" },
@@ -313,12 +330,13 @@ window.LIVE_LESSON = {
       stu: { type: "choice", qid: "e4", prompt: "凤姐本想告诉贾芸派他差事，话到嘴边，一字不提。为什么？", opts: ["A．不打算给贾芸差事", "B．怕贾芸看轻了：以为送点香料，就能管事", "C．忘了这回事", "D．不喜欢这些香料"] }, timer: { s: 25, tense: true } },
     { sec: 5, who: "hy", say: "选 B。课本写着：“又恐他看轻了，只说得了这点儿香料，就许他管事了。”凤姐也在算。",
       vis: { type: "dist", qid: "e4", text: "凤姐为什么一字不提？", ans: "B．怕贾芸看轻了：以为送点香料，就能管事" }, wait: 1 },
+    { sec: 5, who: "fj", say: "香料我收下了。差事么，先吊他两天，省得他以为这么容易。", imag: "心里话·想象" },
     { sec: 5, who: "hy", say: "三条笔记。",
       vis: { type: "note", lines: ["“不怕雷劈”旁：先发誓，再借母亲的口奉承；真真假假，甜而不腻", "香料来历旁：说成朋友送的——不像求人办事，凤姐收得心安；又捧了凤姐", "“一字不提”旁：凤姐怕被看轻——收了礼马上派差，有失身份"] },
       stu: { type: "wait", prompt: "写到课本上：①“不怕雷劈”旁：先发誓，再借母亲的口奉承；真真假假，甜而不腻。②香料来历旁：说成朋友送的——不像求人办事，凤姐收得心安；又捧了凤姐。③“一字不提”旁：凤姐怕被看轻——收了礼马上派差，有失身份。" }, timer: { s: 80 }, paper: true },
 
     /* ───── 七、隔窗过招 ───── */
-    { sec: 6, who: "teller", say: "第二天，贾芸来到大门前，正遇见凤姐上了车。凤姐命人唤住他，隔着窗子笑道：", bg: "jy-carriage.webp", stu: { type: "wait", prompt: "看投屏：凤姐隔着车窗叫住你。" } },
+    { sec: 6, who: "teller", say: "第二天，贾芸来到大门前，正遇见凤姐上了车。凤姐命人唤住他，隔着窗子笑道：", bg: "jy-carriage.webp?v=2", stu: { type: "wait", prompt: "看投屏：凤姐隔着车窗叫住你。" } },
     { sec: 6, who: "fj", say: "芸儿，你竟有胆子在我跟前弄鬼！怪道你送东西给我，原来你有事求我。" },
     { sec: 6, who: "fj", say: "昨儿你叔叔才告诉我，说你求他。" },
     { sec: 6, who: "qx", say: "啊！贾琏还是说了。那句“先别提”，果然回来了。" },
@@ -328,6 +346,7 @@ window.LIVE_LESSON = {
       stu: { type: "choice", qid: "f1", prompt: "贾芸说：“早知这样，我竟一起头就求婶娘，这会子早完了。谁承望叔叔竟不能的。”他其实在说什么？", opts: ["A．叔叔办不成的事，只有婶娘办得成", "B．他真后悔送了香料", "C．他在怪叔叔不帮忙", "D．他不想要差事了"] }, timer: { s: 25, tense: true } },
     { sec: 6, who: "hy", say: "选 A。说叔叔“不能”，就是捧婶娘“能”。认错的话，也是奉承的话。",
       vis: { type: "dist", qid: "f1", text: "他其实在说什么？", ans: "A．叔叔办不成的事，只有婶娘办得成" }, wait: 1 },
+    { sec: 6, who: "fj", say: "好个芸儿，认错也认得这么甜。", imag: "心里话·想象" },
     { sec: 6, who: "fj", say: "哦！你那边没成儿，昨儿又来找我了？" },
     { sec: 6, who: "jy", say: "婶娘辜负了我的孝心。我并没有这个意思。要有这个意思，昨儿还不求婶娘。" },
     { sec: 6, who: "jy", say: "如今婶娘既知道了，我倒要把叔叔搁开，少不得求婶娘。好歹疼我一点儿。" },
@@ -349,7 +368,7 @@ window.LIVE_LESSON = {
       stu: { type: "choicetext", qid: "f3", min: 6, prompt: "凤姐说：“你倒会拉长线儿！”她对贾芸的伶俐乖巧，是什么态度？选一个，再写出你的依据。", opts: ["骂他", "夸他", "嘴上骂，心里夸"], frame: "我从“＿＿”看出来", max: 80 }, timer: { s: 60, tense: true } },
     { sec: 6, who: "hy", invite: { from: "f3", k: 1, of: 1 }, say: "你选的是哪一个？依据是哪一句？", timer: { s: 35, tense: true } },
     { sec: 6, who: "hy", say: "助教老师，请判断：这位同学有原文依据吗？", judge: { qid: "f3", ref: "最好的答案：嘴上嗔怪，心里欣赏——看穿了他的心思，还是派了差事（“后日就进去种树”）", opts: [
-      { label: "嘴上骂心里夸，有依据（表扬）", star: "读出了凤姐的态度", who: "teller", say: "读出来了：嘴上嗔怪，差事却实实在在派了。", when: { choice: "嘴上骂，心里夸", quote: true } },
+      { label: "嘴上骂心里夸，有依据（表扬）", star: "读出了凤姐的态度", who: "fj", imag: true, say: "哟，连我的心思都猜着了？差事，可是实实在在派了。", when: { choice: "嘴上骂，心里夸", quote: true } },
       { label: "说“夸”，有依据（表扬）", star: "读出了凤姐的态度", who: "teller", say: "有依据。她嘴上可没夸——可差事，是实实在在派了。", when: { choice: "夸他", quote: true } },
       { label: "说“骂”，有依据", who: "teller", say: "字面上是骂。可骂完，她做了什么？", when: { choice: "骂他", quote: true } },
       { label: "还没有依据", who: "teller", say: "到课本里找一句：凤姐最后做了什么？", fallback: true }] } },
@@ -358,6 +377,7 @@ window.LIVE_LESSON = {
       "看穿了他“弄鬼”，还是派了差事：嘴上骂，心里欣赏他的机灵",
       "“要不是你叔叔说”：给自己留台阶——不是因为收了你的礼",
       "“这个我看着不大好”“等明年正月”：先吊一吊，不让人觉得这差事来得太容易"] } },
+    { sec: 6, who: "fj", say: "这孩子伶俐，是块材料。可不能叫他觉得，我是收了礼才派的。", imag: "心里话·想象" },
     { sec: 6, who: "hy", say: "两条笔记。",
       vis: { type: "note", lines: ["凤姐冷笑旁：施恩却冷言冷语——活画出“凤辣子”大权在握", "“拉长线儿”旁：嘴上嗔怪，心里欣赏贾芸的伶俐"] },
       stu: { type: "wait", prompt: "写到课本上：①凤姐冷笑旁：施恩却冷言冷语——活画出“凤辣子”大权在握。②“拉长线儿”旁：嘴上嗔怪，心里欣赏贾芸的伶俐。" }, timer: { s: 50 }, paper: true },
@@ -368,6 +388,8 @@ window.LIVE_LESSON = {
       { img: "jy-duipai.webp", line: "翻身走到银库上领了银子，回家告诉母亲。自是母子俱喜。" },
       { img: "jy-dawn.webp", line: "次日五更，贾芸先找了倪二还了银子，又拿了五十两银子，出西门找到花儿匠方椿家里去买树。" }] }, stu: { type: "wait", prompt: "看投屏：二百两银子到手了。" } },
     { sec: 7, who: "qx", say: "拿到二百两，第一件事，是天不亮就去还倪二。", bg: "jy-dawn.webp" },
+    { sec: 7, who: "jy", say: "老二，那包银子救了我的急。一分不少，你点一点。", imag: true },
+    { sec: 7, who: "ni", say: "天还没亮呢，就来还了？好！二爷是个讲信用的！", imag: true },
     { sec: 7, who: "hy", say: "五更，就是凌晨三点到五点。接银子时，他先算好了“还的起”；事一成，头一件事就去还。" },
 
     /* ───── 九、本事还是毛病 ───── */
@@ -377,6 +399,10 @@ window.LIVE_LESSON = {
       "对凤姐：香料是“极好的朋友”送的——编的",
       "对凤姐：“我并没有这个意思。”——明明有"] }, stu: { type: "wait", prompt: "看投屏：贾芸今天有几句话不全是实话。想一想：哪一句最显出他的“伶俐乖巧”？" } },
     { sec: 8, who: "hy", say: "今天的大问题：贾芸的“伶俐乖巧”，是本事，还是毛病？", vis: { type: "big", text: "贾芸的“伶俐乖巧”\n是本事，还是毛病？", core: true } },
+    { sec: 8, who: "fj", say: "会说话有什么错？这府里，不会说话的，一天也站不住。", imag: true },
+    { sec: 8, who: "ni", say: "我是个粗人，只认一条：借了钱，按时还了，就是好汉。", imag: true },
+    { sec: 8, who: "bu", say: "哼，满嘴编出来的话，这样的小子，能有什么出息？", imag: true },
+    { sec: 8, who: "qx", say: "舅舅也说别人满嘴编话？他自己那一大通，又算什么？" },
     { sec: 8, who: "hy", say: "先自己选，写出课文里的依据。",
       vis: { type: "dist", qid: "g1", text: "贾芸的“伶俐乖巧”，是本事，还是毛病？", quotes: true },
       stu: { type: "choicetext", qid: "g1", min: 10, prompt: "贾芸的“伶俐乖巧”，是本事，还是毛病？选一个，再写出课文里的依据。", opts: ["是本事", "是毛病", "既是本事，也是毛病"], frame: "我认为＿＿，因为课文里“＿＿”", max: 100 }, timer: { s: 75, tense: true } },
@@ -421,6 +447,7 @@ window.LIVE_LESSON = {
       vis: { type: "note", lines: ["题目旁：贾芸一路求人谋差——话里有话：嘴上说的，和心里想的不一样", "人物：贾芸伶俐乖巧、精明守信，却也说了不少谎话；卜世仁吝啬虚伪；倪二轻财尚义；凤姐精明、要强、大权在握"] },
       stu: { type: "wait", prompt: "写在题目旁：①贾芸一路求人谋差——话里有话：嘴上说的，和心里想的不一样。②人物：贾芸伶俐乖巧、精明守信，却也说了不少谎话；卜世仁吝啬虚伪；倪二轻财尚义；凤姐精明、要强、大权在握。\n\n【今天的笔记，对照课本，漏了的补上】\n“摇车儿里的爷爷”旁：伶俐乖巧——把尴尬的玩笑接成攀亲；嘴上说是福气，心里想找靠山。\n舅舅那一大段话旁：拒绝分四层——规矩、缺货、数落、假关心；吝啬又虚伪。\n“舅舅说的有理”旁：先顺着，再摆事实，绵里藏针，不像口舌交锋。\n“还装胖呢”旁：舅母一句话，说破了留饭的客气话。\n倪二借银旁：泼皮反倒轻财尚义——和亲舅舅一比，人情冷暖。\n“加倍还的起他”旁：贾芸感激又精明；瞒母亲，是怕她生气。\n“不怕雷劈”旁：先发誓，再借母亲的口奉承；真真假假，甜而不腻。\n香料来历旁：说成朋友送的——不像求人办事，凤姐收得心安；又捧了凤姐。\n“一字不提”旁：凤姐怕被看轻——收了礼马上派差，有失身份。\n凤姐冷笑旁：施恩却冷言冷语——活画出“凤辣子”大权在握。\n“拉长线儿”旁：嘴上嗔怪，心里欣赏贾芸的伶俐。" }, timer: { s: 60 }, paper: true },
     { sec: 9, who: "teller", say: "贾芸进了大观园种树。往后的故事，就在《红楼梦》里。有兴趣的同学，去读一读第二十四回。" },
+    { sec: 9, who: "jy", say: "明儿我就进园子种树了。各位，多谢一路陪着我。", imag: true },
     { sec: 9, who: "hy", say: "今天就到这里，下课！", vis: { type: "end" } }
   ],
   samples: {

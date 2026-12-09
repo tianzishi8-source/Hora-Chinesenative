@@ -283,10 +283,12 @@
     el.innerHTML = "<small>好答案</small><b>" + esc(name) + "</b><span>" + esc(why) + "</span>";
     el.classList.remove("on"); void el.offsetWidth; el.classList.add("on"); chime();
   }
-  function sub(who, text) {
+  function sub(who, text, tag) {
     if (!who || !text) { $("#sub").className = "empty"; fitStage(); return; }
     $("#sub").className = "";
-    $("#sub").innerHTML = '<div class="nm">' + L.cast[who].name + '</div><div class="ln">' + esc(text) + "</div>";
+    // 12-09：人物“想象”的台词、心里话，名字后面标出来（书里没有，课堂上替人物想的）
+    var tg = tag ? '<span class="imag">' + esc(tag === true ? "想象" : tag) + "</span>" : "";
+    $("#sub").innerHTML = '<div class="nm">' + L.cast[who].name + tg + '</div><div class="ln">' + esc(text) + "</div>";
     fitStage();
   }
 
@@ -494,7 +496,7 @@
       await speak("hy", st.say); if (!alive(tk)) return;
       ambMuted = true; ambLevel();
     } else if (st.say && !st.judge) {
-      cast(st.who); sub(st.who, st.say);
+      cast(st.who); sub(st.who, st.say, st.imag);
       await speak(st.who, st.say); if (!alive(tk)) return;
     }
     if (st.scene) { await playScene(st.scene, tk); if (!alive(tk)) return; }
@@ -516,7 +518,7 @@
       var before = score[0] - score[1], tm = lastInvited && team[lastInvited] !== undefined ? (team[lastInvited] ? 1 : 0) : -1;
       if (o.pts && tm >= 0) addScore(tm, o.pts);
       if (o.star && lastInvited) showStar(lastInvited, o.star);
-      var ow = o.who || "hy"; cast(ow); sub(ow, o.say); await speak(ow, o.say); if (!alive(tk)) return;
+      var ow = o.who || "hy"; cast(ow); sub(ow, o.say, o.imag); await speak(ow, o.say); if (!alive(tk)) return;
       if (L.cheer && tm >= 0 && (o.pts || st.judge.auto)) { await cheer(tm, before, tk); if (!alive(tk)) return; }
     }
     // 等全班读：先由主讲老师请助教老师读完点继续
@@ -753,7 +755,7 @@
     if (st.invite) {
       var name = ROSTER[i % ROSTER.length];
       showInvite(name, st); sub("hy", L.sys.invitePre + name + L.sys.inviteSuf + st.say);
-    } else if (st.say) sub(st.who, st.say); else sub(null);
+    } else if (st.say) sub(st.who, st.say, st.imag); else sub(null);
     if (st.judge) {
       $("#judgeQ").textContent = st.say;
       $("#judgeBt").innerHTML = st.judge.opts.map(function (o) { return '<button title="' + esc(o.say) + '">' + esc(o.label) + "</button>"; }).join("");

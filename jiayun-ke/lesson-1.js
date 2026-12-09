@@ -82,7 +82,7 @@ window.LIVE_LESSON = {
    "img": [
     "../chars/bushiren_outfit_hlm_idle.webp?v=1"
    ],
-   "talk": "../chars/bushiren_outfit_hlm_talk.webp?v=1",
+   "talk": "../chars/bushiren_outfit_hlm_talk.webp?v=3",
    "face": "../chars/bushiren_outfit_hlm_idle.webp?v=1"
   },
   "ni": {
@@ -298,6 +298,38 @@ window.LIVE_LESSON = {
   {
    "sec": 0,
    "who": "teller",
+   "say": "今天书里的人还会多说几句。字幕上标着“想象”的，是课堂上替他们想的，书里没有。",
+   "vis": {
+    "type": "none"
+   }
+  },
+  {
+   "sec": 0,
+   "who": "fj",
+   "say": "府里大大小小的差事，都从我手里过。想求我？先学会说话。",
+   "imag": true
+  },
+  {
+   "sec": 0,
+   "who": "bu",
+   "say": "我是他亲舅舅，开着香料铺。亲戚归亲戚，买卖归买卖。",
+   "imag": true
+  },
+  {
+   "sec": 0,
+   "who": "ni",
+   "say": "醉金刚倪二！这三街六巷，谁不认得我？",
+   "imag": true
+  },
+  {
+   "sec": 0,
+   "who": "jy",
+   "say": "我叫贾芸，姓贾，家里却穷。今天，我得给自己谋一条路。",
+   "imag": true
+  },
+  {
+   "sec": 0,
+   "who": "teller",
    "say": "今天，你们每一个人，都是贾芸。家里穷，想在府里谋一份差事，手里却没有钱。"
   },
   {
@@ -314,7 +346,10 @@ window.LIVE_LESSON = {
   {
    "sec": 0,
    "who": "cg",
-   "say": "糟了，我听话只听字面意思。今天怕是要吃亏。"
+   "say": "糟了，我听话只听字面意思。今天怕是要吃亏。",
+   "vis": {
+    "type": "none"
+   }
   },
   {
    "sec": 0,
@@ -406,7 +441,10 @@ window.LIVE_LESSON = {
   {
    "sec": 1,
    "who": "jy",
-   "say": "俗语说的好，‘摇车儿里的爷爷，拄拐棍的孙子’。虽然年纪大，‘山高遮不住太阳’。"
+   "say": "俗语说的好，‘摇车儿里的爷爷，拄拐棍的孙子’。虽然年纪大，‘山高遮不住太阳’。",
+   "vis": {
+    "type": "none"
+   }
   },
   {
    "sec": 1,
@@ -416,7 +454,15 @@ window.LIVE_LESSON = {
   {
    "sec": 1,
    "who": "hy",
-   "say": "两句俗语，先弄懂。",
+   "say": "两句俗语，学生可能没听过。看课下注释，在课本上把这两句画下来，旁边写上意思。",
+   "paper": true,
+   "timer": {
+    "s": 45
+   },
+   "stu": {
+    "type": "wait",
+    "prompt": "在课本上画出两句俗语，旁边写意思：①摇车儿里的爷爷，拄拐棍的孙子——辈分不看年纪；②山高遮不住太阳——年纪再大，也越不过辈分。"
+   },
    "vis": {
     "type": "know",
     "compact": true,
@@ -526,6 +572,15 @@ window.LIVE_LESSON = {
   },
   {
    "sec": 1,
+   "who": "by",
+   "say": "哈哈，这话说得有趣！你倒比我那些小厮会说话。",
+   "imag": true,
+   "vis": {
+    "type": "none"
+   }
+  },
+  {
+   "sec": 1,
    "who": "jl",
    "say": "你听见了？认了儿子，不是好开交的。"
   },
@@ -562,7 +617,10 @@ window.LIVE_LESSON = {
    "sec": 2,
    "who": "teller",
    "say": "贾芸进去见了贾琏，打听有没有差事。",
-   "bg": "jy-gate.webp?v=2"
+   "bg": "jy-gate.webp?v=2",
+   "vis": {
+    "type": "none"
+   }
   },
   {
    "sec": 2,
@@ -619,7 +677,16 @@ window.LIVE_LESSON = {
   {
    "sec": 2,
    "who": "qx",
-   "say": "我记下了：这句“先别提”，后面会不会再出来？"
+   "say": "我记下了：这句“先别提”，后面会不会再出来？",
+   "vis": {
+    "type": "none"
+   }
+  },
+  {
+   "sec": 2,
+   "who": "jl",
+   "say": "这小子，倒会看风向。——罢了，横竖是你婶娘做主。",
+   "imag": true
   },
   {
    "sec": 3,
@@ -630,6 +697,12 @@ window.LIVE_LESSON = {
     "type": "wait",
     "prompt": "看投屏：你来到舅舅的香料铺。"
    }
+  },
+  {
+   "sec": 3,
+   "who": "bu",
+   "say": "芸哥儿来了？铺子里正忙，有什么话，快说。",
+   "imag": true
   },
   {
    "sec": 3,
@@ -644,7 +717,10 @@ window.LIVE_LESSON = {
   {
    "sec": 3,
    "who": "hy",
-   "say": "“求”“帮衬”“好歹”，客客气气；还说清了什么时候还钱。",
+   "say": "“求”“帮衬”“好歹”，客客气气；还说清了什么时候还钱。看课下注释，把冰片、麝香和“赊”画一画。",
+   "timer": {
+    "s": 25
+   },
    "vis": {
     "type": "know",
     "compact": true,
@@ -659,7 +735,10 @@ window.LIVE_LESSON = {
   {
    "sec": 3,
    "who": "teller",
-   "say": "舅舅卜世仁冷笑了一声，开口了。"
+   "say": "舅舅卜世仁冷笑了一声，开口了。",
+   "vis": {
+    "type": "none"
+   }
   },
   {
    "sec": 3,
@@ -689,12 +768,33 @@ window.LIVE_LESSON = {
   {
    "sec": 3,
    "who": "hy",
-   "say": "两个词：东道，是做东请客的钱；倒扁儿，没货卖，到别的铺子挪借来应付门面（课本注释）。"
+   "say": "舅舅这段话里两个词，看课下注释，画下来：东道，倒扁儿。",
+   "paper": true,
+   "timer": {
+    "s": 30
+   },
+   "stu": {
+    "type": "wait",
+    "prompt": "在课本上画出“东道”“倒扁儿”，旁边写意思：东道——做东请客的钱；倒扁儿——没货卖，到别的铺子挪借来应付门面。"
+   },
+   "vis": {
+    "type": "know",
+    "compact": true,
+    "k": "看课下注释，画下来",
+    "lines": [
+     "东道：做东请客的钱。罚二十两银子的东道，就是罚他出钱请大家",
+     "倒扁儿：自己没货，到别的铺子挪借来应付门面",
+     "“只好倒扁儿去”：舅舅说，你拿现银子来，我也得去别家借货"
+    ]
+   }
   },
   {
    "sec": 3,
    "who": "qx",
-   "say": "我数着呢，舅舅这一口气，说了好几层。"
+   "say": "我数着呢，舅舅这一口气，说了好几层。",
+   "vis": {
+    "type": "none"
+   }
   },
   {
    "sec": 3,
@@ -794,8 +894,9 @@ window.LIVE_LESSON = {
      {
       "label": "说出来了（表扬）",
       "star": "说出了舅舅一大通话的用心",
-      "who": "teller",
-      "say": "看透了。不借钱，还想落个好名声。",
+      "who": "bu",
+      "imag": true,
+      "say": "哼……小孩子家，倒把舅舅看透了。",
       "when": {
        "kw": [
         [
@@ -898,7 +999,10 @@ window.LIVE_LESSON = {
   {
    "sec": 3,
    "who": "hy",
-   "say": "每一层都是借口：先搬规矩，“不是我不借”；再说缺货，“借也借不出”。"
+   "say": "每一层都是借口：先搬规矩，“不是我不借”；再说缺货，“借也借不出”。",
+   "vis": {
+    "type": "none"
+   }
   },
   {
    "sec": 3,
@@ -913,6 +1017,15 @@ window.LIVE_LESSON = {
      "技巧：先搬规矩，再说缺货，再数落外甥，最后装作关心",
      "性格：吝啬、虚伪，满口道理"
     ]
+   }
+  },
+  {
+   "sec": 3,
+   "who": "bu",
+   "say": "四两冰片、麝香，可不是小数。不借；话还得说圆，省得亲戚说我小气。",
+   "imag": "心里话·想象",
+   "vis": {
+    "type": "none"
    }
   },
   {
@@ -976,6 +1089,15 @@ window.LIVE_LESSON = {
     "ans": "A．家里的地和房子，不是我花掉的——舅舅心里清楚"
    },
    "wait": 1
+  },
+  {
+   "sec": 3,
+   "who": "bu",
+   "say": "这孩子，话里带着刺。这个茬，我可不能接。",
+   "imag": "心里话·想象",
+   "vis": {
+    "type": "none"
+   }
   },
   {
    "sec": 3,
@@ -1191,7 +1313,10 @@ window.LIVE_LESSON = {
   {
    "sec": 3,
    "who": "bu",
-   "say": "我的儿，舅舅要有，还不是该当的？我天天和你舅母说，只愁你没算计儿。"
+   "say": "我的儿，舅舅要有，还不是该当的？我天天和你舅母说，只愁你没算计儿。",
+   "vis": {
+    "type": "none"
+   }
   },
   {
    "sec": 3,
@@ -1289,7 +1414,16 @@ window.LIVE_LESSON = {
   {
    "sec": 3,
    "who": "teller",
-   "say": "夫妻两个说话，那贾芸早说了几个“不用费事”，去的无影无踪了。"
+   "say": "夫妻两个说话，那贾芸早说了几个“不用费事”，去的无影无踪了。",
+   "vis": {
+    "type": "none"
+   }
+  },
+  {
+   "sec": 3,
+   "who": "bu",
+   "say": "走了？也好，省下半斤面。",
+   "imag": true
   },
   {
    "sec": 3,
@@ -1324,11 +1458,11 @@ window.LIVE_LESSON = {
     "voice": "teller",
     "shots": [
      {
-      "img": "jy-street.webp",
+      "img": "jy-street.webp?v=2",
       "line": "贾芸赌气离了母舅家门，一径回来，心下正自烦恼，"
      },
      {
-      "img": "jy-street.webp",
+      "img": "jy-street.webp?v=2",
       "line": "一边想，一边走，低着头，不想一头就碰在一个醉汉身上，"
      }
     ]
@@ -1342,7 +1476,10 @@ window.LIVE_LESSON = {
    "sec": 4,
    "who": "ni",
    "say": "你瞎了眼？碰起我来了！",
-   "bg": "jy-street.webp"
+   "bg": "jy-street.webp?v=2",
+   "vis": {
+    "type": "none"
+   }
   },
   {
    "sec": 4,
@@ -1430,7 +1567,16 @@ window.LIVE_LESSON = {
   {
    "sec": 4,
    "who": "qx",
-   "say": "专放重利债的人，借钱不要利钱？我愣住了。"
+   "say": "专放重利债的人，借钱不要利钱？我愣住了。",
+   "vis": {
+    "type": "none"
+   }
+  },
+  {
+   "sec": 4,
+   "who": "ni",
+   "say": "二爷，我倪二放债，是放给那些赖账的。好街坊有难处，谈什么利钱！",
+   "imag": true
   },
   {
    "sec": 4,
@@ -1456,7 +1602,10 @@ window.LIVE_LESSON = {
   {
    "sec": 4,
    "who": "hy",
-   "say": "原书这一回的回目是“醉金刚轻财尚义侠”，课本没有选。轻财尚义：不把钱看重，讲义气。人情冷暖，一比就清楚。"
+   "say": "原书这一回的回目是“醉金刚轻财尚义侠”，课本没有选。轻财尚义：不把钱看重，讲义气。人情冷暖，一比就清楚。",
+   "vis": {
+    "type": "none"
+   }
   },
   {
    "sec": 4,
@@ -1483,7 +1632,10 @@ window.LIVE_LESSON = {
    "sec": 4,
    "who": "teller",
    "say": "贾芸心里也十分稀罕。听听他是怎么想的。",
-   "bg": "jy-street.webp"
+   "bg": "jy-street.webp?v=2",
+   "vis": {
+    "type": "none"
+   }
   },
   {
    "sec": 4,
@@ -1553,6 +1705,15 @@ window.LIVE_LESSON = {
     "ans": "A．怕母亲生气"
    },
    "wait": 1
+  },
+  {
+   "sec": 4,
+   "who": "jy",
+   "say": "娘要是知道了，只怕又要伤心一场。舅舅的事，就烂在我肚子里罢。",
+   "imag": "心里话·想象",
+   "vis": {
+    "type": "none"
+   }
   },
   {
    "sec": 4,

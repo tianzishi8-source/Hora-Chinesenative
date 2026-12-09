@@ -10,7 +10,7 @@ window.LIVE_LESSON = {
  "total": 2400,
  "teams": false,
  "hideCount": true,
- "startBg": "jy-giftbox.webp",
+ "startBg": "jy-giftbox.webp?v=2",
  "secs": [
   {
    "name": "送礼见凤姐",
@@ -82,7 +82,7 @@ window.LIVE_LESSON = {
    "img": [
     "../chars/bushiren_outfit_hlm_idle.webp?v=1"
    ],
-   "talk": "../chars/bushiren_outfit_hlm_talk.webp?v=1",
+   "talk": "../chars/bushiren_outfit_hlm_talk.webp?v=3",
    "face": "../chars/bushiren_outfit_hlm_idle.webp?v=1"
   },
   "ni": {
@@ -240,7 +240,7 @@ window.LIVE_LESSON = {
    "sec": 0,
    "who": "hy",
    "say": "上课！上一课时，贾芸手里有了倪二的银子。第二天一早，他做了什么？",
-   "bg": "jy-giftbox.webp",
+   "bg": "jy-giftbox.webp?v=2",
    "stu": {
     "type": "wait",
     "prompt": "第二节开始：看投屏。"
@@ -256,7 +256,7 @@ window.LIVE_LESSON = {
     "voice": "teller",
     "shots": [
      {
-      "img": "jy-giftbox.webp",
+      "img": "jy-giftbox.webp?v=2",
       "line": "次日一早起来，洗了脸，便出南门大街，大香铺里买了冰、麝，往荣国府来。"
      },
      {
@@ -278,7 +278,10 @@ window.LIVE_LESSON = {
    "sec": 0,
    "who": "qx",
    "say": "他偏偏挑贾琏出门的时候来？",
-   "bg": "jy-sweep.webp?v=2"
+   "bg": "jy-sweep.webp?v=2",
+   "vis": {
+    "type": "none"
+   }
   },
   {
    "sec": 0,
@@ -310,7 +313,10 @@ window.LIVE_LESSON = {
   {
    "sec": 0,
    "who": "teller",
-   "say": "凤姐连正眼也不看，仍往前走着，只问他母亲好。"
+   "say": "凤姐连正眼也不看，仍往前走着，只问他母亲好。",
+   "vis": {
+    "type": "none"
+   }
   },
   {
    "sec": 0,
@@ -368,8 +374,9 @@ window.LIVE_LESSON = {
      {
       "label": "能（表扬）",
       "star": "开口就说到凤姐心里",
-      "who": "teller",
-      "say": "这样开口，凤姐说不定真会停下来。",
+      "who": "fj",
+      "imag": true,
+      "say": "嗯？这话听着，倒顺耳。",
       "when": {
        "kw": [
         [
@@ -402,7 +409,10 @@ window.LIVE_LESSON = {
   {
    "sec": 0,
    "who": "jy",
-   "say": "只是身上不大好，倒时常惦记着婶娘，要瞧瞧，总不能来。"
+   "say": "只是身上不大好，倒时常惦记着婶娘，要瞧瞧，总不能来。",
+   "vis": {
+    "type": "none"
+   }
   },
   {
    "sec": 0,
@@ -475,8 +485,9 @@ window.LIVE_LESSON = {
      {
       "label": "说到了（表扬）",
       "star": "品出了贾芸奉承话的巧",
-      "who": "teller",
-      "say": "品出来了：借母亲的口夸，凤姐听着才舒服。",
+      "who": "fj",
+      "imag": true,
+      "say": "借你娘的口来夸我……这一招，倒被你们看出来了。",
       "when": {
        "kw": [
         [
@@ -531,8 +542,17 @@ window.LIVE_LESSON = {
   {
    "sec": 0,
    "who": "fj",
+   "say": "这小猴儿，嘴倒甜。明知是奉承，听着倒也受用。",
+   "imag": "心里话·想象",
+   "vis": {
+    "type": "none"
+   }
+  },
+  {
+   "sec": 0,
+   "who": "fj",
    "say": "怎么好好的，你们娘儿两个在背地里嚼起我来？",
-   "bg": "jy-giftbox.webp"
+   "bg": "jy-giftbox.webp?v=2"
   },
   {
    "sec": 0,
@@ -751,7 +771,10 @@ window.LIVE_LESSON = {
   {
    "sec": 0,
    "who": "teller",
-   "say": "凤姐正是要办端阳的节礼，采买香料药饵的时节，便笑了一笑，命丰儿收下。"
+   "say": "凤姐正是要办端阳的节礼，采买香料药饵的时节，便笑了一笑，命丰儿收下。",
+   "vis": {
+    "type": "none"
+   }
   },
   {
    "sec": 0,
@@ -807,6 +830,15 @@ window.LIVE_LESSON = {
   },
   {
    "sec": 0,
+   "who": "fj",
+   "say": "香料我收下了。差事么，先吊他两天，省得他以为这么容易。",
+   "imag": "心里话·想象",
+   "vis": {
+    "type": "none"
+   }
+  },
+  {
+   "sec": 0,
    "who": "hy",
    "say": "三条笔记。",
    "vis": {
@@ -830,10 +862,13 @@ window.LIVE_LESSON = {
    "sec": 1,
    "who": "teller",
    "say": "第二天，贾芸来到大门前，正遇见凤姐上了车。凤姐命人唤住他，隔着窗子笑道：",
-   "bg": "jy-carriage.webp",
+   "bg": "jy-carriage.webp?v=2",
    "stu": {
     "type": "wait",
     "prompt": "看投屏：凤姐隔着车窗叫住你。"
+   },
+   "vis": {
+    "type": "none"
    }
   },
   {
@@ -892,6 +927,15 @@ window.LIVE_LESSON = {
     "ans": "A．叔叔办不成的事，只有婶娘办得成"
    },
    "wait": 1
+  },
+  {
+   "sec": 1,
+   "who": "fj",
+   "say": "好个芸儿，认错也认得这么甜。",
+   "imag": "心里话·想象",
+   "vis": {
+    "type": "none"
+   }
   },
   {
    "sec": 1,
@@ -963,7 +1007,10 @@ window.LIVE_LESSON = {
   {
    "sec": 1,
    "who": "jy",
-   "say": "既这样，婶娘明儿就派我罢。"
+   "say": "既这样，婶娘明儿就派我罢。",
+   "vis": {
+    "type": "none"
+   }
   },
   {
    "sec": 1,
@@ -1038,8 +1085,9 @@ window.LIVE_LESSON = {
      {
       "label": "嘴上骂心里夸，有依据（表扬）",
       "star": "读出了凤姐的态度",
-      "who": "teller",
-      "say": "读出来了：嘴上嗔怪，差事却实实在在派了。",
+      "who": "fj",
+      "imag": true,
+      "say": "哟，连我的心思都猜着了？差事，可是实实在在派了。",
       "when": {
        "choice": "嘴上骂，心里夸",
        "quote": true
@@ -1091,6 +1139,15 @@ window.LIVE_LESSON = {
   },
   {
    "sec": 1,
+   "who": "fj",
+   "say": "这孩子伶俐，是块材料。可不能叫他觉得，我是收了礼才派的。",
+   "imag": "心里话·想象",
+   "vis": {
+    "type": "none"
+   }
+  },
+  {
+   "sec": 1,
    "who": "hy",
    "say": "两条笔记。",
    "vis": {
@@ -1138,7 +1195,22 @@ window.LIVE_LESSON = {
    "sec": 2,
    "who": "qx",
    "say": "拿到二百两，第一件事，是天不亮就去还倪二。",
-   "bg": "jy-dawn.webp"
+   "bg": "jy-dawn.webp",
+   "vis": {
+    "type": "none"
+   }
+  },
+  {
+   "sec": 2,
+   "who": "jy",
+   "say": "老二，那包银子救了我的急。一分不少，你点一点。",
+   "imag": true
+  },
+  {
+   "sec": 2,
+   "who": "ni",
+   "say": "天还没亮呢，就来还了？好！二爷是个讲信用的！",
+   "imag": true
   },
   {
    "sec": 2,
@@ -1177,6 +1249,32 @@ window.LIVE_LESSON = {
   },
   {
    "sec": 3,
+   "who": "fj",
+   "say": "会说话有什么错？这府里，不会说话的，一天也站不住。",
+   "imag": true,
+   "vis": {
+    "type": "none"
+   }
+  },
+  {
+   "sec": 3,
+   "who": "ni",
+   "say": "我是个粗人，只认一条：借了钱，按时还了，就是好汉。",
+   "imag": true
+  },
+  {
+   "sec": 3,
+   "who": "bu",
+   "say": "哼，满嘴编出来的话，这样的小子，能有什么出息？",
+   "imag": true
+  },
+  {
+   "sec": 3,
+   "who": "qx",
+   "say": "舅舅也说别人满嘴编话？他自己那一大通，又算什么？"
+  },
+  {
+   "sec": 3,
    "who": "hy",
    "say": "先自己选，写出课文里的依据。",
    "vis": {
@@ -1206,7 +1304,10 @@ window.LIVE_LESSON = {
   {
    "sec": 3,
    "who": "qx",
-   "say": "他会说话，才谋到了差事。可那么多话不是实话……"
+   "say": "他会说话，才谋到了差事。可那么多话不是实话……",
+   "vis": {
+    "type": "none"
+   }
   },
   {
    "sec": 3,
@@ -1388,7 +1489,10 @@ window.LIVE_LESSON = {
   {
    "sec": 3,
    "who": "qx",
-   "say": "我得想想：换了我，敢不敢说实话。"
+   "say": "我得想想：换了我，敢不敢说实话。",
+   "vis": {
+    "type": "none"
+   }
   },
   {
    "sec": 4,
@@ -1518,7 +1622,16 @@ window.LIVE_LESSON = {
   {
    "sec": 4,
    "who": "teller",
-   "say": "贾芸进了大观园种树。往后的故事，就在《红楼梦》里。有兴趣的同学，去读一读第二十四回。"
+   "say": "贾芸进了大观园种树。往后的故事，就在《红楼梦》里。有兴趣的同学，去读一读第二十四回。",
+   "vis": {
+    "type": "none"
+   }
+  },
+  {
+   "sec": 4,
+   "who": "jy",
+   "say": "明儿我就进园子种树了。各位，多谢一路陪着我。",
+   "imag": true
   },
   {
    "sec": 4,

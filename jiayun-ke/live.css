@@ -91,7 +91,7 @@ body.dark .quote{color:#f2ead8;text-shadow:none}
 #c-hy{left:-3vw}
 #c-qx{right:-2vw}
 #c-cg{right:-2vw}
-.who.idle{opacity:.8}
+.who.idle{opacity:1;filter:brightness(.72) saturate(.85)}
 .who.talk{opacity:1}
 .who.gone{opacity:0}
 
@@ -336,3 +336,6 @@ body.textv #stage,#stage{left:25vw;right:25vw;top:8.5vh;z-index:5}
 #tip{left:.8vw;right:auto;bottom:6vh;max-width:23vw;font-size:1.05vw;line-height:1.45}
 #sub{left:25vw;right:25vw}
 #stage.noanim .pane,#stage.noanim .pane *{animation:none!important}
+
+/* 12-09 想象台词、心里话的小标签 */
+#sub .nm .imag{display:inline-block;margin-left:.6vw;font-size:.85vw;font-weight:400;color:#8a6d3b;border:1px solid rgba(138,109,59,.55);border-radius:.6vh;padding:0 .4vw;vertical-align:middle}
