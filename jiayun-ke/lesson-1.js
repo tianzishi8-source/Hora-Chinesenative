@@ -104,10 +104,10 @@ window.LIVE_LESSON = {
   "by": {
    "name": "宝玉",
    "img": [
-    "../chars/baoyu_outfit_hlm_idle.webp?v=8"
+    "../chars/baoyu_outfit_hlm_idle.webp?v=9"
    ],
-   "talk": "../chars/baoyu_outfit_hlm_talk.webp?v=8",
-   "face": "../chars/baoyu_outfit_hlm_idle.webp?v=8"
+   "talk": "../chars/baoyu_outfit_hlm_talk.webp?v=9",
+   "face": "../chars/baoyu_outfit_hlm_idle.webp?v=9"
   },
   "jl": {
    "name": "贾琏",

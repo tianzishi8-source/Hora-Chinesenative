@@ -32,7 +32,7 @@ window.LIVE_LESSON = {
     bu: { name: "卜世仁（舅舅）", img: ["../chars/bushiren_outfit_hlm_idle.webp?v=7"], talk: "../chars/bushiren_outfit_hlm_talk.webp?v=7", face: "../chars/bushiren_outfit_hlm_idle.webp?v=7" },
     ni: { name: "倪二", img: ["../chars/nier_outfit_hlm_idle.webp?v=7"], talk: "../chars/nier_outfit_hlm_talk.webp?v=7", face: "../chars/nier_outfit_hlm_idle.webp?v=7" },
     fj: { name: "凤姐", img: ["../chars/fengjie_outfit_hlm_idle.webp?v=7"], talk: "../chars/fengjie_outfit_hlm_talk.webp?v=7", face: "../chars/fengjie_outfit_hlm_idle.webp?v=7" },
-    by: { name: "宝玉", img: ["../chars/baoyu_outfit_hlm_idle.webp?v=8"], talk: "../chars/baoyu_outfit_hlm_talk.webp?v=8", face: "../chars/baoyu_outfit_hlm_idle.webp?v=8" },
+    by: { name: "宝玉", img: ["../chars/baoyu_outfit_hlm_idle.webp?v=9"], talk: "../chars/baoyu_outfit_hlm_talk.webp?v=9", face: "../chars/baoyu_outfit_hlm_idle.webp?v=9" },
     jl: { name: "贾琏", img: ["../chars/jialian_outfit_hlm_idle.webp?v=8"], talk: "../chars/jialian_outfit_hlm_talk.webp?v=8", face: "../chars/jialian_outfit_hlm_idle.webp?v=8" },
     jm: { name: "舅母", img: [] }
   },
