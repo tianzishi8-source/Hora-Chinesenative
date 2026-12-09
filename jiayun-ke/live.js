@@ -33,6 +33,36 @@
       return master;
     } catch (e) { return null; }
   }
+  /* 12-09 老师：字幕出来了声音还没出。录音事先下载到内存里，轮到时立刻能放。
+     每走一步，先下载后面几步要用的；空闲时把整节课的录音都下载好。 */
+  var CLIP = {}, clipQ = [], clipBusy = 0;
+  function clipUrl(k) { return CLIP[k] || ("voice/" + k + ".mp3" + (window.LIVE_VOICE_V ? "?v=" + window.LIVE_VOICE_V : "")); }
+  function clipPump() {
+    while (clipBusy < 4 && clipQ.length) {
+      var k = clipQ.shift(); if (CLIP[k] || CLIP[k] === 0) continue;
+      CLIP[k] = 0; clipBusy++;
+      (function (k) {
+        fetch("voice/" + k + ".mp3" + (window.LIVE_VOICE_V ? "?v=" + window.LIVE_VOICE_V : "")).then(function (r) { if (!r.ok) throw 0; return r.blob(); })
+          .then(function (b) { CLIP[k] = URL.createObjectURL(b); }, function () { delete CLIP[k]; })
+          .then(function () { clipBusy--; clipPump(); });
+      })(k);
+    }
+  }
+  function stepKeys(st) {
+    var ks = [];
+    if (!st) return ks;
+    if (st.say && !st.invite) ks.push(key(st.judge ? "hy" : (st.who || "hy"), st.say));
+    if (st.invite && st.say) ks.push(key("hy", st.say));
+    if (st.judge) st.judge.opts.forEach(function (o) { ks.push(key(o.who || "hy", o.say)); });
+    if (st.scene && st.scene.voice) st.scene.shots.forEach(function (x) { ks.push(key(st.scene.voice, x.line)); });
+    return ks.filter(function (k) { return V[k]; });
+  }
+  function clipAhead(i, n) {
+    var front = [];
+    for (var j = i; j < Math.min(steps.length, i + n); j++) front = front.concat(stepKeys(steps[j]));
+    clipQ = front.concat(clipQ); clipPump();
+  }
+  function clipAll() { steps.forEach(function (st) { clipQ = clipQ.concat(stepKeys(st)); }); clipPump(); }
   function playClip(src, rate) {
     return new Promise(function (res) {
       var a = new Audio(src); a.volume = 1;
@@ -58,7 +88,7 @@
   function speak(who, text) {
     var k = key(who, text);
     voiceOn = true; ambLevel(); flap(who, true);
-    var p = V[k] ? playClip("voice/" + k + ".mp3", SET.rate) : new Promise(function (r) { setTimeout(r, dur(who, text) * 1000 / SET.rate); });
+    var p = V[k] ? playClip(clipUrl(k), SET.rate) : new Promise(function (r) { setTimeout(r, dur(who, text) * 1000 / SET.rate); });
     return p.then(function () { voiceOn = false; ambLevel(); flap(who, false); });
   }
   function setAmb(name) {
@@ -458,6 +488,7 @@
     if (i < 0 || i >= steps.length) return;
     if (PREVIEW) return pv(i);
     var tk = ++cur.token; idx = i;
+    try { clipAhead(i, 6); if (!clipAll.done) { clipAll.done = 1; setTimeout(clipAll, 2500); } } catch (e) {}
     if (cur.audio) { try { cur.audio.pause(); } catch (e) {} }
     stopTimer(); $("#invite").classList.remove("on"); $("#judge").classList.remove("on"); $("#tight").classList.remove("on");
     $("#ctrl").classList.remove("need"); $("#tip").classList.remove("on"); cur.release = null;
@@ -854,7 +885,7 @@
   }
   function init() {
     initTeams(); drawScore();
-    preload(); bindCtrl(); bindSet(); $("#pvBtn").onclick = startPreview; drawVis({ type: "title" }); setBg(L.startBg || L.startBg || "xst-path.webp"); cast(null); sub(null); drawTop();
+    preload(); try { clipAhead(0, 8); } catch (e) {} bindCtrl(); bindSet(); $("#pvBtn").onclick = startPreview; drawVis({ type: "title" }); setBg(L.startBg || L.startBg || "xst-path.webp"); cast(null); sub(null); drawTop();
     if (S && S.ok()) {
       S.create(L.id, L.klass).then(function (id) {
         sid = id; drawJoin();
