@@ -72,10 +72,10 @@ window.LIVE_LESSON = {
   "jy": {
    "name": "贾芸",
    "img": [
-    "../chars/jiayun_outfit_hlm_idle.webp?v=5"
+    "../chars/jiayun_outfit_hlm_idle.webp?v=6"
    ],
-   "talk": "../chars/jiayun_outfit_hlm_talk.webp?v=5",
-   "face": "../chars/jiayun_outfit_hlm_idle.webp?v=5"
+   "talk": "../chars/jiayun_outfit_hlm_talk.webp?v=6",
+   "face": "../chars/jiayun_outfit_hlm_idle.webp?v=6"
   },
   "bu": {
    "name": "卜世仁（舅舅）",

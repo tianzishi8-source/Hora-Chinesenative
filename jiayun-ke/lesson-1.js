@@ -72,10 +72,10 @@ window.LIVE_LESSON = {
   "jy": {
    "name": "贾芸",
    "img": [
-    "../chars/jiayun_outfit_hlm_idle.webp?v=5"
+    "../chars/jiayun_outfit_hlm_idle.webp?v=6"
    ],
-   "talk": "../chars/jiayun_outfit_hlm_talk.webp?v=5",
-   "face": "../chars/jiayun_outfit_hlm_idle.webp?v=5"
+   "talk": "../chars/jiayun_outfit_hlm_talk.webp?v=6",
+   "face": "../chars/jiayun_outfit_hlm_idle.webp?v=6"
   },
   "bu": {
    "name": "卜世仁（舅舅）",
@@ -1380,7 +1380,7 @@ window.LIVE_LESSON = {
    "sec": 3,
    "who": "jm",
    "say": "银姐，往对门王奶奶家去问：有钱借几十个，明儿就送过了来的。",
-   "bg": "jy-noodle.webp?v=2"
+   "bg": "jy-noodle.webp?v=3"
   },
   {
    "sec": 3,
