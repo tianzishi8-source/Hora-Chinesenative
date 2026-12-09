@@ -10,7 +10,7 @@ window.LIVE_LESSON = {
  "total": 2400,
  "teams": false,
  "hideCount": true,
- "startBg": "jy-mansion.webp",
+ "startBg": "jy-mansion.webp?v=2",
  "secs": [
   {
    "name": "走进贾府",
@@ -243,7 +243,7 @@ window.LIVE_LESSON = {
    "vis": {
     "type": "title"
    },
-   "bg": "jy-mansion.webp",
+   "bg": "jy-mansion.webp?v=2",
    "stu": {
     "type": "wait",
     "prompt": "翻开课本《贾芸谋差》，准备好笔。今天有几处要写到课本上。"
@@ -256,19 +256,19 @@ window.LIVE_LESSON = {
     "voice": "teller",
     "shots": [
      {
-      "img": "jy-mansion.webp",
+      "img": "jy-mansion.webp?v=2",
       "line": "《红楼梦》，曹雪芹写的长篇小说，中国古典小说四大名著之一。"
      },
      {
-      "img": "jy-mansion.webp",
+      "img": "jy-mansion.webp?v=2",
       "line": "书里写一个大家族——贾府，从极盛，一步步走向衰败。"
      },
      {
-      "img": "jy-mansion.webp",
+      "img": "jy-mansion.webp?v=2",
       "line": "曹雪芹自己家，祖上三代做江宁织造，后来被抄了家。富贵和冷暖，他都尝过。"
      },
      {
-      "img": "jy-mansion.webp",
+      "img": "jy-mansion.webp?v=2",
       "line": "大家族里，有人管家，手里有权有钱；也有穷亲戚，姓贾，家里却快揭不开锅。"
      }
     ]
@@ -328,11 +328,11 @@ window.LIVE_LESSON = {
     "voice": "teller",
     "shots": [
      {
-      "img": "jy-gate.webp",
+      "img": "jy-gate.webp?v=2",
       "line": "宝玉见过贾母，出至外面，人马俱已齐备。"
      },
      {
-      "img": "jy-gate.webp",
+      "img": "jy-gate.webp?v=2",
       "line": "只见旁边转出一个人来，“请宝叔安”。"
      }
     ]
@@ -346,7 +346,7 @@ window.LIVE_LESSON = {
    "sec": 1,
    "who": "teller",
    "say": "宝玉一时想不起这是谁。贾琏告诉他：这是后廊上住的五嫂子的儿子，芸儿。",
-   "bg": "jy-gate.webp"
+   "bg": "jy-gate.webp?v=2"
   },
   {
    "sec": 1,
@@ -562,7 +562,7 @@ window.LIVE_LESSON = {
    "sec": 2,
    "who": "teller",
    "say": "贾芸进去见了贾琏，打听有没有差事。",
-   "bg": "jy-gate.webp"
+   "bg": "jy-gate.webp?v=2"
   },
   {
    "sec": 2,
@@ -625,7 +625,7 @@ window.LIVE_LESSON = {
    "sec": 3,
    "who": "teller",
    "say": "贾芸出了荣国府，一路思量，想出一个主意，一径往舅舅卜世仁家来。卜世仁开着香料铺。",
-   "bg": "jy-shop.webp",
+   "bg": "jy-shop.webp?v=2",
    "stu": {
     "type": "wait",
     "prompt": "看投屏：你来到舅舅的香料铺。"
@@ -1499,7 +1499,7 @@ window.LIVE_LESSON = {
    "sec": 4,
    "who": "teller",
    "say": "他走到一个钱铺里，将那银子称了称，分两不错，心下越发喜欢。",
-   "bg": "jy-scales.webp"
+   "bg": "jy-scales.webp?v=2"
   },
   {
    "sec": 4,

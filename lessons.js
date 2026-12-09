@@ -176,5 +176,5 @@ window.HORA_LESSONS = [
       { label: "第2课时 · 课堂", folder: "jiayun-ke/xue.html?d=2", desc: "见凤姐。上课时用：选自己的名字，跟着投屏作答。" },
       { teacher: true, label: "第2课时 · 投屏（老师用）", folder: "jiayun-ke/day2.html", desc: "送礼见凤姐 → 隔窗过招 → 二百两 → 本事还是毛病 → 动笔。" }
     ],
-    pic: "jiayun-ke/img/jy-mansion.webp", picAlt: "示意画：贾府全景" }
+    pic: "jiayun-ke/img/jy-mansion.webp?v=2", picAlt: "示意画：贾府全景" }
 ];

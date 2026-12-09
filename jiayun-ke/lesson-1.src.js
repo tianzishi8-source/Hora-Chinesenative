@@ -14,7 +14,7 @@ window.LIVE_LESSON = {
   total: 4800,
   teams: false,
   hideCount: true,
-  startBg: "jy-mansion.webp",
+  startBg: "jy-mansion.webp?v=2",
   secs: [
     { name: "走进贾府", s: 120 }, { name: "宝玉认儿子", s: 330 }, { name: "差事给了芹儿", s: 120 }, { name: "求舅舅", s: 1140 }, { name: "遇倪二", s: 390 },
     { name: "送礼见凤姐", s: 900 }, { name: "隔窗过招", s: 450 }, { name: "二百两", s: 90 }, { name: "本事还是毛病", s: 480 }, { name: "动笔·收束", s: 420 }
@@ -42,12 +42,12 @@ window.LIVE_LESSON = {
     ["麝香", "射香"], ["方椿", "方春"], ["芸哥儿", "云哥儿"], ["芸儿", "云儿"], ["贾芸", "贾云"], ["那里去", "哪里去"], ["那一房", "哪一房"], ["那一处", "哪一处"], ["那里有", "哪里有"], ["还值的", "还值得"], ["还的起", "还得起"], ["累的", "累得"], ["说的有理", "说得有理"], ["说的好", "说得好"], ["说的倒干净", "说得倒干净"]],
   steps: [
     /* ───── 一、走进贾府 ───── */
-    { sec: 0, who: "hy", say: "同学们好！今天连上两节，读《红楼梦》里的一回。先请说书人带我们进贾府。", vis: { type: "title" }, bg: "jy-mansion.webp", stu: { type: "wait", prompt: "翻开课本《贾芸谋差》，准备好笔。今天有几处要写到课本上。" } },
+    { sec: 0, who: "hy", say: "同学们好！今天连上两节，读《红楼梦》里的一回。先请说书人带我们进贾府。", vis: { type: "title" }, bg: "jy-mansion.webp?v=2", stu: { type: "wait", prompt: "翻开课本《贾芸谋差》，准备好笔。今天有几处要写到课本上。" } },
     { sec: 0, scene: { brief: true, voice: "teller", shots: [
-      { img: "jy-mansion.webp", line: "《红楼梦》，曹雪芹写的长篇小说，中国古典小说四大名著之一。" },
-      { img: "jy-mansion.webp", line: "书里写一个大家族——贾府，从极盛，一步步走向衰败。" },
-      { img: "jy-mansion.webp", line: "曹雪芹自己家，祖上三代做江宁织造，后来被抄了家。富贵和冷暖，他都尝过。" },
-      { img: "jy-mansion.webp", line: "大家族里，有人管家，手里有权有钱；也有穷亲戚，姓贾，家里却快揭不开锅。" }] }, stu: { type: "wait", prompt: "看投屏：说书人带你进贾府。" } },
+      { img: "jy-mansion.webp?v=2", line: "《红楼梦》，曹雪芹写的长篇小说，中国古典小说四大名著之一。" },
+      { img: "jy-mansion.webp?v=2", line: "书里写一个大家族——贾府，从极盛，一步步走向衰败。" },
+      { img: "jy-mansion.webp?v=2", line: "曹雪芹自己家，祖上三代做江宁织造，后来被抄了家。富贵和冷暖，他都尝过。" },
+      { img: "jy-mansion.webp?v=2", line: "大家族里，有人管家，手里有权有钱；也有穷亲戚，姓贾，家里却快揭不开锅。" }] }, stu: { type: "wait", prompt: "看投屏：说书人带你进贾府。" } },
     { sec: 0, who: "teller", say: "今天这一回，只看几个人。先认一认。", vis: { type: "list", n: 6, items: [
       "贾芸：十八岁，贾家本族的穷子弟。父亲早死，和母亲过日子",
       "凤姐（王熙凤）：管着贾府的家，差事归她派。贾芸叫她“婶娘”",
@@ -62,9 +62,9 @@ window.LIVE_LESSON = {
 
     /* ───── 二、宝玉认儿子 ───── */
     { sec: 1, scene: { brief: true, voice: "teller", shots: [
-      { img: "jy-gate.webp", line: "宝玉见过贾母，出至外面，人马俱已齐备。" },
-      { img: "jy-gate.webp", line: "只见旁边转出一个人来，“请宝叔安”。" }] }, stu: { type: "wait", prompt: "看投屏：你就是贾芸，正给宝玉请安。" } },
-    { sec: 1, who: "teller", say: "宝玉一时想不起这是谁。贾琏告诉他：这是后廊上住的五嫂子的儿子，芸儿。", bg: "jy-gate.webp" },
+      { img: "jy-gate.webp?v=2", line: "宝玉见过贾母，出至外面，人马俱已齐备。" },
+      { img: "jy-gate.webp?v=2", line: "只见旁边转出一个人来，“请宝叔安”。" }] }, stu: { type: "wait", prompt: "看投屏：你就是贾芸，正给宝玉请安。" } },
+    { sec: 1, who: "teller", say: "宝玉一时想不起这是谁。贾琏告诉他：这是后廊上住的五嫂子的儿子，芸儿。", bg: "jy-gate.webp?v=2" },
     { sec: 1, who: "by", say: "你倒比先越发出挑了，倒像我的儿子。" },
     { sec: 1, who: "jl", say: "好不害臊！人家比你大四五岁呢，就给你作儿子了？" },
     { sec: 1, who: "hy", say: "你就是贾芸。一个比你小四五岁的少爷，当着人说你“倒像我的儿子”。你怎么接？",
@@ -95,7 +95,7 @@ window.LIVE_LESSON = {
       stu: { type: "wait", prompt: "写在“摇车儿里的爷爷”旁：伶俐乖巧——把尴尬的玩笑接成攀亲；嘴上说是福气，心里想找靠山。" }, timer: { s: 40 }, paper: true },
 
     /* ───── 三、差事给了芹儿 ───── */
-    { sec: 2, who: "teller", say: "贾芸进去见了贾琏，打听有没有差事。", bg: "jy-gate.webp" },
+    { sec: 2, who: "teller", say: "贾芸进去见了贾琏，打听有没有差事。", bg: "jy-gate.webp?v=2" },
     { sec: 2, who: "jl", say: "前儿倒有一件事情出来，偏偏你婶娘再三求了我，给了芹儿了。" },
     { sec: 2, who: "jl", say: "他许我说：‘明儿园里还有几处要栽花木的地方，等这个工程出来，一定给你就是了。" },
     { sec: 2, who: "jy", say: "既是这样，我就等着罢。叔叔也不必先在婶娘跟前提我今儿来打听的话，到跟前再说也不迟。" },
@@ -107,7 +107,7 @@ window.LIVE_LESSON = {
     { sec: 2, who: "qx", say: "我记下了：这句“先别提”，后面会不会再出来？" },
 
     /* ───── 四、求舅舅 ───── */
-    { sec: 3, who: "teller", say: "贾芸出了荣国府，一路思量，想出一个主意，一径往舅舅卜世仁家来。卜世仁开着香料铺。", bg: "jy-shop.webp", stu: { type: "wait", prompt: "看投屏：你来到舅舅的香料铺。" } },
+    { sec: 3, who: "teller", say: "贾芸出了荣国府，一路思量，想出一个主意，一径往舅舅卜世仁家来。卜世仁开着香料铺。", bg: "jy-shop.webp?v=2", stu: { type: "wait", prompt: "看投屏：你来到舅舅的香料铺。" } },
     { sec: 3, who: "cg", say: "要是我，就直说：舅舅，借我点香料，回头还你！" },
     { sec: 3, who: "jy", say: "有件事求舅舅帮衬。要用冰片、麝香，好歹舅舅每样赊四两给我，八月节按数送了银子来。" },
     { sec: 3, who: "hy", say: "“求”“帮衬”“好歹”，客客气气；还说清了什么时候还钱。", vis: { type: "know", compact: true, k: "先弄懂", lines: [
@@ -225,7 +225,7 @@ window.LIVE_LESSON = {
     { sec: 4, who: "teller", say: "贾芸心里也十分稀罕。听听他是怎么想的。", bg: "jy-street.webp" },
     { sec: 4, who: "jy", say: "那倪二倒果然有些意思；只是怕他一时醉中慷慨，到明日加倍来要，怎么好呢？" },
     { sec: 4, who: "jy", say: "不妨，等那件事成了，可也加倍还的起他。" },
-    { sec: 4, who: "teller", say: "他走到一个钱铺里，将那银子称了称，分两不错，心下越发喜欢。", bg: "jy-scales.webp" },
+    { sec: 4, who: "teller", say: "他走到一个钱铺里，将那银子称了称，分两不错，心下越发喜欢。", bg: "jy-scales.webp?v=2" },
     { sec: 4, who: "hy", say: "先防一手，再算好怎么还，还要称一称。贾芸感激，也精明。" },
     { sec: 4, who: "teller", say: "回到家，母亲正在炕上拈线，问他去了一天，去了哪里。", bg: "jy-home.webp" },
     { sec: 4, who: "jy", say: "在西府里等琏二叔来着。" },
@@ -244,9 +244,9 @@ window.LIVE_LESSON = {
     { sec: 5, who: "hy", say: "上课！贾芸手里有了银子。第二天一早，他做了什么？", bg: "jy-giftbox.webp", stu: { type: "wait", prompt: "第二节开始：看投屏。" } },
     { sec: 5, scene: { brief: true, voice: "teller", shots: [
       { img: "jy-giftbox.webp", line: "次日一早起来，洗了脸，便出南门大街，大香铺里买了冰、麝，往荣国府来。" },
-      { img: "jy-sweep.webp", line: "打听贾琏出了门，贾芸便往后面来。" },
-      { img: "jy-sweep.webp", line: "到贾琏院门前，只见几个小厮，拿着大高笤帚在那里扫院子呢。" }] }, stu: { type: "wait", prompt: "看投屏：你揣着冰片、麝香，来到贾琏院门前。" } },
-    { sec: 5, who: "qx", say: "他偏偏挑贾琏出门的时候来？", bg: "jy-sweep.webp" },
+      { img: "jy-sweep.webp?v=2", line: "打听贾琏出了门，贾芸便往后面来。" },
+      { img: "jy-sweep.webp?v=2", line: "到贾琏院门前，只见几个小厮，拿着大高笤帚在那里扫院子呢。" }] }, stu: { type: "wait", prompt: "看投屏：你揣着冰片、麝香，来到贾琏院门前。" } },
+    { sec: 5, who: "qx", say: "他偏偏挑贾琏出门的时候来？", bg: "jy-sweep.webp?v=2" },
     { sec: 5, who: "hy", say: "还记得他让叔叔“先别提”吗？他要绕开叔叔，直接找婶娘。" },
     { sec: 5, who: "teller", say: "只见一群人簇拥着凤姐出来了。贾芸深知凤姐是喜奉承爱排场的，忙把手逼着，恭恭敬敬抢上来请安。" },
     { sec: 5, who: "hy", say: "“把手逼着”：两臂下垂，紧贴身体两侧，表示敬畏。全班站起来，做一做！", vis: { type: "big", text: "把手逼着", small: "两臂下垂，紧贴身体两侧，表示敬畏（课本注释）" },
@@ -371,7 +371,7 @@ window.LIVE_LESSON = {
     { sec: 7, who: "hy", say: "五更，就是凌晨三点到五点。接银子时，他先算好了“还的起”；事一成，头一件事就去还。" },
 
     /* ───── 九、本事还是毛病 ───── */
-    { sec: 8, who: "hy", say: "今天，贾芸有几句话不全是实话。我们数一数：哪一句最显出他的“伶俐乖巧”？", bg: "jy-garden.webp", vis: { type: "list", n: 4, items: [
+    { sec: 8, who: "hy", say: "今天，贾芸有几句话不全是实话。我们数一数：哪一句最显出他的“伶俐乖巧”？", bg: "jy-garden.webp?v=2", vis: { type: "list", n: 4, items: [
       "对母亲：“在西府里等琏二叔来着。”——避开了舅舅的事",
       "对凤姐：母亲“昨儿晚上还提起婶娘来”——真真假假",
       "对凤姐：香料是“极好的朋友”送的——编的",
@@ -403,7 +403,7 @@ window.LIVE_LESSON = {
     { sec: 8, who: "qx", say: "我得想想：换了我，敢不敢说实话。" },
 
     /* ───── 十、动笔·收束 ───── */
-    { sec: 9, who: "hy", say: "最后动笔。写三到五句对话：一个人想求另一个人一件事，可谁也不把话说破。", bg: "jy-garden.webp",
+    { sec: 9, who: "hy", say: "最后动笔。写三到五句对话：一个人想求另一个人一件事，可谁也不把话说破。", bg: "jy-garden.webp?v=2",
       vis: { type: "big", text: "写一写：话里有话", small: "三到五句对话：一个人想求另一个人一件事\n只写说的话，不写心里想——让读的人自己听出来" } },
     { sec: 9, who: "hy", say: "只写说的话，不写心里想。让读的人，自己听出话里的话。",
       vis: { type: "wall", qid: "h1", text: "话里有话：三到五句对话" },

@@ -260,11 +260,11 @@ window.LIVE_LESSON = {
       "line": "次日一早起来，洗了脸，便出南门大街，大香铺里买了冰、麝，往荣国府来。"
      },
      {
-      "img": "jy-sweep.webp",
+      "img": "jy-sweep.webp?v=2",
       "line": "打听贾琏出了门，贾芸便往后面来。"
      },
      {
-      "img": "jy-sweep.webp",
+      "img": "jy-sweep.webp?v=2",
       "line": "到贾琏院门前，只见几个小厮，拿着大高笤帚在那里扫院子呢。"
      }
     ]
@@ -278,7 +278,7 @@ window.LIVE_LESSON = {
    "sec": 0,
    "who": "qx",
    "say": "他偏偏挑贾琏出门的时候来？",
-   "bg": "jy-sweep.webp"
+   "bg": "jy-sweep.webp?v=2"
   },
   {
    "sec": 0,
@@ -1149,7 +1149,7 @@ window.LIVE_LESSON = {
    "sec": 3,
    "who": "hy",
    "say": "今天，贾芸有几句话不全是实话。我们数一数：哪一句最显出他的“伶俐乖巧”？",
-   "bg": "jy-garden.webp",
+   "bg": "jy-garden.webp?v=2",
    "vis": {
     "type": "list",
     "n": 4,
@@ -1394,7 +1394,7 @@ window.LIVE_LESSON = {
    "sec": 4,
    "who": "hy",
    "say": "最后动笔。写三到五句对话：一个人想求另一个人一件事，可谁也不把话说破。",
-   "bg": "jy-garden.webp",
+   "bg": "jy-garden.webp?v=2",
    "vis": {
     "type": "big",
     "text": "写一写：话里有话",
