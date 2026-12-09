@@ -104,18 +104,18 @@ window.LIVE_LESSON = {
   "by": {
    "name": "宝玉",
    "img": [
-    "../chars/baoyu_outfit_hlm_idle.webp?v=7"
+    "../chars/baoyu_outfit_hlm_idle.webp?v=8"
    ],
-   "talk": "../chars/baoyu_outfit_hlm_talk.webp?v=7",
-   "face": "../chars/baoyu_outfit_hlm_idle.webp?v=7"
+   "talk": "../chars/baoyu_outfit_hlm_talk.webp?v=8",
+   "face": "../chars/baoyu_outfit_hlm_idle.webp?v=8"
   },
   "jl": {
    "name": "贾琏",
    "img": [
-    "../chars/jialian_outfit_hlm_idle.webp?v=7"
+    "../chars/jialian_outfit_hlm_idle.webp?v=8"
    ],
-   "talk": "../chars/jialian_outfit_hlm_talk.webp?v=7",
-   "face": "../chars/jialian_outfit_hlm_idle.webp?v=7"
+   "talk": "../chars/jialian_outfit_hlm_talk.webp?v=8",
+   "face": "../chars/jialian_outfit_hlm_idle.webp?v=8"
   },
   "jm": {
    "name": "舅母",
