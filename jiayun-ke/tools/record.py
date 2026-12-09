@@ -29,7 +29,7 @@ VOICES = {
     "ni":  ("zh-CN-YunjianNeural", "+12%", "-14Hz"),  # 倪二：醉汉，粗、快
     "fj":  ("zh-CN-XiaoyiNeural", "+8%", "-6Hz"),     # 凤姐：爽利、带锋芒
     "by":  ("zh-CN-YunxiaNeural", "+0%", "+0Hz"),     # 宝玉：少年
-    "jl":  ("zh-CN-YunxiNeural", "-4%", "-8Hz"),      # 贾琏（12-09 让出 Yunyang 低音给舅舅）
+    "jl":  ("zh-CN-YunyangNeural", "-4%", "-14Hz"),   # 贾琏：比贾芸沉稳，比舅舅年轻（12-09 老师：原来太轻巧）
     "jm":  ("zh-CN-XiaoxiaoNeural", "+10%", "-10Hz"), # 舅母
     "narr": ("zh-CN-YunjianNeural", "-14%", "-6Hz"),  # 原文朗读（说书人放慢）
 }
