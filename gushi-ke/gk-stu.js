@@ -82,10 +82,35 @@
     if (PREVIEW || !sid) { rows.push(row); onRow(row); return Promise.resolve(); }
     return S.submit(sid, qid, row.student, row.choice, row.txt).catch(function () { toast("网络不稳，没交上，再点一次"); throw 0; });
   }
-  function store() { try { localStorage.setItem("gk-st-" + sid + "-" + me, JSON.stringify({ idx: idx, mine: mine })); } catch (e) {} }
-  function restore() { try { var x = JSON.parse(localStorage.getItem("gk-st-" + sid + "-" + me) || "null"); if (x) { idx = x.idx || 0; mine = x.mine || {}; skipped = mine.__skip || []; } } catch (e) {} }
+  function store() { try { localStorage.setItem("gk-st-" + sid + "-" + me, JSON.stringify({ idx: idx, mine: mine })); } catch (e) {} acctLater(); }
+  /* 12-09 老师：“学生的作答也需要存在他们的账号里，老师都能看见的。”
+   * 签到过的学生（首页签到，有 hora-session），每次作答、翻页后几秒，把这节课的全部作答存进他的账号（和自学版同一张表，“作答”页一人一行；
+   * “摘要”一栏是能直接读的文字：每题题目＋他写的，小组关附上本组交到大屏的答案）。试课不存。 */
+  var SITE = window.HORA_SITE || {}, acctT = null, acctBusy = false, acctAgain = false;
+  function acctLater() { if (PREVIEW || !HS || !HS.pin || !SITE.sheetUrl) return; clearTimeout(acctT); acctT = setTimeout(acctSave, 3000); }
+  function acctText() {
+    var out = [], g = myGroup();
+    L.steps.forEach(function (st, i) {
+      var m = st.id && mine[st.id], lab = st.label || st.id || "";
+      if (st.t === "mc" && m) out.push("【" + lab + "】" + (m.ok ? "对" : "错") + (m.t > 1 ? "（试了" + m.t + "次）" : ""));
+      else if ((st.t === "explore" || st.t === "write") && m && m.t) out.push("【" + lab + "】" + m.t);
+      else if (st.t === "fill" && m) out.push("【" + lab + "】对了 " + m.r + "/" + st.items.length + (m.r < st.items.length ? "　写的：" + (m.got || []).join(" | ") : ""));
+      else if (st.t === "gate" && g) { var gr = rows.filter(function (r) { return r.qid === "G:" + st.id && r.student === g; }).pop(); if (gr && gr.txt) out.push("【" + lab + "·" + g + "（" + gr.choice + "执笔）】" + gr.txt); }
+    });
+    return out.join("\n");
+  }
+  function acctSave() {
+    if (acctBusy) { acctAgain = true; return; }
+    acctBusy = true;
+    var body = JSON.stringify({ action: "save", lesson: L.id, lessonTitle: L.title + "（古诗课）", cls: HS.cls, name: HS.name, pin: HS.pin,
+      payload: { kind: "gushi-ke", sid: sid, idx: idx, mine: mine }, summary: acctText(), progress: "做到第 " + (idx + 1) + "/" + L.steps.length + " 步" + (mine.__done ? "，走完了" : "") });
+    fetch(SITE.sheetUrl, { method: "POST", body: body, keepalive: body.length < 60000 }).catch(function () {}).then(function () { acctBusy = false; if (acctAgain) { acctAgain = false; acctSave(); } });
+  }
+  addEventListener("pagehide", function () { if (acctT) { clearTimeout(acctT); acctT = null; acctSave(); } });
+  function restore0() { try { var x = JSON.parse(localStorage.getItem("gk-st-" + sid + "-" + me) || "null"); if (x) { idx = x.idx || 0; mine = x.mine || {}; skipped = mine.__skip || []; } } catch (e) {} }
   setInterval(function () { pull(); }, 20000);
   function groups() { return (sess && sess.state && sess.state.groups) || {}; }
+  function restore() { restore0(); if (Object.keys(mine).length) acctLater(); }
   function myGroup() { var g = groups(); for (var k in g) if ((g[k] || []).indexOf(me) >= 0) return k; return null; }
   function members() { var g = myGroup(); return g ? groups()[g] : [me]; }
   function released(gid) { var r = sess && sess.state && sess.state.release; return !!(r && r[gid + "|" + myGroup()]); }
@@ -443,7 +468,7 @@
       var b = el("<div class='card'><div class='lab'>还没做的题（刚才为了去小组关跳过的）</div><div class='row'></div></div>"); m.appendChild(b);
       left.forEach(function (k) { var x = el("<button class='go sec' style='margin:4px 8px 4px 0'>" + esc(L.steps[k].label || "第 " + (k + 1) + " 步") + "</button>"); x.onclick = function () { go(k); }; $(".row", b).appendChild(x); });
     }
-    if (!PREVIEW && sid) send("@done", null, null).catch(function () {});
+    if (!PREVIEW && sid) send("@done", null, null).catch(function () {}); mine.__done = 1; store();
   };
 
   // ---------- 开始 ----------
