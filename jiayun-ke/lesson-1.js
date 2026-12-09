@@ -90,7 +90,7 @@ window.LIVE_LESSON = {
    "img": [
     "../chars/nier_outfit_hlm_idle.webp?v=1"
    ],
-   "talk": "../chars/nier_outfit_hlm_talk.webp?v=1",
+   "talk": "../chars/nier_outfit_hlm_talk.webp?v=2",
    "face": "../chars/nier_outfit_hlm_idle.webp?v=1"
   },
   "fj": {
@@ -1372,7 +1372,7 @@ window.LIVE_LESSON = {
    "sec": 3,
    "who": "jm",
    "say": "银姐，往对门王奶奶家去问：有钱借几十个，明儿就送过了来的。",
-   "bg": "jy-noodle.webp"
+   "bg": "jy-noodle.webp?v=2"
   },
   {
    "sec": 3,
@@ -1550,7 +1550,7 @@ window.LIVE_LESSON = {
    "sec": 4,
    "who": "ni",
    "say": "也罢，你也不必愁，我这里现有几两银子，你要用只管拿去。我们好街坊，这银子是不要利钱的。",
-   "bg": "jy-silver.webp"
+   "bg": "jy-silver.webp?v=2"
   },
   {
    "sec": 4,
@@ -1662,7 +1662,7 @@ window.LIVE_LESSON = {
    "sec": 4,
    "who": "teller",
    "say": "回到家，母亲正在炕上拈线，问他去了一天，去了哪里。",
-   "bg": "jy-home.webp"
+   "bg": "jy-home.webp?v=2"
   },
   {
    "sec": 4,

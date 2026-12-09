@@ -90,7 +90,7 @@ window.LIVE_LESSON = {
    "img": [
     "../chars/nier_outfit_hlm_idle.webp?v=1"
    ],
-   "talk": "../chars/nier_outfit_hlm_talk.webp?v=1",
+   "talk": "../chars/nier_outfit_hlm_talk.webp?v=2",
    "face": "../chars/nier_outfit_hlm_idle.webp?v=1"
   },
   "fj": {
