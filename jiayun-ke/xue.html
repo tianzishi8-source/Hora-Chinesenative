@@ -42,6 +42,7 @@ textarea,input[type=text]{width:100%;font-family:inherit;font-size:22px;padding:
 .wait{font-size:22px;color:var(--ink2);text-align:center;margin-top:30vh}
 a.path{display:inline-block;margin-top:14px;font-size:22px;padding:14px 24px;border-radius:10px;background:var(--jade);color:#fff;text-decoration:none}
 .book{margin-top:14px;font-size:18px;color:#7a5a2e;background:#fff6e2;border:1px dashed #d9b77a;border-radius:10px;padding:8px 12px;display:inline-block}
+.hist{margin-top:22px;border-top:1px dashed #cbbfa8;padding-top:10px}.hist summary{cursor:pointer;color:#6b5d47;font-size:16px}.hrow{margin:10px 0;padding:8px 10px;background:rgba(255,255,255,.6);border-radius:8px}.hq{font-size:14px;color:#7a6a55}.ha{font-size:16px;color:#2b2620;margin-top:3px}
 </style>
 </head>
 <body>
@@ -164,6 +165,18 @@ a.path{display:inline-block;margin-top:14px;font-size:22px;padding:14px 24px;bor
     if (need >= 4 && Object.keys(d).length < 3) return "认真写一句完整的话。";
     return "";
   }
+  /* 12-09 老师：换到下一步，学生交过的答案就看不见了。现在每一页下面都列出“我交过的答案”，按课的先后排 */
+  function hist(cur) {
+    var seen = {}, rows = [];
+    (L.steps || []).forEach(function (st) {
+      var q = st.stu && st.stu.qid; if (!q || seen[q] || q === cur || !mine[q]) return; seen[q] = 1;
+      var m = mine[q], c = m.c || "", op = st.stu.opts || [];
+      for (var i = 0; i < op.length; i++) if (c && op[i].slice(0, 20) === String(c).slice(0, 20)) { c = op[i]; break; }
+      rows.push("<div class='hrow'><div class='hq'>" + esc(String(st.stu.prompt || "").split("\n")[0].slice(0, 60)) + "</div><div class='ha'>" + (c ? "【" + esc(c) + "】" : "") + esc(m.t || "") + "</div></div>");
+    });
+    if (!rows.length) return "";
+    return "<details class='hist'><summary>我交过的答案（" + rows.length + "）</summary>" + rows.join("") + "</details>";
+  }
   function draw(u) {
     var h = "";
     if (u.type === "wait") h = "<div class='prompt'>" + esc(u.prompt || "看投屏。") + "</div>";
@@ -192,7 +205,7 @@ a.path{display:inline-block;margin-top:14px;font-size:22px;padding:14px 24px;bor
       var done = mine[u.qid], dr = loadDraft(u.qid);
       if (dr && (!done || dr.t !== done.t || dr.c !== done.c)) done = { c: dr.c || (done && done.c), t: dr.t, draft: !!(done ? (dr.t !== done.t || dr.c !== done.c) : true), sent: !!mine[u.qid] };
       h = "<div class='prompt'>" + esc(u.prompt) + "</div>";
-      if (u.opts) h += "<div class='opts'>" + u.opts.map(function (o) { return "<button class='opt" + (done && done.c === o ? " on" : "") + "'>" + esc(o) + "</button>"; }).join("") + "</div>";
+      if (u.opts) h += "<div class='opts'>" + u.opts.map(function (o) { return "<button class='opt" + (done && done.c && (done.c === o || String(done.c).slice(0, 20) === o.slice(0, 20)) ? " on" : "") + "'>" + esc(o) + "</button>"; }).join("") + "</div>";
       if (u.type !== "choice") {
         if (u.frame) h += "<div class='frame'>" + esc(u.frame) + "</div>";
         h += "<textarea id='tx' rows='2' maxlength='" + (u.max || 60) + "'>" + esc(done && done.t || "") + "</textarea><button class='go' id='go'>提交</button>";
@@ -200,6 +213,7 @@ a.path{display:inline-block;margin-top:14px;font-size:22px;padding:14px 24px;bor
       h += "<div class='ok' id='ok'>" + (done ? (done.draft ? "上次写到这里了（还没提交），写完点“提交”。" : "已提交 ✓ 可以改了再提交") : "") + "</div>";
       h += book(u.paras);
     }
+    h += hist(u.qid);
     $("#m").innerHTML = h;
     curU = u;
     var choice = (done && done.c) || (mine[u.qid] && mine[u.qid].c) || null;
@@ -266,10 +280,11 @@ a.path{display:inline-block;margin-top:14px;font-size:22px;padding:14px 24px;bor
     var ok = function (m) { var e = $("#ok"); if (e && !quiet) e.textContent = m; };
     if (!sid) { ok("还没连上课堂。"); return; }
     var m0 = mine[qid];
-    if (m0 && m0.c === c && (m0.t || null) === (t || null)) { ok("已提交 ✓ 可以改了再提交"); return; }   // 一样的答案不重复交
+    if (m0 && (m0.c === c || (m0.c && c && String(m0.c).slice(0, 20) === String(c).slice(0, 20))) && (m0.t || null) === (t || null)) { ok("已提交 ✓ 可以改了再提交"); return; }   // 一样的答案不重复交
     var k = qid + "|" + c + "|" + t; if (sending[k]) return; sending[k] = 1;
     ok("提交中…");
-    S.submit(sid, qid, me, c, t).then(function () { delete sending[k]; mine[qid] = { c: c, t: t }; ok("已提交 ✓ 可以改了再提交"); })
+    // 12-09：数据库里选项最多存 20 个字；长选项只交前 20 个字，投屏会按题目还原成完整的一项
+    S.submit(sid, qid, me, c ? String(c).slice(0, 20) : c, t).then(function () { delete sending[k]; mine[qid] = { c: c, t: t }; ok("已提交 ✓ 可以改了再提交"); })
       .catch(function () { delete sending[k]; ok("没交上，再点一次。"); });
   }
   if (me && ROSTER.indexOf(me) >= 0) start(); else pickName();

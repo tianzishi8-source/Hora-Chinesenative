@@ -150,7 +150,8 @@
 
   function latestBy(qid) {   // 每人最后一次作答
     var m = {};
-    answers.forEach(function (a) { if (a.qid === qid) m[a.student] = a; });
+    var num = function (x) { var n = +String(x.id).replace(/^p/, ""); return isNaN(n) ? 0 : n; };
+    answers.forEach(function (a) { if (a.qid === qid && (!m[a.student] || num(a) >= num(m[a.student]))) m[a.student] = a; });
     return m;
   }
 
@@ -834,8 +835,17 @@
   }
 
   /* ---------- 学生作答进来 ---------- */
+  /* 12-09：数据库里选项最多存 20 个字，长选项学生端只交前 20 个字；这里按题目的选项还原成完整的一项 */
+  function fullChoice(a) {
+    if (!a || !a.choice) return a;
+    var st = stepOf(a.qid), op = (st && st.stu && st.stu.opts) || [];
+    if (op.indexOf(a.choice) >= 0) return a;
+    for (var i = 0; i < op.length; i++) if (op[i].slice(0, 20) === a.choice) return Object.assign({}, a, { choice: op[i] });
+    return a;
+  }
   function onAns(a) {
     if (PREVIEW) return;
+    a = fullChoice(a);
     if (answers.some(function (x) { return x.id === a.id; })) return;
     answers.push(a);
     if (a.qid === "_join") { joined[a.student] = 1; drawJoin(); return; }
