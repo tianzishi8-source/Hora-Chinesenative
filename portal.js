@@ -474,6 +474,7 @@
       [].forEach.call(album.querySelectorAll(".leaf:not(.front)"), function (l, i) { l.dataset.k = i; io.observe(l); });
     }
     var cur = 0; list.forEach(function (l, i) { if (l.id === lastId) cur = i; });
+    list.forEach(function (l, i) { if (l.pin) cur = i; });   /* 12-09：考前，册页一打开就翻到“期末复习”（lessons.js 里写 pin: true） */
     requestAnimationFrame(function () { var t = album.querySelector('.leaf[data-i="' + cur + '"]'); if (t && list.length) album.scrollLeft = t.offsetLeft - (album.clientWidth - t.clientWidth) / 2; });
     album.addEventListener("wheel", function (e) { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { album.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false });
   }
