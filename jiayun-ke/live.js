@@ -228,7 +228,7 @@
       var col = function (arr, k) { return '<div class="tw"><b>' + esc(arr[0]) + (v.qid ? '<em>' + c2[k] + ' 人</em>' : "") + "</b>" + arr.slice(1).map(function (x) { return "<span>" + esc(x) + "</span>"; }).join("") + "</div>"; };
       h = '<div class="pane board two"><div class="qhead">' + esc(v.text) + '</div><div class="twr">' + col(v.left, 0) + '<i>⇄</i>' + col(v.right, 1) + "</div></div>";
     }
-    else if (v.type === "list") h = '<div class="pane list">' + v.items.slice(0, v.n).map(function (x, i) { return "<div><b>" + (i + 1) + "</b>" + esc(x) + "</div>"; }).join("") + "</div>";
+    else if (v.type === "list") h = '<div class="pane list">' + (v.text ? '<div class="lhead">' + esc(v.text) + "</div>" : "") + v.items.slice(0, v.n).map(function (x, i) { return "<div><b>" + (i + 1) + "</b>" + esc(x) + "</div>"; }).join("") + "</div>";
     else if (v.type === "path") h = '<div class="pane path">' + v.items.map(function (x, i) { return (i ? "<i>→</i>" : "") + "<div>" + esc(x) + "</div>"; }).join("") + "</div>";
     else if (v.type === "end") h = '<div class="pane end">下 课</div>';
     else if (v.type === "note") h = '<div class="pane"><div class="note"><b>✎ ' + esc(v.k || "写到课本上") + "</b>" + v.lines.map(function (x) { return "<span>" + esc(x) + "</span>"; }).join("") + "</div></div>";

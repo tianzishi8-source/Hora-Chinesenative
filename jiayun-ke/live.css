@@ -339,3 +339,5 @@ body.textv #stage,#stage{left:25vw;right:25vw;top:8.5vh;z-index:5}
 
 /* 12-09 想象台词、心里话的小标签 */
 #sub .nm .imag{display:inline-block;margin-left:.6vw;font-size:.85vw;font-weight:400;color:#8a6d3b;border:1px solid rgba(138,109,59,.55);border-radius:.6vh;padding:0 .4vw;vertical-align:middle}
+
+#stage .pane.list .lhead{font-size:1.9vw;font-weight:700;color:var(--jade,#3f7a6a);margin-bottom:1vh;letter-spacing:.1em}

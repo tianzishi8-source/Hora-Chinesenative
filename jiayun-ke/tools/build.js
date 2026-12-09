@@ -34,7 +34,7 @@ function clearCards(steps) {
   steps.forEach((s, i) => {
     if (s.vis) { cur = s.vis; return; }
     if (!cur || cur.type === "none" || cur.type === "end") return;
-    if (s.invite || s.judge || s.timer || s.hold || s.paper || s.scene || s.read || (s.stu && s.stu.type !== "wait")) return;
+    if (s.keep || s.invite || s.judge || s.timer || s.hold || s.paper || s.scene || s.read || (s.stu && s.stu.type !== "wait")) return;
     const k = steps.slice(i + 1).find(t => t.vis || t.invite || t.judge);
     if (k && (k.invite || k.judge)) return;
     if (k && k.vis && cur.qid && k.vis.qid === cur.qid) return;
