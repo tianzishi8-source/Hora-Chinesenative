@@ -33,7 +33,16 @@
 body{background-color:var(--bg)}
 </style>
 <link rel="stylesheet" href="engine.css?v=12021100">
-<style></style>
+<style>
+/* 12-11 老师：“黄生借书说和小石潭记等在界面上排版很乱，看不清”。竖排信笺只适合四句诗；文章（段落长）改回横排。 */
+body.th-yeyu #rbody.prose{display:block!important;padding:14px 18px 14px 34px!important}
+body.th-yeyu #rbody.prose p:not(.src){writing-mode:horizontal-tb!important;display:block!important;width:auto!important;min-height:0!important;
+  font-size:1.12rem!important;letter-spacing:.04em!important;line-height:1.95!important;padding:.2em 0!important;margin:0 0 .7em!important;border:0!important;text-indent:2em}
+</style>
+<script>
+(function(){function fix(){var r=document.getElementById("rbody");if(!r)return;var long=[].some.call(r.querySelectorAll("p:not(.src)"),function(p){return (p.textContent||"").length>40;});r.classList.toggle("prose",long);}
+document.addEventListener("DOMContentLoaded",function(){var r=document.getElementById("rbody");if(!r)return;fix();new MutationObserver(fix).observe(r,{childList:true,subtree:true,characterData:true});});})();
+</script>
 <script src="../site-config.js?v=11190100"></script>
 <script src="lesson-voice.js?v=12061"></script>
 <script src="engine.js?v=12061"></script>
