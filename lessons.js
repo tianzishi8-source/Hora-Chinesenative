@@ -179,7 +179,9 @@ window.HORA_LESSONS = [
       { label: "第1课时 · 课堂", folder: "jiayun-ke/xue.html", desc: "求舅舅、遇倪二。上课时用：选自己的名字，跟着投屏作答。" },
       { teacher: true, label: "第1课时 · 投屏（老师用）", folder: "jiayun-ke/index.html", desc: "走进贾府 → 宝玉认儿子 → 差事给了芹儿 → 求舅舅 → 遇倪二。" },
       { label: "第2课时 · 课堂", folder: "jiayun-ke/xue.html?d=2", desc: "见凤姐。上课时用：选自己的名字，跟着投屏作答。" },
-      { teacher: true, label: "第2课时 · 投屏（老师用）", folder: "jiayun-ke/day2.html", desc: "送礼见凤姐 → 隔窗过招 → 二百两 → 本事还是毛病 → 动笔。" }
+      { teacher: true, label: "第2课时 · 投屏（老师用）", folder: "jiayun-ke/day2.html", desc: "送礼见凤姐 → 隔窗过招 → 二百两 → 本事还是毛病 → 动笔。" },
+      /* 12-11 老师：第2课时只上到“隔窗过招”，剩下的放假完成 */
+      { label: "放假作业", folder: "jiayun-ke/zuoye.html", desc: "读完课文最后一段；想一想“本事还是毛病”；写一段不把话说破的对话。" }
     ],
     pic: "jiayun-ke/img/jy-mansion.webp?v=2", picAlt: "示意画：贾府全景" },
   { id: "g9-fuxi", folder: "fuxi9", grade: 9, title: "期末复习", author: "九年级",
