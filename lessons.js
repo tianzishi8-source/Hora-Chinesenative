@@ -84,7 +84,12 @@ window.HORA_LESSONS = [
     open: 4, total: 4,
     /* 12-06 老师定：第 2、3 节做成自学；第 1、2 天＝敕勒歌、使至塞上，第 3、4 天＝凉州词、从军行 */
     pic: "yuanye/img/sz-desert.webp", picAlt: "示意画：大漠上一缕直烟，长河上一轮落日" },
-  { id: "g8-fuxi", folder: "fuxi8", grade: 8, title: "期末复习", author: "12 月 14 日",
+  { id: "g8-fuxi-ye", folder: "fuxi8y", grade: 8, title: "期末复习", author: "八年级",
+    blurb: "12 月 14 日考试。一页看清考试范围、要背的和答题方法，点一下直接去学过的课里复习。",
+    open: 1, total: 1, unit: "页", static: true, pin: true,
+    /* 12-11 老师：“仿照九年级请给八年级出复习栏目”。跳转为主，只新写范围、背诵、答题方法 */
+    pic: "xiaoshitan/img/xst-fish.webp", picAlt: "示意画：小石潭里的鱼" },
+  { id: "g8-fuxi", folder: "fuxi8", grade: 8, title: "期末复习练习", author: "四天",
     blurb: "四天：①《黄生借书说》理解题 ②五首古诗默写 ③文言字词（小石潭记、孔孟九则）④考试范围。错题进错题本，随时回来刷。",
     open: 4, total: 4,
     pic: "fuxi8/img/fx-desk.webp", picAlt: "示意画：书房窗前的书桌" },
