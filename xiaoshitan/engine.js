@@ -1051,10 +1051,10 @@ H.dictate=function(s,tok){clearTask();var want=(s.lines||PARAS).map(function(t){
       if(go.textContent.indexOf("继续")>=0){finish();return;}
       tries++;var wrong=0,lines=[];ins.forEach(function(o,k){var v=o.inp.value.replace(/[，。、！？,.!?\s]/g,"");lines.push(o.inp.value);var w=want[k];o.fb.innerHTML="";
         var ok=v===w;if(!ok)wrong++;o.inp.classList.toggle("ok",ok);o.inp.classList.toggle("no",!ok);
-        if(!ok){var out=el("span");for(var i=0;i<Math.max(v.length,w.length);i++){var a=v[i]||"□",b=w[i];out.append(el("b",{class:a===b?"c":"x",text:a}));}o.fb.append(out);if(tries>=3)o.fb.append(el("span",{class:"yyd-ans",text:"　正确："+w}));}});
+        if(!ok){var out=el("span");for(var i=0;i<Math.max(v.length,w.length);i++){var a=v[i]||"□",b=w[i];out.append(el("b",{class:a===b?"c":"x",text:a}));}o.fb.append(out);o.fb.append(el("span",{class:"yyd-ans",text:"　应为："+w}));/* 12-11 老师：错的那一行直接写出“应为”，免得把学生写的看成答案 */}});
       set(s.key,{lines:lines,tries:tries,ok:!wrong,at:new Date().toISOString()});logStep(s.obs,{try:1,answer:lines.join(" / ")+(wrong?"（错 "+wrong+" 句）":"（全对）")});if(wrong)logStep(s.obs,{miss:"d"+tries});commit();
       if(!wrong){SOUND.sfx("ok");msg.textContent="全对！";go.textContent="继续 ▸";}
-      else{SOUND.sfx("no");msg.textContent=tries<3?"红色的字不对（□ 表示少写了字）。改一改，再核对。":"对照正确的写法，把错的字改过来，再核对一次就可以往下了。";if(tries>=4){go.textContent="继续 ▸";}}});});};
+      else{SOUND.sfx("no");msg.textContent="红色的字是你写错的（□ 表示少写了字），后面是应为的写法。照着改过来，再核对。";if(tries>=4){go.textContent="继续 ▸";}}});});};
 
 /* ===== 《小石潭记》专用互动（11-20） ===== */
 /* 听：竹林那边的水声，夹着玉佩相碰的叮咚声（WebAudio 合成，不用录音文件） */

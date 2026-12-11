@@ -1051,10 +1051,10 @@ H.dictate=function(s,tok){clearTask();var want=PARAS.map(function(t){return t.re
       if(go.textContent.indexOf("继续")>=0){finish();return;}
       tries++;var wrong=0,lines=[];ins.forEach(function(o,k){var v=o.inp.value.replace(/[，。、！？,.!?\s]/g,"");lines.push(o.inp.value);var w=want[k];o.fb.innerHTML="";
         var ok=v===w;if(!ok)wrong++;o.inp.classList.toggle("ok",ok);o.inp.classList.toggle("no",!ok);
-        if(!ok){var out=el("span");for(var i=0;i<Math.max(v.length,w.length);i++){var a=v[i]||"□",b=w[i];out.append(el("b",{class:a===b?"c":"x",text:a}));}o.fb.append(out);if(tries>=3)o.fb.append(el("span",{class:"yyd-ans",text:"　正确："+w}));}});
+        if(!ok){var out=el("span");for(var i=0;i<Math.max(v.length,w.length);i++){var a=v[i]||"□",b=w[i];out.append(el("b",{class:a===b?"c":"x",text:a}));}o.fb.append(out);o.fb.append(el("span",{class:"yyd-ans",text:"　应为："+w}));/* 12-11 老师：错的那一行直接写出“应为”，免得把学生写的看成答案 */}});
       set(s.key,{lines:lines,tries:tries,ok:!wrong,at:new Date().toISOString()});logStep(s.obs,{try:1,answer:lines.join(" / ")+(wrong?"（错 "+wrong+" 句）":"（全对）")});if(wrong)logStep(s.obs,{miss:"d"+tries});commit();
       if(!wrong){SOUND.sfx("ok");msg.textContent="全对！";go.textContent="继续 ▸";}
-      else{SOUND.sfx("no");msg.textContent=tries<3?"红色的字不对（□ 表示少写了字）。改一改，再核对。":"对照正确的写法，把错的字改过来，再核对一次就可以往下了。";if(tries>=4){go.textContent="继续 ▸";}}});});};
+      else{SOUND.sfx("no");msg.textContent="红色的字是你写错的（□ 表示少写了字），后面是应为的写法。照着改过来，再核对。";if(tries>=4){go.textContent="继续 ▸";}}});});};
 /* 11-24 问答题（老师：参考答案只让学生看一看不够；要多给几份，学生必须选一份抄到课本上）
    refs：几份参考答案（角度、写法不同）；copyHow：抄在哪里；pizhu：课本上的一行短批注（可选）
    流程：自己写 → 看几份参考答案、勾自己写到的要点 → 选定一份（或“我照着改好的自己的答案”）完整抄到课本 → 抄好了才往下 */
