@@ -51,7 +51,7 @@ var TEXTS={main:{title:L.textTitle,author:L.author,source:L.source,paras:L.paras
 function useText(id){var T=TEXTS[id];if(!T)return;CURTEXT=id;PARAS=T.paras;CENTER=T.center||{};GLOSS=T.gloss||{};GKEYS=Object.keys(GLOSS).sort(function(a,b){return b.length-a.length;});SENT=[];PSENT=[];
   PARAS.forEach(function(p,pi){var parts=p.match(/[^。！？]+[。！？]+[”’]?|[^。！？]+$/g)||[p];PSENT[pi]=[];parts.forEach(function(t){var id2=SENT.length;SENT.push({id:id2,p:pi,t:t});PSENT[pi].push(id2);});});FULL=PARAS.join("");
   var h=document.getElementById("rTitle"),a=document.getElementById("rAuthor");if(h)h.textContent=T.title;if(a)a.textContent=T.author;paintTabs();if(typeof rbody!=="undefined"&&rbody){R.keys={};R.picks={};R.marks={};renderText();rbody.scrollTop=0;rbody.classList.remove("yypend","yynone");}}
-function paintTabs(){var box=document.getElementById("rTabs");if(!box||!L.texts)return;box.innerHTML="";Object.keys(TEXTS).forEach(function(k){var b=el("button",{type:"button",class:"rtab"+(k===CURTEXT?" on":""),text:"《"+TEXTS[k].title+"》"});b.addEventListener("click",function(){if(k!==CURTEXT&&R.mode==="none")useText(k);});box.append(b);});}
+function paintTabs(){var box=document.getElementById("rTabs");if(!box||!L.texts)return;box.innerHTML="";Object.keys(TEXTS).forEach(function(k){var b=el("button",{type:"button",class:"rtab"+(k===CURTEXT?" on":""),text:"《"+TEXTS[k].title+"》"});b.addEventListener("click",function(){if(k!==CURTEXT&&R.mode==="none"&&!DICTATING)useText(k);});box.append(b);});}
 function norm(s){return String(s).replace(/[\s，。！？；：、“”‘’"'（）()——…·,.!?;:]/g,"");}
 var FULLN=norm(FULL);
 function findQuoted(txt){var n=norm(txt);if(n.length<6)return null;for(var Lg=Math.min(n.length,30);Lg>=6;Lg--){for(var i=0;i+Lg<=n.length;i++){var w=n.slice(i,i+Lg);if(FULLN.indexOf(w)>=0){for(var k=0;k<SENT.length;k++){if(norm(SENT[k].t).indexOf(w)>=0)return k;}return -1;}}}return null;}
@@ -716,7 +716,7 @@ H.openBook=function(){openBook();return Promise.resolve();};
 /* ================= 第3天新增的步骤类型（以后别的课文也能用） ================= */
 /* 单选：每个选项各有回应；ok:true 对、"half" 半对、false 错；对了才往下（stance:true 时任何一项都算，用来表态）。
    {t:"mc",who,ask,q,key,options:[{text,ok,reply,who,value}],obs,feedbackWho,wait} */
-H.text=function(s){if(s.id!==CURTEXT)useText(s.id);return Promise.resolve();};
+var STEPTEXT=null,DICTATING=false;H.text=function(s){STEPTEXT=s.id;if(s.id!==CURTEXT)useText(s.id);return Promise.resolve();};
 /* 11-09 互动场景：{t:"scene",id,title,lines:{键:{who,text}},obs}。画面和玩法在 scenes.js（window.HORA_SCENES[id]）。
    台词都写在 lines 里（录音清单从这里收）。场景里只能点、拖，做完出“继续”。 */
 H.pic=function(s){clearTask();task.classList.add("plain");stepImg(s);if(s.cap)task.append(el("p",{class:"note",text:fill(s.cap)}));return Promise.resolve();};
@@ -1040,13 +1040,13 @@ H.recite=function(s,tok){clearTask();var L4=PARAS.map(function(t){return t.repla
     go.textContent=round<3?"我背出来了 →":"背完了 ✓";}
   paint();task.append(q(s.q),head,list,el("p",{class:"note",text:"想不起来的字，点一下可以偷看。"}),el("div",{class:"row"},[go]));xyLay();
   return new Promise(function(res,rej){go.addEventListener("click",function(){if(tok!==RUN.token)return rej(CANCEL);SOUND.sfx("page");if(round<3){round++;paint();xyLay();return;}logStep(s.obs,{answer:"背完四轮，偷看 "+peeks+" 个字"});commit();clearTask();res();});});};
-H.dictate=function(s,tok){clearTask();var want=PARAS.map(function(t){return t.replace(/[，。、！？\s]/g,"");});var tries=0;
+H.dictate=function(s,tok){clearTask();/* 12-13 老师截图：题目写《夜雨寄北》，却按《使至塞上》判，左边又是《凉州词》——默写时学生点了左边的篇目，PARAS 跟着变了。现在：默写只认这一步所属的那首（前面最近的 text 步骤），开始时切回那首；默写期间左边篇目不能点。 */var TID=s.tid||(function(){var t=null;(L.days||[]).some(function(d){var cur=d.text||"main",hit=false;(d.beats||[]).some(function(bt){return (bt.steps||[]).some(function(x){if(x.t==="text")cur=x.id;if(x===s){hit=true;return true;}});});if(hit)t=cur;return hit;});return t;})()||STEPTEXT||CURTEXT;if(TEXTS[TID]&&TID!==CURTEXT)useText(TID);DICTATING=true;var want=TEXTS[TID]?TEXTS[TID].paras.map(function(t){return t.replace(/[，。、！？\s]/g,"");}):PARAS.map(function(t){return t.replace(/[，。、！？\s]/g,"");});var tries=0;
   var box=el("div",{class:"yyd"}),ins=want.map(function(w,k){var inp=el("input",{type:"text",class:"yyd-in",autocomplete:"off",autocapitalize:"off",spellcheck:"false","aria-label":"第"+(k+1)+"句",placeholder:"第"+(k+1)+"句"});
       inp.addEventListener("paste",function(e){e.preventDefault();});inp.addEventListener("drop",function(e){e.preventDefault();});var fb=el("div",{class:"yyd-fb"});box.append(el("div",{class:"yyd-row"},[inp,fb]));return {inp:inp,fb:fb};});
   var go=btn("核对"),msg=el("p",{class:"note"});var prev=get(s.key);if(prev&&prev.lines)prev.lines.forEach(function(v,k){if(ins[k])ins[k].inp.value=v;});
   task.append(q(s.q),box,el("div",{class:"row"},[go]),msg);xyLay();
-  if(isNarrow())closeReaderIfNarrow();var oldVis="";rbody.style.visibility="hidden";var ivD=setInterval(function(){if(tok!==RUN.token){clearInterval(ivD);rbody.style.visibility=oldVis;}},400);
-  return new Promise(function(res,rej){function finish(){clearInterval(ivD);rbody.style.visibility=oldVis;clearTask();res();}
+  if(isNarrow())closeReaderIfNarrow();var oldVis="";rbody.style.visibility="hidden";var ivD=setInterval(function(){if(tok!==RUN.token){DICTATING=false;clearInterval(ivD);rbody.style.visibility=oldVis;}},400);
+  return new Promise(function(res,rej){function finish(){DICTATING=false;clearInterval(ivD);rbody.style.visibility=oldVis;clearTask();res();}
     go.addEventListener("click",function(){if(tok!==RUN.token){rbody.style.visibility=oldVis;return rej(CANCEL);}
       if(go.textContent.indexOf("继续")>=0){finish();return;}
       tries++;var wrong=0,lines=[];ins.forEach(function(o,k){var v=o.inp.value.replace(/[，。、！？,.!?\s]/g,"");lines.push(o.inp.value);var w=want[k];o.fb.innerHTML="";
